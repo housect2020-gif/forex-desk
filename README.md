@@ -28,13 +28,16 @@ agents/backtest.py           runs the versions on past prices and grades them
 agents/oanda.py              downloads prices from your free OANDA practice account
 supabase/schema.sql          tables and access rules (run once in Supabase)
 .github/workflows/backtest.yml   runs the backtest every Sunday or on demand
+.github/workflows/live.yml       runs the live agents every 5 minutes during the sessions
+agents/live.py               the live runner
+supabase/phase2.sql          tables for live paper trading
 ```
 
 ## Status
 
-- Phase 1 (this): sign-in for you as admin, the agents, the backtest, the money split.
-- Phase 2 (next): live agents that propose trades during the session for you to Take or Skip.
-- Phase 3: the "agents alone vs. agents + your votes" scoreboard.
+- Phase 1: sign-in for you as admin, the agents, the backtest, the money split.
+- Phase 2: live agents (`agents/live.py`, every 5 minutes in the sessions) post trade cards you Take or Skip,
+  settle them into your paper accounts, and keep an "agents alone" scoreboard.
 
 Nothing here trades real money. Results on past prices don't guarantee future results.
 

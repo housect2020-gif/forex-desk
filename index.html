@@ -234,52 +234,123 @@ async function viewSplit(el) {
   };
   el.querySelectorAll("input[type=range]").forEach((r) => r.oninput = () => { alloc[r.dataset.k] = Number(r.value); update(); });
   $("#saveSplit").onclick = async () => {
+    if (!confirm("Saving restarts your three paper accounts with this split (your scoreboard starts over). Continue?")) return;
     const rows = VERSION_KEYS.map((k) => ({ user_id: state.user.id, version: k, pct: alloc[k], updated_at: new Date().toISOString() }));
-    const { error } = await sb.from("forex_allocations").upsert(rows);
-    $("#saved").textContent = error ? "Error: " + error.message : "Saved.";
+    let { error } = await sb.from("forex_allocations").upsert(rows);
+    if (!error) ({ error } = await sb.rpc("forex_reset_accounts"));
+    $("#saved").textContent = error ? "Error: " + error.message : "Saved. Your paper accounts restarted with this split.";
   };
   update();
 }
 
 // ------------------------------------------------------------ Trade votes
+function sampleLive() {
+  // Only used in preview mode (Supabase not connected), so you can see what the page looks like.
+  const t = (m) => new Date(Date.now() + m * 60000).toISOString();
+  const v = [{ ok: true, why: "Inside the New York window (08:35 ET)." }, { ok: true, why: "4h: price above its rising 50-average." },
+             { ok: true, why: "Price is in a fresh demand zone." }, { ok: true, why: "Bullish engulfing: closed above the previous candle's high." },
+             { ok: true, why: "Stop 8.2 pips, target 3x that." }, { ok: true, why: "No objections." }, { ok: true, why: "Risking $330 (1.0%) = 4.02 lots." }];
+  return {
+    proposals: [
+      { id: 3, version: "balanced", pair: "EUR_USD", side: "buy", signal: "engulfing", entry: 1.08412, stop: 1.0833, target: 1.08658, stop_pips: 8.2, status: "open", expires_at: t(3.5), entry_time: t(-1), votes: v },
+      { id: 2, version: "strict", pair: "GBP_USD", side: "sell", signal: "hammer", entry: 1.27105, stop: 1.2721, target: 1.2679, stop_pips: 10.5, status: "active", breakeven: true, expires_at: t(-40), entry_time: t(-45), votes: v },
+      { id: 1, version: "aggressive", pair: "USD_JPY", side: "buy", signal: "hammer", entry: 150.21, stop: 150.12, target: 150.39, stop_pips: 9, status: "closed", result_r: 1.86, exit_reason: "target", expires_at: t(-300), entry_time: t(-305), exit_time: t(-200), votes: v },
+    ],
+    positions: { 3: { risk_usd: 330, taken: null }, 2: { risk_usd: 340, taken: true }, 1: { risk_usd: 330, taken: false, pnl: 613.8 } },
+    votes: { 2: "take", 1: "skip" },
+    accounts: [{ version: "strict", start_balance: 34000, balance: 34420, shadow_balance: 34420 },
+               { version: "balanced", start_balance: 33000, balance: 32670, shadow_balance: 32340 },
+               { version: "aggressive", start_balance: 33000, balance: 33000, shadow_balance: 33613.8 }],
+    lastRun: { at: t(-2), new_cards: 1, closed: 0, open: 2 },
+  };
+}
+
 async function viewVotes(el) {
-  let proposals = [], myVotes = {};
-  if (!state.preview) {
+  let proposals = [], myVotes = {}, myPos = {}, accounts = [], lastRun = null;
+  if (state.preview) {
+    ({ proposals, positions: myPos, votes: myVotes, accounts, lastRun } = sampleLive());
+  } else {
     const since = new Date(Date.now() - 3 * 864e5).toISOString();
-    const { data } = await sb.from("forex_proposals").select("*").gte("created_at", since).order("created_at", { ascending: false }).limit(50);
-    proposals = data || [];
-    const { data: v } = await sb.from("forex_votes").select("proposal_id,choice");
-    (v || []).forEach((r) => myVotes[r.proposal_id] = r.choice);
+    const [pr, vo, po, ac, rs] = await Promise.all([
+      sb.from("forex_proposals").select("*").gte("created_at", since).order("created_at", { ascending: false }).limit(60),
+      sb.from("forex_votes").select("proposal_id,choice"),
+      sb.from("forex_positions").select("proposal_id,risk_usd,taken,pnl"),
+      sb.from("forex_accounts").select("*"),
+      sb.from("forex_runner_state").select("value").eq("key", "last_run").maybeSingle(),
+    ]);
+    proposals = pr.data || [];
+    (vo.data || []).forEach((r) => myVotes[r.proposal_id] = r.choice);
+    (po.data || []).forEach((r) => myPos[r.proposal_id] = r);
+    accounts = ac.data || [];
+    lastRun = rs.data?.value || null;
   }
   const now = Date.now();
+  const nyTime = (iso) => new Date(iso).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" });
+  const nyDay = (iso) => new Date(iso).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" });
   const open = proposals.filter((p) => p.status === "open" && new Date(p.expires_at) > now);
-  const past = proposals.filter((p) => !open.includes(p));
-  const card = (p, live) => {
+  const active = proposals.filter((p) => !open.includes(p) && p.status !== "closed" && p.status !== "cancelled");
+  const past = proposals.filter((p) => p.status === "closed");
+  const vName = (k) => state.bt?.versions.find((v) => v.key === k)?.name || k;
+
+  // Scoreboard: your votes vs agents alone
+  const rows = VERSION_KEYS.map((k) => accounts.find((a) => a.version === k)).filter(Boolean);
+  const sum = (f) => rows.reduce((s, a) => s + Number(a[f]), 0);
+  const line = (name, a, b, c) => { const you = b - a, agents = c - a, diff = b - c;
+    return `<tr><td>${name}</td><td>${money(a)}</td><td>${money(b)} <span class="small ${you >= 0 ? "good" : "bad"}">${you >= 0 ? "+" : ""}${money(you).replace("$-", "-$")}</span></td>
+      <td>${money(c)} <span class="small ${agents >= 0 ? "good" : "bad"}">${agents >= 0 ? "+" : ""}${money(agents).replace("$-", "-$")}</span></td>
+      <td class="${diff >= 0 ? "good" : "bad"}"><b>${diff >= 0 ? "+" : ""}${money(diff).replace("$-", "-$")}</b></td></tr>`; };
+  const board = rows.length ? `<div class="card" style="margin-bottom:16px"><h2>Scoreboard: your votes vs. the agents alone</h2>
+      <div style="overflow-x:auto"><table><tr><th>Version</th><th>Started with</th><th>You (with your votes)</th><th>Agents alone</th><th>Your votes added</th></tr>
+      ${rows.map((a) => line(esc(vName(a.version)), Number(a.start_balance), Number(a.balance), Number(a.shadow_balance))).join("")}
+      ${rows.length > 1 ? line("<b>Total</b>", sum("start_balance"), sum("balance"), sum("shadow_balance")) : ""}</table></div>
+      <p class="small muted">"Agents alone" pretends you took every trade. The last column shows whether your Take/Skip choices helped (green) or hurt (red).</p></div>`
+    : `<div class="card muted" style="margin-bottom:16px">Your paper accounts are created at the next agent check, using your split.</div>`;
+
+  const card = (p) => {
+    const pos = myPos[p.id], mine = myVotes[p.id];
     const left = Math.max(0, Math.round((new Date(p.expires_at) - now) / 1000));
-    const mine = myVotes[p.id];
-    return `<div class="card"><div class="row" style="justify-content:space-between">
-        <h3>${p.side === "buy" ? "Buy" : "Sell"} ${p.pair.replace("_", "/")}</h3><span class="small muted">${esc(p.version)}</span></div>
-      <div class="small">Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}${p.stop_pips ? ` · ${Number(p.stop_pips).toFixed(1)} pip stop` : ""}</div>
-      <div style="margin:8px 0">${(p.votes || []).map((v) => `<div class="vote"><span class="${v.ok ? "good" : "bad"}">${v.ok ? "✔" : "✖"}</span><span>${esc(v.why)}</span></div>`).join("")}</div>
-      ${live ? `<div class="row"><button class="btn ${mine === "take" ? "primary" : ""}" data-vote="take" data-id="${p.id}">Take</button>
+    let foot;
+    if (open.includes(p)) {
+      foot = `<div class="row"><button class="btn ${mine === "take" ? "primary" : ""}" data-vote="take" data-id="${p.id}">Take</button>
           <button class="btn ${mine === "skip" ? "primary" : ""}" data-vote="skip" data-id="${p.id}">Skip</button>
-          <span class="small muted">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left · no vote = ${state.member.default_vote === "follow" ? "take" : "skip"}</span></div>`
-        : `<div class="small muted">Your vote: ${mine || "default"}${p.result_r != null ? ` · Result: <b class="${p.result_r >= 0 ? "good" : "bad"}">${p.result_r}R</b>` : ""}</div>`}</div>`;
+          <span class="small muted">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left · no vote = ${state.member.default_vote === "follow" ? "take" : "skip"}</span></div>`;
+    } else {
+      const counted = pos ? (pos.taken === true ? "counts for your money" : pos.taken === false ? "skipped - agents-alone only" : "") : "you had no money in this version";
+      const res = p.status === "closed"
+        ? ` · <b class="${p.result_r >= 0 ? "good" : "bad"}">${p.result_r > 0 ? "+" : ""}${p.result_r}R</b> (${esc(p.exit_reason)})${pos?.pnl != null ? ` = ${pos.pnl >= 0 ? "+" : ""}${money(pos.pnl).replace("$-", "-$")}` : ""}`
+        : ` · in the trade${p.breakeven ? ", stop moved to breakeven" : ""}`;
+      foot = `<div class="small">Your vote: <b>${mine || "default"}</b> · ${counted}${res}</div>`;
+    }
+    return `<div class="card"><div class="row" style="justify-content:space-between">
+        <h3>${p.side === "buy" ? "Buy" : "Sell"} ${p.pair.replace("_", "/")}</h3>
+        <span class="small muted">${esc(vName(p.version))} · ${p.entry_time ? nyDay(p.entry_time) + " " + nyTime(p.entry_time) + " ET" : ""}</span></div>
+      <div class="small">Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}${p.stop_pips ? ` · ${Number(p.stop_pips).toFixed(1)} pip stop` : ""}</div>
+      ${pos ? `<div class="small muted">Your stake: ${money(pos.risk_usd)} at risk (1% of your ${esc(vName(p.version))} account)</div>` : ""}
+      <details style="margin:8px 0" ${open.includes(p) ? "open" : ""}><summary>why the agents agreed</summary>
+        ${(p.votes || []).map((v) => `<div class="vote"><span class="${v.ok ? "good" : "bad"}">${v.ok ? "✔" : "✖"}</span><span>${esc(v.why)}</span></div>`).join("")}</details>
+      ${foot}</div>`;
   };
+  const checked = lastRun ? `Agents last checked at ${nyTime(lastRun.at)} ET (${nyDay(lastRun.at)}).` : "The agents haven't run yet.";
   el.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">
-      <div><h2>Trade votes</h2><div class="small muted">When the agents propose a trade it appears here for ${state.settings?.vote_window_minutes ?? 5} minutes. Your vote only affects your own paper money.</div></div>
+      <div><h2>Trade votes</h2><div class="small muted">New trade cards stay open for ${state.settings?.vote_window_minutes ?? 5} minutes. Your vote only affects your own paper money. ${checked}</div></div>
       <label class="small">If I don't vote:
         <select id="defVote" ${state.preview ? "disabled" : ""}><option value="follow">follow the agents</option><option value="skip">skip</option></select></label></div></div>
-    ${open.length ? `<div class="grid">${open.map((p) => card(p, true)).join("")}</div>`
-      : `<div class="card muted">No open proposals right now. ${proposals.length ? "" : "The live agents are the next build step; until then this stays empty."}</div>`}
-    ${past.length ? `<h2 style="margin-top:20px">Recent</h2><div class="grid">${past.map((p) => card(p, false)).join("")}</div>` : ""}`;
+    ${state.preview ? `<div class="banner warn">Sample cards - real ones appear once Supabase is connected and the agents run.</div>` : ""}
+    ${board}
+    <h2>Vote now</h2>
+    ${open.length ? `<div class="grid">${open.map(card).join("")}</div>`
+      : `<div class="card muted">No cards waiting for a vote. The agents check every 5 minutes during London (2-5am ET, Aggressive only) and New York (7-10am ET).</div>`}
+    ${active.length ? `<h2 style="margin-top:20px">In trades now</h2><div class="grid">${active.map(card).join("")}</div>` : ""}
+    ${past.length ? `<h2 style="margin-top:20px">Finished (last 3 days)</h2><div class="grid">${past.map(card).join("")}</div>` : ""}`;
   const sel = $("#defVote"); sel.value = state.member.default_vote;
   sel.onchange = async () => { const { error } = await sb.rpc("forex_set_default_vote", { choice: sel.value }); if (!error) state.member.default_vote = sel.value; };
   el.querySelectorAll("[data-vote]").forEach((b) => b.onclick = async () => {
+    if (state.preview) return;
     const { error } = await sb.from("forex_votes").upsert({ proposal_id: Number(b.dataset.id), user_id: state.user.id, choice: b.dataset.vote });
     if (error) alert("Vote not saved: " + error.message); else viewVotes(el);
   });
-  if (open.length) setTimeout(() => { if (state.tab === "votes") viewVotes(el); }, 15000);
+  clearTimeout(state.voteTimer);
+  if (!state.preview) state.voteTimer = setTimeout(() => { if (state.tab === "votes") viewVotes(el); }, open.length ? 15000 : 60000);
 }
 
 // ------------------------------------------------------------ Admin
