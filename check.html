@@ -80,9 +80,26 @@ async function checkActions() {
       if (run.status !== "completed") report("wait", `${name}: running now`, `Started ${when}.`, "");
       else if (run.conclusion === "success") report("pass", `${name}: last run succeeded`, `${when}.`);
       else report("fail", `${name}: last run failed`, `${when} (${run.conclusion}).`,
-        `Open <a href="${esc(run.html_url)}" target="_blank">the failed run</a>, click the red step, and send the error lines to Claude. Common causes: a missing or mistyped secret (OANDA_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_KEY).`);
+        name === "Live agents" ? `The reason and the fix are shown in section 3 under "Last agent run" (sign in first). Full details: <a href="${esc(run.html_url)}" target="_blank">the failed run</a>.`
+          : `Open <a href="${esc(run.html_url)}" target="_blank">the failed run</a>, click the red step, and send the error lines to Claude. A common cause is a wrong OANDA_TOKEN secret.`);
     } catch (e) { report("warn", `${name} workflow`, "Couldn't reach GitHub to check.", "Try again in a minute."); }
   }
+}
+
+// Turn the agents' own error message into plain English and a fix.
+function explainError(msg) {
+  const m = msg || "";
+  const SECRET = (n) => `GitHub → forex-desk → Settings → Secrets and variables → Actions → click the pencil next to <b>${n}</b>, paste the new value, Update secret. Then click "Run live agents now" below.`;
+  if (/OANDA.*\b401\b|Insufficient authorization/i.test(m)) return ["OANDA rejected the price key (token). It was probably revoked or replaced in OANDA Hub.",
+    "In OANDA Hub (DEMO) → Trading Tools → API: Revoke, then Generate, and copy the new token. Then " + SECRET("OANDA_TOKEN")];
+  if (/OANDA_TOKEN is not set/.test(m)) return ["The OANDA_TOKEN secret is missing in GitHub.", "Get a token in OANDA Hub → Trading Tools → API, then add it: " + SECRET("OANDA_TOKEN")];
+  if (/SUPABASE_(URL|SERVICE_KEY) is not set/.test(m)) return ["A Supabase secret is missing in GitHub.", "Add SUPABASE_URL (paper-desk's Project URL) and SUPABASE_SERVICE_KEY (paper-desk → API Keys → Secret key) as repository secrets."];
+  if (/OANDA (request failed: 5\d\d|unreachable)/.test(m)) return ["OANDA's price server was down or too slow, even after 5 tries.", "Nothing to fix on your side - the next run usually works. If it lasts over an hour, check status.oanda.com."];
+  if (/OANDA request failed: 4\d\d/.test(m)) return ["OANDA refused the price request.", "Send this message to Claude."];
+  if (/Supabase .*(failed: 401|failed: 403)/.test(m)) return ["Supabase rejected the agents' key.", "In Supabase (paper-desk) → gear → API Keys, copy the Secret key, then " + SECRET("SUPABASE_SERVICE_KEY")];
+  if (/Supabase .*failed: 404/.test(m)) return ["A database table is missing.", "Run the SQL files again in paper-desk: schema.sql, phase2.sql, chart.sql."];
+  if (/Supabase .*(failed: 5\d\d|unreachable)/.test(m)) return ["Supabase was busy or down, even after 5 tries.", "Nothing to fix on your side - the next run usually works."];
+  return ["The agents hit an unexpected problem.", "Send this message to Claude."];
 }
 
 async function checkSupabase() {
@@ -106,7 +123,7 @@ async function checkSupabase() {
   report("pass", "Your access", `Approved as ${me.role}.`);
 
   const tables = [["forex_settings", "schema.sql"], ["forex_members", "schema.sql"], ["forex_allocations", "schema.sql"], ["forex_proposals", "schema.sql"],
-                  ["forex_votes", "schema.sql"], ["forex_accounts", "phase2.sql"], ["forex_positions", "phase2.sql"], ["forex_runner_state", "phase2.sql"]];
+                  ["forex_votes", "schema.sql"], ["forex_accounts", "phase2.sql"], ["forex_positions", "phase2.sql"], ["forex_runner_state", "phase2.sql"], ["forex_chart", "chart.sql"]];
   for (const [t, file] of tables) {
     const { error } = await sb.from(t).select("*", { head: true, count: "exact" });
     if (!error) report("pass", `Table ${t}`, "Reachable.");
@@ -135,6 +152,18 @@ async function checkSupabase() {
   const detail = `Last check-in ${ago(lr.value.at)}: ${lr.value.new_cards} new card(s), ${lr.value.closed} closed, ${lr.value.open} live.`;
   if (mins <= limit) report("pass", "Live agents are checking in", detail + (busy ? " (session hours: every 5 min)" : " (outside sessions: hourly)"));
   else report("warn", "Live agents are checking in", detail + ` Expected within ${limit} min.`, "GitHub sometimes delays scheduled runs. If this lasts over an hour, open Actions → Live agents and look for a red ✖.");
+
+  const { data: st } = await sb.from("forex_runner_state").select("key,value").in("key", ["last_error", "oanda_ok"]);
+  const S = Object.fromEntries((st || []).map((r) => [r.key, r.value]));
+  if (!S.last_error) report("wait", "Last agent run", "No report yet - it appears after the next run with the new live.py.", "");
+  else if (S.last_error.ok) report("pass", "Last agent run", `Finished without errors ${ago(S.last_error.at)}.`);
+  else { const [what, fix] = explainError(S.last_error.message);
+    report("fail", "Last agent run", `Failed ${ago(S.last_error.at)} (while ${({ settings: "reading the secrets", oanda: "downloading prices", database: "saving to the database", agents: "running the agents" })[S.last_error.stage] || S.last_error.stage}): ${what} Message: "${S.last_error.message}"`, fix); }
+  if (!S.oanda_ok) report("wait", "Last OANDA price download", "No record yet - it appears after the next run.", "");
+  else { const h = (Date.now() - new Date(S.oanda_ok.at)) / 36e5;
+    const d = `Worked ${ago(S.oanda_ok.at)} (${S.oanda_ok.pairs} pairs, newest candle ${new Date(S.oanda_ok.newest_candle).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" })} ET).`;
+    if (h <= (busy ? 0.5 : 2)) report("pass", "Last OANDA price download", d + " The OANDA token works.");
+    else report("warn", "Last OANDA price download", d, "If the agents keep failing, the token may have stopped working - see \"Last agent run\" above."); }
 
   const { data: props } = await sb.from("forex_proposals").select("status,expires_at").in("status", ["open", "active"]);
   const stuck = (props || []).filter((p) => p.status === "open" && Date.now() - new Date(p.expires_at) > 30 * 60000);

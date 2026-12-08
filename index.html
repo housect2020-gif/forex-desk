@@ -54,6 +54,16 @@
   details summary { cursor:pointer; color:var(--accent); font-size:13px; }
   .hidden { display:none !important; }
   .print-only { display:none; }
+  abbr.term { text-decoration:underline dotted; text-underline-offset:3px; cursor:help; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; background:var(--soft); }
+  .pill.up { color:var(--good); } .pill.down { color:var(--bad); } .pill.flat { color:var(--warn); }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:13px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:14px; height:10px; border-radius:2px; margin-right:6px; vertical-align:0; }
+  #chartInfo { min-height:44px; font-size:14px; margin-top:8px; }
+  .lingo-group { margin-bottom:18px; }
+  .lingo-item { padding:10px 0; border-bottom:1px solid var(--line); }
+  .lingo-item.flash { background:var(--soft); border-radius:8px; padding:10px; }
+  .lingo-item .desk { font-size:13px; color:var(--muted); margin-top:2px; }
   @media print {
     header, nav, .banner, .no-print { display:none !important; }
     .print-only { display:block; }
@@ -82,6 +92,8 @@
   <button data-tab="split">My split</button>
   <button data-tab="votes">Trade votes</button>
   <button data-tab="history">History</button>
+  <button data-tab="charts">Charts</button>
+  <button data-tab="lingo">Lingo</button>
   <button data-tab="admin" class="hidden" id="adminTab">Admin</button>
 </nav>
 <main id="main"><div class="center muted">Loading…</div></main>
@@ -153,7 +165,7 @@ function render() {
   const banner = !state.bt ? `<div class="banner warn">No backtest results yet. Run the "Backtest" workflow in GitHub Actions.</div>`
     : state.bt.mode === "demo" ? `<div class="banner warn">These results use <b>made-up demo prices</b>, so they mean nothing about real markets. Run the Backtest workflow with your OANDA token to get real results.</div>`
     : `<div class="banner small">Real OANDA prices, last ${state.bt.days} days. Updated ${esc(state.bt.generated_at)}.</div>`;
-  const view = { agents: viewAgents, backtest: viewBacktest, split: viewSplit, votes: viewVotes, history: viewHistory, admin: viewAdmin }[state.tab];
+  const view = { agents: viewAgents, backtest: viewBacktest, split: viewSplit, votes: viewVotes, history: viewHistory, charts: viewCharts, lingo: viewLingo, admin: viewAdmin }[state.tab];
   $("#main").innerHTML = banner + `<div id="view"></div>`;
   view($("#view"));
 }
@@ -207,9 +219,9 @@ function viewBacktest(el) {
       <h3>${esc(v.name)}</h3><div class="small muted" style="min-height:40px">${esc(v.blurb)}</div>
       <div class="stat"><span>Trades</span><b>${v.trades}</b></div>
       <div class="stat"><span>Return</span><b class="${v.return_pct >= 0 ? "good" : "bad"}">${pct(v.return_pct)}</b></div>
-      <div class="stat"><span>Win rate (need ${v.breakeven_win_rate}%)</span><b>${v.win_rate}%</b></div>
-      <div class="stat"><span>Average per trade</span><b>${v.expectancy_r > 0 ? "+" : ""}${v.expectancy_r}R</b></div>
-      <div class="stat"><span>Worst drop</span><b>${v.max_drawdown_pct}%</b></div>
+      <div class="stat"><span>${term("winrate", "Win rate")} (need ${v.breakeven_win_rate}%)</span><b>${v.win_rate}%</b></div>
+      <div class="stat"><span>${term("expectancy", "Average per trade")}</span><b>${v.expectancy_r > 0 ? "+" : ""}${v.expectancy_r}R</b></div>
+      <div class="stat"><span>${term("drawdown", "Worst drop")}</span><b>${v.max_drawdown_pct}%</b></div>
       <p class="small" style="margin:8px 0 0"><b>${esc(v.verdict)}</b></p></div>`).join("");
   const v = currentVersion();
   const pairs = Object.entries(v.pairs).map(([p, s]) => `<tr><td>${p.replace("_", "/")}</td><td>${s.trades}</td><td>${s.trades ? Math.round(s.wins / s.trades * 100) : 0}%</td><td>${s.r > 0 ? "+" : ""}${s.r}R</td></tr>`).join("");
@@ -219,7 +231,7 @@ function viewBacktest(el) {
   el.innerHTML = `<div class="grid" style="margin-bottom:16px">${cards}</div>
     <div class="grid" style="grid-template-columns:2fr 1fr">
       <div class="card"><h2>${esc(v.name)}: balance after each trade</h2>${curveSvg(v.curve)}</div>
-      <div class="card"><h2>Prop-firm challenge</h2>
+      <div class="card"><h2>${term("prop", "Prop-firm")} challenge</h2>
         ${v.challenge.map((c) => `<div class="stat"><span>Phase ${c.phase} (+${c.target_pct}%)</span></div><p class="small ${c.result.startsWith("Passed") ? "good" : c.result.startsWith("Failed") ? "bad" : "muted"}" style="margin:0 0 8px">${esc(c.result)}</p>`).join("")}
         <p class="small muted">Rules: 5% max daily loss, 12% max total loss.</p>
         <h3 style="margin-top:12px">By pair</h3><table><tr><th>Pair</th><th>Trades</th><th>Wins</th><th>Total</th></tr>${pairs}</table></div>
@@ -324,7 +336,7 @@ async function viewVotes(el) {
       <td>${money(c)} <span class="small ${agents >= 0 ? "good" : "bad"}">${agents >= 0 ? "+" : ""}${money(agents).replace("$-", "-$")}</span></td>
       <td class="${diff >= 0 ? "good" : "bad"}"><b>${diff >= 0 ? "+" : ""}${money(diff).replace("$-", "-$")}</b></td></tr>`; };
   const board = rows.length ? `<div class="card" style="margin-bottom:16px"><h2>Scoreboard: your votes vs. the agents alone</h2>
-      <div style="overflow-x:auto"><table><tr><th>Version</th><th>Started with</th><th>You (with your votes)</th><th>Agents alone</th><th>Your votes added</th></tr>
+      <div style="overflow-x:auto"><table><tr><th>Version</th><th>Started with</th><th>You (with your votes)</th><th>${term("shadow", "Agents alone")}</th><th>Your votes added</th></tr>
       ${rows.map((a) => line(esc(vName(a.version)), Number(a.start_balance), Number(a.balance), Number(a.shadow_balance))).join("")}
       ${rows.length > 1 ? line("<b>Total</b>", sum("start_balance"), sum("balance"), sum("shadow_balance")) : ""}</table></div>
       <p class="small muted">"Agents alone" pretends you took every trade. The last column shows whether your Take/Skip choices helped (green) or hurt (red).</p></div>`
@@ -348,7 +360,8 @@ async function viewVotes(el) {
     return `<div class="card"><div class="row" style="justify-content:space-between">
         <h3>${p.side === "buy" ? "Buy" : "Sell"} ${p.pair.replace("_", "/")}</h3>
         <span class="small muted">${esc(vName(p.version))} · ${p.entry_time ? nyDay(p.entry_time) + " " + nyTime(p.entry_time) + " ET" : ""}</span></div>
-      <div class="small">Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}${p.stop_pips ? ` · ${Number(p.stop_pips).toFixed(1)} pip stop` : ""}</div>
+      <div class="small">${term("entry", "Entry")} ${p.entry} · ${term("stop", "Stop")} ${p.stop} · ${term("target", "Target")} ${p.target}${p.stop_pips ? ` · ${Number(p.stop_pips).toFixed(1)} ${term("pip", "pip")} stop` : ""}
+        · <a href="#" data-chart="${p.id}" data-pair="${p.pair}">show on chart</a></div>
       ${pos ? `<div class="small muted">Your stake: ${money(pos.risk_usd)} at risk (1% of your ${esc(vName(p.version))} account)</div>` : ""}
       <details style="margin:8px 0" ${open.includes(p) ? "open" : ""}><summary>why the agents agreed</summary>
         ${(p.votes || []).map((v) => `<div class="vote"><span class="${v.ok ? "good" : "bad"}">${v.ok ? "✔" : "✖"}</span><span>${esc(v.why)}</span></div>`).join("")}</details>
@@ -368,6 +381,8 @@ async function viewVotes(el) {
     ${past.length ? `<h2 style="margin-top:20px">Finished (last 3 days)</h2><div class="grid">${past.map(card).join("")}</div>` : ""}`;
   const sel = $("#defVote"); sel.value = state.member.default_vote;
   sel.onchange = async () => { const { error } = await sb.rpc("forex_set_default_vote", { choice: sel.value }); if (!error) state.member.default_vote = sel.value; };
+  el.querySelectorAll("[data-chart]").forEach((a) => a.onclick = (e) => { e.preventDefault();
+    Object.assign(state.chart, { mode: "agents", pair: a.dataset.pair, focus: Number(a.dataset.chart), tf: "m5", range: 288 }); goTab("charts"); });
   el.querySelectorAll("[data-vote]").forEach((b) => b.onclick = async () => {
     if (state.preview) return;
     const { error } = await sb.from("forex_votes").upsert({ proposal_id: Number(b.dataset.id), user_id: state.user.id, choice: b.dataset.vote });
@@ -420,7 +435,7 @@ async function viewHistory(el) {
     return { k, n, wins, avg, you, agents, bt, verdict, cls };
   });
   const trackHtml = `<div class="card" style="margin-bottom:16px"><h2>Are we on track?</h2>
-    <div style="overflow-x:auto"><table><tr><th>Version</th><th>Live trades</th><th>Live win rate</th><th>Backtest win rate</th><th>Live avg per trade</th><th>Backtest avg</th><th>Your P&amp;L</th><th>Agents alone</th><th>Verdict</th></tr>
+    <div style="overflow-x:auto"><table><tr><th>Version</th><th>Live trades</th><th>Live win rate</th><th>Backtest win rate</th><th>Live ${term("expectancy", "avg per trade")}</th><th>Backtest avg</th><th>Your P&amp;L</th><th>Agents alone</th><th>Verdict</th></tr>
     ${track.map((t) => `<tr><td>${esc(vName(t.k))}</td><td>${t.n}</td><td>${t.n ? Math.round(t.wins / t.n * 100) + "%" : "-"}</td>
       <td>${t.bt ? t.bt.win_rate + "% (need " + t.bt.breakeven_win_rate + "%)" : "-"}</td>
       <td class="${t.avg >= 0 ? "good" : "bad"}">${t.n ? signed(t.avg) + "R" : "-"}</td><td>${t.bt ? signed(t.bt.expectancy_r) + "R" : "-"}</td>
@@ -475,6 +490,279 @@ async function viewHistory(el) {
     a.download = `forex-desk-history-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click(); URL.revokeObjectURL(a.href);
   };
+}
+
+// ------------------------------------------------------------ Charts
+const PAIRS = ["EUR_USD", "GBP_USD", "USD_JPY", "AUD_USD"];
+state.chart = { mode: "agents", pair: "EUR_USD", tf: "m5", range: 144, patterns: true, focus: null };
+const goTab = (tab) => document.querySelector(`#nav button[data-tab="${tab}"]`)?.click();
+const scriptCache = {};
+const loadScript = (src) => scriptCache[src] || (scriptCache[src] = new Promise((ok, fail) => {
+  const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete scriptCache[src]; fail(); };
+  document.head.appendChild(s); }));
+const etInfo = (sec) => { const p = Object.fromEntries(etParts.formatToParts(new Date(sec * 1000)).map((x) => [x.type, x.value]));
+  return { day: DAYS.indexOf(p.weekday), mins: Number(p.hour) * 60 + Number(p.minute) }; };
+const sessionOf = (sec) => { const { day, mins } = etInfo(sec);
+  if (day < 1 || day > 5) return null;
+  return mins >= 120 && mins < 300 ? "london" : mins >= 420 && mins < 600 ? "ny" : null; };
+const fmtET = (sec, opts) => new Date(sec * 1000).toLocaleString("en-US", { timeZone: "America/New_York", ...opts });
+
+// Same candle rules as the Candle reader agent (agents/team.py)
+function patternsOf(c, prev) {
+  const [, o, h, l, cl] = c, rng = h - l, out = [];
+  if (rng <= 0) return out;
+  const body = Math.max(Math.abs(cl - o), 0.1 * rng), lower = Math.min(o, cl) - l, upper = h - Math.max(o, cl);
+  if (lower >= 2 * body && upper <= 0.3 * rng) out.push({ dir: "up", code: "H", text: "Bullish hammer: long lower wick, buyers pushed price back up." });
+  if (upper >= 2 * body && lower <= 0.3 * rng) out.push({ dir: "down", code: "H", text: "Shooting star (bearish hammer): long upper wick, sellers pushed price back down." });
+  if (prev && cl > prev[2] && cl > o) out.push({ dir: "up", code: "E", text: "Bullish engulfing: closed above the previous candle's high, buyers took control." });
+  if (prev && cl < prev[3] && cl < o) out.push({ dir: "down", code: "E", text: "Bearish engulfing: closed below the previous candle's low, sellers took control." });
+  return out;
+}
+
+function sampleChart() {
+  // Preview mode only: made-up candles so you can see the layout.
+  let p = 1.084, t = Math.floor(Date.now() / 300000) * 300 - 288 * 300, m5 = [];
+  for (let i = 0; i < 288; i++, t += 300) { const o = p, c = o + (Math.sin(i / 25) * 0.00012) + (Math.random() - 0.5) * 0.0006;
+    m5.push([t, +o.toFixed(5), +(Math.max(o, c) + Math.random() * 0.0003).toFixed(5), +(Math.min(o, c) - Math.random() * 0.0003).toFixed(5), +c.toFixed(5)]); p = c; }
+  const h1 = []; for (let i = 0; i < m5.length; i += 12) { const g = m5.slice(i, i + 12);
+    h1.push([g[0][0], g[0][1], Math.max(...g.map((x) => x[2])), Math.min(...g.map((x) => x[3])), g[g.length - 1][4]]); }
+  const lo = Math.min(...m5.map((x) => x[3])), hi = Math.max(...m5.map((x) => x[2]));
+  return { m5, h1, decimals: 5, pip: 0.0001, spread_pips: 1, at: new Date().toISOString(),
+    zones: [{ kind: "demand", bottom: lo + 0.0002, top: lo + 0.0006, born: m5[60][0] }, { kind: "supply", bottom: hi - 0.0005, top: hi - 0.0001, born: m5[120][0] }],
+    trend4h: "up", trend4h_why: "4h: price above its rising 50-average.", trend1h: "flat", trend1h_why: "1h: average is flat or price is on the wrong side - sideways." };
+}
+
+async function viewCharts(el) {
+  const c = state.chart;
+  const pairBtns = PAIRS.map((p) => `<button class="btn ${p === c.pair ? "primary" : ""}" data-pair="${p}">${p.replace("_", "/")}</button>`).join("");
+  el.innerHTML = `<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between">
+      <div class="row"><button class="btn ${c.mode === "agents" ? "primary" : ""}" data-mode="agents">What the agents see</button>
+        <button class="btn ${c.mode === "market" ? "primary" : ""}" data-mode="market">Live market (TradingView)</button></div>
+      <div class="row">${pairBtns}</div></div></div><div id="chartBody"></div>`;
+  el.querySelectorAll("[data-pair]").forEach((b) => b.onclick = () => { c.pair = b.dataset.pair; c.focus = null; viewCharts(el); });
+  el.querySelectorAll("[data-mode]").forEach((b) => b.onclick = () => { c.mode = b.dataset.mode; viewCharts(el); });
+  if (c.mode === "market") return marketChart($("#chartBody"));
+  return agentsChart($("#chartBody"));
+}
+
+async function marketChart(box) {
+  const c = state.chart;
+  box.innerHTML = `<div class="card"><div id="tvChart" style="height:600px"><p class="muted">Loading TradingView…</p></div>
+    <p class="small muted">This is TradingView's live chart using OANDA's prices for ${c.pair.replace("_", "/")}. It starts on 5-minute
+    candles in New York time; change the <abbr class="term" data-term="timeframe" title="${esc(GLOSSARY_BY_KEY.timeframe.def)}">timeframe</abbr>
+    at its top left (try 1h and 4h). The extra line is a 50-candle <abbr class="term" data-term="ma" title="${esc(GLOSSARY_BY_KEY.ma.def)}">moving average</abbr>,
+    the same idea the Trend analyst uses on the 4-hour chart. You can draw and add indicators, but nothing here changes what the agents do.</p></div>`;
+  try {
+    await loadScript("https://s3.tradingview.com/tv.js");
+    $("#tvChart").innerHTML = "";
+    new TradingView.widget({ container_id: "tvChart", autosize: true, symbol: "OANDA:" + c.pair.replace("_", ""), interval: "5",
+      timezone: "America/New_York", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light", style: "1",
+      locale: "en", allow_symbol_change: true, withdateranges: true, hide_side_toolbar: false,
+      studies: [{ id: "MAExp@tv-basicstudies", inputs: { length: 50 } }] });
+  } catch (e) {
+    $("#tvChart").innerHTML = `<p class="bad">Couldn't load TradingView. Check your internet connection or ad blocker, then reload.</p>`;
+  }
+}
+
+async function agentsChart(box) {
+  const c = state.chart;
+  let payload = null, trades = [];
+  if (state.preview) {
+    try { payload = await (await fetch("data/chart_sample.json", { cache: "no-store" })).json(); } catch (e) { payload = sampleChart(); }
+    const m = payload.m5, k = m.length - 70, e0 = m[k][4], pip = payload.pip;
+    trades = [{ id: -1, side: "buy", entry_time: new Date((m[k][0] + 300) * 1000).toISOString(), entry: e0, stop: e0 - 8 * pip, target: e0 + 24 * pip,
+                status: "active", breakeven: false }];      // sample trade, preview only
+  } else {
+    const since = new Date(Date.now() - 7 * 864e5).toISOString();
+    const [ch, pr] = await Promise.all([
+      sb.from("forex_chart").select("payload,updated_at").eq("pair", c.pair).maybeSingle(),
+      sb.from("forex_proposals").select("*").eq("pair", c.pair).gte("created_at", since).neq("status", "cancelled"),
+    ]);
+    if (ch.error) { box.innerHTML = `<div class="card"><p class="bad">Chart data isn't set up yet.</p><p class="small muted">Run supabase/chart.sql in paper-desk, then wait for the next agent run.</p></div>`; return; }
+    payload = ch.data?.payload; trades = pr.data || [];
+  }
+  if (!payload) { box.innerHTML = `<div class="card muted">No chart data yet for ${c.pair.replace("_", "/")}. It appears after the next agent run.</div>`; return; }
+  const ranges = c.tf === "m5" ? [[72, "6h"], [144, "12h"], [288, "24h"]] : [[72, "3 days"], [120, "5 days"], [168, "7 days"]];
+  if (!ranges.some(([n]) => n === c.range)) c.range = ranges[1][0];
+  const t = (k) => `<abbr class="term" data-term="${k}" title="${esc(GLOSSARY_BY_KEY[k].def)}">`;
+  const trendPill = (dir, why) => `<span class="pill ${dir}">${dir === "up" ? "▲ up" : dir === "down" ? "▼ down" : "◆ sideways"}</span> <span class="small muted">${esc(why)}</span>`;
+  box.innerHTML = `<div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div><b>${c.pair.replace("_", "/")}</b> <span class="small muted">· updated ${esc(fmtET(Date.parse(payload.at) / 1000, { hour: "2-digit", minute: "2-digit" }))} ET
+        (the agents save this every 5 minutes during the windows, hourly otherwise)</span></div>
+      <div class="row">
+        <button class="btn ${c.tf === "m5" ? "primary" : ""}" data-tf="m5">5-minute</button><button class="btn ${c.tf === "h1" ? "primary" : ""}" data-tf="h1">1-hour</button>
+        <select id="chRange">${ranges.map(([n, l]) => `<option value="${n}">${l}</option>`).join("")}</select>
+        <label class="small"><input type="checkbox" id="chPat" ${c.patterns ? "checked" : ""}> candle patterns (inside the windows)</label></div></div>
+    <div class="small" style="margin:8px 0">${t("trend")}Trend</abbr> on the 4-hour chart: ${trendPill(payload.trend4h, payload.trend4h_why)}<br>
+      On the 1-hour chart: ${trendPill(payload.trend1h, payload.trend1h_why)}</div>
+    <div id="chartSvg"></div>
+    <div id="chartInfo" class="muted">Hover over (or tap) a candle to read it.</div>
+    <div class="legend">
+      <span><i style="background:var(--good)"></i>candle closed higher</span><span><i style="background:var(--bad)"></i>candle closed lower</span>
+      <span><i style="background:rgba(36,87,197,.12)"></i>New York window</span><span><i style="background:rgba(125,80,200,.12)"></i>London window</span>
+      <span><i style="background:rgba(31,122,77,.18);border:1px dashed var(--good)"></i>${t("demand")}demand zone</abbr></span>
+      <span><i style="background:rgba(179,38,30,.15);border:1px dashed var(--bad)"></i>${t("supply")}supply zone</abbr></span>
+      <span><b class="good">▲</b>/<b class="bad">▼</b> ${t("hammer")}H = hammer</abbr>, ${t("engulfing")}E = engulfing</abbr></span>
+      <span><i style="background:var(--accent)"></i>${t("entry")}entry</abbr></span><span><i style="background:var(--bad)"></i>${t("stop")}stop</abbr></span><span><i style="background:var(--good)"></i>${t("target")}target</abbr></span></div>
+    <details style="margin-top:10px"><summary>How to read this chart</summary><ol class="small" style="padding-left:18px">
+      <li>Each bar is a ${t("candle")}candle</abbr>: the thick part (body) runs from open to close, the thin lines (${t("wick")}wicks</abbr>) show the highest and lowest prices.</li>
+      <li>Look at the trend pills first. The agents only buy in a 4-hour uptrend and only sell in a downtrend.</li>
+      <li>Then the shaded columns: the agents only start trades inside a ${t("session")}session window</abbr>.</li>
+      <li>Then the boxes: Balanced and Strict wait for price to come back into a fresh zone that matches the trend (demand for buys, supply for sells).</li>
+      <li>Finally the small triangles: a hammer or engulfing candle in the right direction, inside a zone, inside a window, is what triggers a trade card.</li>
+      <li>Blue, red and green lines are trades the agents proposed: where they got in, where they'd give up, where they'd take profit.</li></ol></details>
+  </div>`;
+  box.querySelectorAll("[data-tf]").forEach((b) => b.onclick = () => { c.tf = b.dataset.tf; c.range = 0; agentsChart(box); });
+  $("#chRange").value = c.range; $("#chRange").onchange = (e) => { c.range = Number(e.target.value); agentsChart(box); };
+  $("#chPat").onchange = (e) => { c.patterns = e.target.checked; agentsChart(box); };
+  drawAgentsChart($("#chartSvg"), payload, trades);
+}
+
+function drawAgentsChart(box, payload, trades) {
+  const c = state.chart, all = c.tf === "m5" ? payload.m5 : payload.h1;
+  const step = c.tf === "m5" ? 300 : 3600;
+  const cs = all.slice(-c.range), n = cs.length;
+  if (n < 3) { box.innerHTML = `<p class="muted">Not enough candles yet.</p>`; return; }
+  const dec = payload.decimals || 5, t0 = cs[0][0], tEnd = cs[n - 1][0] + step;
+  const W = 1000, H = 440, L = 8, R = 78, T = 10, B = 30, pw = W - L - R, ph = H - T - B, cw = pw / n;
+  const shown = trades.filter((p) => { const et = Date.parse(p.entry_time) / 1000, xt = p.exit_time ? Date.parse(p.exit_time) / 1000 : Infinity;
+    return et < tEnd && xt >= t0; });
+  const focus = shown.find((p) => p.id === c.focus);
+  let lo = Math.min(...cs.map((x) => x[3])), hi = Math.max(...cs.map((x) => x[2]));
+  for (const p of (focus ? [focus] : shown)) for (const v of [p.entry, p.stop, p.target]) { lo = Math.min(lo, +v); hi = Math.max(hi, +v); }
+  const padP = (hi - lo) * 0.06 || 0.001; lo -= padP; hi += padP;
+  const X = (i) => L + (i + 0.5) * cw, Y = (v) => T + (hi - v) / (hi - lo) * ph;
+  const xOf = (sec) => sec <= t0 ? L : sec >= tEnd ? L + pw : L + (sec - t0) / (tEnd - t0) * pw;
+  const g = [];
+  // session shading
+  for (let i = 0; i < n; i++) { const s = sessionOf(cs[i][0]); if (!s) continue;
+    g.push(`<rect x="${(L + i * cw).toFixed(1)}" y="${T}" width="${(cw + 0.5).toFixed(1)}" height="${ph}" fill="${s === "ny" ? "rgba(36,87,197,.10)" : "rgba(125,80,200,.10)"}"/>`); }
+  // price grid + axis
+  const ticks = 6, span = hi - lo;
+  for (let k = 0; k <= ticks; k++) { const v = lo + span * k / ticks, y = Y(v);
+    g.push(`<line x1="${L}" x2="${L + pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`,
+           `<text x="${L + pw + 6}" y="${(y + 4).toFixed(1)}" font-size="12" fill="var(--muted)">${v.toFixed(dec)}</text>`); }
+  // time axis
+  const every = Math.max(1, Math.round(n / 7)); let lastDay = "";
+  for (let i = 0; i < n; i += every) { const d = fmtET(cs[i][0], { month: "short", day: "numeric" });
+    const lab = c.tf === "m5" ? (d !== lastDay ? d + " " : "") + fmtET(cs[i][0], { hour: "2-digit", minute: "2-digit", hour12: false }) : d + " " + fmtET(cs[i][0], { hour: "numeric" });
+    lastDay = d; g.push(`<text x="${X(i).toFixed(1)}" y="${H - 8}" font-size="12" fill="var(--muted)" text-anchor="${i === 0 ? "start" : "middle"}">${esc(lab)}</text>`); }
+  // zones
+  for (const z of payload.zones || []) { if (z.top < lo || z.bottom > hi) continue;
+    const x0 = xOf(z.born), y0 = Y(Math.min(z.top, hi)), y1 = Y(Math.max(z.bottom, lo)), demand = z.kind === "demand";
+    g.push(`<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(L + pw - x0).toFixed(1)}" height="${Math.max(2, y1 - y0).toFixed(1)}"
+      fill="${demand ? "rgba(31,122,77,.16)" : "rgba(179,38,30,.13)"}" stroke="${demand ? "var(--good)" : "var(--bad)"}" stroke-dasharray="4 3"/>`,
+      `<text x="${(x0 + 4).toFixed(1)}" y="${(demand ? y1 - 4 : y0 + 13).toFixed(1)}" font-size="12" fill="${demand ? "var(--good)" : "var(--bad)"}">${demand ? "Demand zone" : "Supply zone"}</text>`); }
+  // candles
+  const bw = Math.max(1, cw * 0.65);
+  for (let i = 0; i < n; i++) { const [, o, h, l, cl] = cs[i], up = cl >= o, col = up ? "var(--good)" : "var(--bad)", x = X(i);
+    g.push(`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Y(h).toFixed(1)}" y2="${Y(l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`,
+           `<rect x="${(x - bw / 2).toFixed(1)}" y="${Y(Math.max(o, cl)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Y(o) - Y(cl))).toFixed(1)}" fill="${col}"/>`); }
+  // pattern markers
+  const pats = cs.map((x, i) => patternsOf(x, i ? cs[i - 1] : all[all.length - n - 1]));
+  if (c.patterns) pats.forEach((ps, i) => { if (!sessionOf(cs[i][0])) return;   // only where the agents look
+    ps.forEach((p, k) => { const x = X(i);
+    g.push(p.dir === "up" ? `<text x="${x.toFixed(1)}" y="${(Y(cs[i][3]) + 13 + k * 11).toFixed(1)}" font-size="10" text-anchor="middle" fill="var(--good)">▲${p.code}</text>`
+                          : `<text x="${x.toFixed(1)}" y="${(Y(cs[i][2]) - 4 - k * 11).toFixed(1)}" font-size="10" text-anchor="middle" fill="var(--bad)">▼${p.code}</text>`); }); });
+  // trades
+  for (const p of shown) { const et = Date.parse(p.entry_time) / 1000, x0 = xOf(et), x1 = p.exit_time ? xOf(Date.parse(p.exit_time) / 1000) : L + pw;
+    const dim = focus && p !== focus ? 0.35 : 1;
+    for (const [v, col, name, dash] of [[p.target, "var(--good)", "Target", "5 3"], [p.stop, p.breakeven ? "var(--warn)" : "var(--bad)", p.breakeven ? "Stop (moved)" : "Stop", "5 3"], [p.entry, "var(--accent)", "Entry", ""]]) {
+      const y = Y(+(name === "Stop (moved)" ? p.entry : v)); if (y < T || y > T + ph) continue;
+      g.push(`<line x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${dim}"/>`,
+             `<text x="${(x1 - 4).toFixed(1)}" y="${(y - 4).toFixed(1)}" font-size="11" text-anchor="end" fill="${col}" opacity="${dim}">${name} ${(+v).toFixed(dec)}</text>`); }
+    const ey = Y(+p.entry);
+    g.push(`<text x="${x0.toFixed(1)}" y="${(p.side === "buy" ? ey + 16 : ey - 6).toFixed(1)}" font-size="13" text-anchor="middle" fill="var(--accent)" opacity="${dim}">${p.side === "buy" ? "⬆ BUY" : "⬇ SELL"}</text>`);
+    if (p.status === "closed") g.push(`<text x="${x1.toFixed(1)}" y="${(T + 14).toFixed(1)}" font-size="11" text-anchor="end" fill="${p.result_r >= 0 ? "var(--good)" : "var(--bad)"}" opacity="${dim}">${p.result_r > 0 ? "+" : ""}${p.result_r}R (${esc(p.exit_reason)})</text>`); }
+  // hover layer
+  g.push(`<line id="xh" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>`);
+  for (let i = 0; i < n; i++) g.push(`<rect data-i="${i}" x="${(L + i * cw).toFixed(1)}" y="${T}" width="${cw.toFixed(1)}" height="${ph}" fill="transparent"/>`);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${c.pair} ${c.tf === "m5" ? "5-minute" : "1-hour"} candles with the agents' zones and trades" style="display:block;touch-action:pan-y">${g.join("")}</svg>`;
+  const svg = box.querySelector("svg");
+  const show = (e) => { const i = Number(e.target?.dataset?.i); if (Number.isNaN(i)) return;
+    const [sec, o, h, l, cl] = cs[i], s = sessionOf(sec), pip = payload.pip || 0.0001;
+    $("#xh").setAttribute("x1", X(i)); $("#xh").setAttribute("x2", X(i)); $("#xh").setAttribute("opacity", 1);
+    $("#chartInfo").innerHTML = `<b>${esc(fmtET(sec, { weekday: "short", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))} ET</b>
+      · Open ${o.toFixed(dec)} · High ${h.toFixed(dec)} · Low ${l.toFixed(dec)} · Close ${cl.toFixed(dec)}
+      · <span class="${cl >= o ? "good" : "bad"}">${cl >= o ? "+" : ""}${((cl - o) / pip).toFixed(1)} pips</span>, range ${((h - l) / pip).toFixed(1)} pips
+      ${s ? `· inside the ${s === "ny" ? "New York" : "London"} window` : ""}
+      ${pats[i].length ? "<br>" + pats[i].map((p) => `<span class="${p.dir === "up" ? "good" : "bad"}">${esc(p.text)}</span>`).join("<br>") : ""}`; };
+  svg.addEventListener("mousemove", show); svg.addEventListener("click", show);
+  svg.addEventListener("mouseleave", () => $("#xh")?.setAttribute("opacity", 0));
+}
+
+// ------------------------------------------------------------ Lingo (trading words in plain English)
+const GLOSSARY = [
+  ["The basics", [
+    ["forex", "Forex", "The foreign exchange market: swapping one currency for another. It runs 24 hours a day, Sunday evening to Friday afternoon (New York time).", "Your desk trades it on paper only."],
+    ["pair", "Currency pair", "Two currencies quoted against each other, like EUR/USD. The price says how many of the second you pay for one of the first.", "EUR/USD at 1.0840 means 1 euro costs 1.0840 US dollars."],
+    ["long", "Buy (long)", "Betting the first currency in the pair will rise against the second.", "A BUY card on EUR/USD wins if the euro gets stronger than the dollar."],
+    ["short", "Sell (short)", "Betting the first currency will fall. You can sell first and buy back later.", "A SELL card on GBP/USD wins if the pound weakens."],
+    ["pip", "Pip", "The standard small step in a currency price: 0.0001 for most pairs, 0.01 for yen pairs.", "EUR/USD moving from 1.0840 to 1.0850 is 10 pips. A '8.2 pip stop' is a stop 0.00082 away."],
+    ["spread", "Spread", "The gap between the buy and sell price. It's what the broker charges, so every trade starts slightly negative.", "The agents count about 1 pip of spread on EUR/USD as a cost in every result."],
+    ["lot", "Lot", "Trade size. 1 standard lot = 100,000 units of the first currency. On EUR/USD, 1 lot moves about $10 per pip.", "The Position sizer turns '1% risk' into lots, e.g. 4.02 lots."],
+    ["leverage", "Leverage", "Borrowing from the broker to control a bigger position than your cash. It magnifies wins and losses.", "Not used on your desk - sizes come from risk, and it's paper money."],
+    ["paper", "Paper trading", "Practising with pretend money at real prices. Nothing real is bought or sold.", "Everything on this desk is paper trading."],
+    ["prop", "Prop firm", "A company that lets you trade its money if you pass a test ('challenge'), then keeps a share of the profits.", "The Backtest tab shows whether each version would have passed a 2-step challenge."],
+  ]],
+  ["Reading charts", [
+    ["candle", "Candle (candlestick)", "One bar on the chart covering a fixed time. It shows where price opened, closed, and its highest and lowest point.", "On the 5-minute chart, each candle is 5 minutes of trading."],
+    ["ohlc", "Open, high, low, close", "The four prices a candle records: first, highest, lowest and last price of its time period.", "Hover over a candle on the Charts tab to see its four prices."],
+    ["wick", "Wick", "The thin line above or below a candle's body. It shows prices that were reached but pushed back - a sign of rejection.", "A long lower wick means sellers pushed down but buyers pushed back up."],
+    ["timeframe", "Timeframe", "How much time each candle covers: 5 minutes, 1 hour, 4 hours, and so on. Higher timeframes show the bigger picture.", "The agents read the trend on 4h, zones on 1h, and entries on 5m."],
+    ["hammer", "Hammer", "A candle with a small body and a long wick on one side. A long lower wick (buyers rejected low prices) is bullish; a long upper wick (shooting star) is bearish.", "Marked ▲H or ▼H on the agents' chart."],
+    ["engulfing", "Engulfing candle", "A candle that closes beyond the previous candle's high (bullish) or low (bearish), showing one side took control.", "Marked ▲E or ▼E on the agents' chart."],
+    ["doji", "Doji", "A candle that closes almost where it opened: buyers and sellers are evenly matched, so it signals indecision.", "The agents don't trade on these - they wait for a clearer candle."],
+    ["ma", "Moving average", "The average closing price of the last N candles, drawn as a smooth line. It filters out noise to show direction.", "The Trend analyst uses a 50-candle average on the 4-hour chart."],
+  ]],
+  ["The trading setup", [
+    ["session", "Session / window", "The hours when a big financial centre is open. Most price movement happens then. Also called a 'kill zone'.", "London 2-5am ET (Aggressive only) and New York 7-10am ET. The header clock shows which is open."],
+    ["trend", "Trend", "The overall direction: up (higher highs), down (lower lows) or sideways (no clear direction).", "The agents only buy in an uptrend and only sell in a downtrend; sideways = no trade."],
+    ["demand", "Demand zone", "A price area where buyers stepped in strongly before (the last candle before a big rally). Price often bounces up from it again.", "Green boxes on the agents' chart. Buys happen here."],
+    ["supply", "Supply zone", "A price area where sellers stepped in strongly before (the last candle before a big drop). Price often turns down from it again.", "Red boxes on the agents' chart. Sells happen here."],
+    ["fresh", "Fresh zone", "A zone price hasn't come back to yet. The first return is the strongest; after that, the leftover orders are used up.", "The Zone mapper only counts fresh zones and uses each one once."],
+    ["confluence", "Confluence", "Several separate reasons agreeing at the same time. More agreement = a better trade.", "A trade card needs the session, trend, zone, candle and R:R agents all to say yes."],
+    ["backtest", "Backtest", "Running a strategy's rules over past prices to see how it would have done.", "The Backtest tab: 180 days of real OANDA prices."],
+  ]],
+  ["Managing risk", [
+    ["entry", "Entry", "The price where a trade starts.", "The blue line on a trade."],
+    ["stop", "Stop loss", "A price where you get out to limit the loss if you're wrong. Decided before the trade starts.", "The red line. The agents put it just beyond the signal candle or the zone."],
+    ["target", "Take profit (target)", "A price where you get out with your profit.", "The green line: 3x the stop distance for Strict and Balanced, 2x for Aggressive."],
+    ["r", "R (risk unit)", "Results measured in 'how many times what you risked'. Lose the full stop = -1R; hit a 1:3 target = +3R.", "A +1.86R trade made 1.86 times the money it risked."],
+    ["rr", "Risk:reward (R:R)", "How much you could win compared to how much you could lose. 1:3 means risking $1 to make $3.", "At 1:3 you only need to win about 1 trade in 4 to break even."],
+    ["size", "Position size", "How big the trade is, worked out so that hitting the stop loses a set amount (here 1% of the account).", "The Position sizer: lots = dollars at risk / (stop distance x value per pip)."],
+    ["breakeven", "Breakeven", "Moving the stop to the entry price once a trade is going well, so it can no longer lose.", "Strict does this at +1.5R. The stop line turns yellow and says 'moved'."],
+    ["winrate", "Win rate", "The share of trades that made money.", "Compare it with the 'need X%' figure: that's the win rate required to break even at that R:R."],
+    ["expectancy", "Average per trade (expectancy)", "The average result per trade in R, after costs. Above 0 = the strategy makes money over many trades.", "Shown as 'Average per trade' on the Backtest and History tabs."],
+    ["drawdown", "Drawdown (worst drop)", "The biggest fall from a high point of the account before it recovered. It tells you how painful the bad stretches are.", "Shown as 'Worst drop' on the Backtest tab."],
+    ["profitfactor", "Profit factor", "Total money won divided by total money lost. Above 1 = profitable; 1.5+ is solid.", "Shown in the backtest results file."],
+    ["shadow", "Agents alone", "What your account would be if you had taken every trade the agents proposed, ignoring your votes.", "The Trade votes scoreboard compares it with your real (voted) balance."],
+  ]],
+];
+const GLOSSARY_BY_KEY = Object.fromEntries(GLOSSARY.flatMap(([, items]) => items.map(([k, term, def, desk]) => [k, { term, def, desk }])));
+const term = (k, label) => `<abbr class="term" data-term="${k}" title="${esc(GLOSSARY_BY_KEY[k].def)}">${label ?? esc(GLOSSARY_BY_KEY[k].term)}</abbr>`;
+document.addEventListener("click", (e) => {            // tap a dotted word to jump to its explanation
+  const a = e.target.closest?.("abbr.term"); if (!a || !state.member) return;
+  state.lingoFocus = a.dataset.term; goTab("lingo"); });
+
+function viewLingo(el) {
+  const draw = (q) => {
+    q = (q || "").toLowerCase();
+    $("#lingoList").innerHTML = GLOSSARY.map(([group, items]) => {
+      const hits = items.filter(([k, t, d, desk]) => !q || (t + d + desk).toLowerCase().includes(q));
+      return hits.length ? `<div class="lingo-group"><h2>${esc(group)}</h2>${hits.map(([k, t, d, desk]) =>
+        `<div class="lingo-item" id="lingo-${k}"><b>${esc(t)}</b><div>${esc(d)}</div><div class="desk">On your desk: ${esc(desk)}</div></div>`).join("")}</div>` : "";
+    }).join("") || `<p class="muted">No match.</p>`;
+  };
+  el.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between">
+      <div><h2>Trading lingo</h2><div class="small muted">Every word the desk uses, in plain English. Words with a dotted underline anywhere on the site link here.</div></div>
+      <input id="lingoQ" placeholder="Search, e.g. pip" style="font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)"></div>
+    <div id="lingoList" style="margin-top:12px"></div></div>`;
+  draw("");
+  $("#lingoQ").oninput = (e) => draw(e.target.value);
+  if (state.lingoFocus) { const it = $("#lingo-" + state.lingoFocus);
+    if (it) { it.classList.add("flash"); it.scrollIntoView({ block: "center" }); } state.lingoFocus = null; }
 }
 
 // ------------------------------------------------------------ Admin
