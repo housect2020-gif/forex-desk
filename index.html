@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex agent desk</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2128; --muted:#5f6b7a; --line:#e3e6ea;
+          --accent:#2457c5; --good:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; --soft:#eef2fb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2128; --text:#e6e9ee; --muted:#9aa4b2; --line:#2e343d;
+            --accent:#7aa2ff; --good:#5fd39a; --bad:#ff8a80; --warn:#ffc65c; --soft:#222a3a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; font-weight:600; }
+  header .who { margin-left:auto; color:var(--muted); font-size:13px; }
+  nav { display:flex; gap:4px; padding:0 20px; background:var(--card); border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav button { background:none; border:0; border-bottom:2px solid transparent; padding:11px 12px; color:var(--muted); font:inherit; cursor:pointer; white-space:nowrap; }
+  nav button.on { color:var(--text); border-bottom-color:var(--accent); font-weight:600; }
+  main { max-width:1100px; margin:0 auto; padding:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .good { color:var(--good); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  h2 { font-size:17px; margin:0 0 10px; } h3 { font-size:15px; margin:0 0 6px; }
+  .label { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-top:8px; }
+  button.btn { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+  button.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.btn:disabled { opacity:.45; cursor:not-allowed; }
+  .banner { padding:10px 14px; border-radius:10px; background:var(--soft); margin-bottom:16px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:500; font-size:13px; }
+  .stat { display:flex; justify-content:space-between; padding:3px 0; font-size:14px; }
+  .pick { cursor:pointer; } .pick.on { outline:2px solid var(--accent); }
+  .bar { height:8px; background:var(--line); border-radius:4px; overflow:hidden; }
+  .bar > span { display:block; height:100%; background:var(--accent); }
+  .center { min-height:70vh; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .vote { display:flex; gap:8px; padding:4px 0; font-size:14px; }
+  input[type=range] { width:100%; }
+  details summary { cursor:pointer; color:var(--accent); font-size:13px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Forex agent desk</h1>
+  <span class="who" id="who"></span>
+  <button class="btn hidden" id="signout">Sign out</button>
+</header>
+<nav id="nav" class="hidden">
+  <button data-tab="agents" class="on">Agents</button>
+  <button data-tab="backtest">Backtest</button>
+  <button data-tab="split">My split</button>
+  <button data-tab="votes">Trade votes</button>
+  <button data-tab="admin" class="hidden" id="adminTab">Admin</button>
+</nav>
+<main id="main"><div class="center muted">Loading…</div></main>
+
+<script>
+const cfg = window.FOREX_CONFIG || {};
+const configured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-PROJECT");
+const sb = configured ? supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (n) => "$" + Number(n).toLocaleString(undefined, {maximumFractionDigits: 0});
+const pct = (n) => (n > 0 ? "+" : "") + Number(n).toFixed(1) + "%";
+const VERSION_KEYS = ["strict", "balanced", "aggressive"];
+
+const state = { user: null, member: null, settings: null, bt: null, tab: "agents", pickVersion: "balanced", preview: false };
+
+// ------------------------------------------------------------ sign-in
+async function boot() {
+  try { state.bt = await (await fetch("data/backtest.json", {cache: "no-store"})).json(); } catch (e) { state.bt = null; }
+  if (!configured) {
+    state.preview = true;
+    state.member = { email: "preview", role: "admin", paper_balance: 100000, default_vote: "follow" };
+    return showApp();
+  }
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return showSignIn();
+  state.user = session.user;
+  const { data, error } = await sb.rpc("forex_join");
+  if (error) return showMessage("Something went wrong", esc(error.message) + "<br><br>Did you run supabase/schema.sql?");
+  if (data.status === "closed") return showMessage("This desk is private", "Only approved members can sign in right now.");
+  if (data.status === "pending") return showMessage("Waiting for approval", "The admin needs to approve you before you can use the desk.");
+  if (data.status === "blocked") return showMessage("No access", "Your access has been turned off.");
+  const { data: me } = await sb.from("forex_members").select("*").eq("user_id", state.user.id).single();
+  state.member = me;
+  const { data: s } = await sb.from("forex_settings").select("*").single();
+  state.settings = s;
+  showApp();
+}
+
+function showSignIn() {
+  $("#main").innerHTML = `<div class="center"><div class="card" style="max-width:380px">
+    <h2>Forex agent desk</h2>
+    <p class="muted">A team of agents that tries the trading process from the video on paper money.</p>
+    <button class="btn primary" id="google">Sign in with Google</button></div></div>`;
+  $("#google").onclick = () => sb.auth.signInWithOAuth({ provider: "google",
+    options: { redirectTo: location.origin + location.pathname } });
+}
+
+function showMessage(title, body) {
+  $("#main").innerHTML = `<div class="center"><div class="card" style="max-width:420px"><h2>${title}</h2><p class="muted">${body}</p></div></div>`;
+  if (sb) { $("#signout").classList.remove("hidden"); }
+}
+
+$("#signout").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+function showApp() {
+  $("#who").textContent = state.preview ? "Preview mode (Supabase not connected yet)" : state.member.email;
+  if (!state.preview) $("#signout").classList.remove("hidden");
+  $("#nav").classList.remove("hidden");
+  if (state.member.role === "admin") $("#adminTab").classList.remove("hidden");
+  document.querySelectorAll("#nav button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll("#nav button").forEach((x) => x.classList.toggle("on", x === b));
+    state.tab = b.dataset.tab; render();
+  });
+  render();
+}
+
+function render() {
+  const banner = !state.bt ? `<div class="banner warn">No backtest results yet. Run the "Backtest" workflow in GitHub Actions.</div>`
+    : state.bt.mode === "demo" ? `<div class="banner warn">These results use <b>made-up demo prices</b>, so they mean nothing about real markets. Run the Backtest workflow with your OANDA token to get real results.</div>`
+    : `<div class="banner small">Real OANDA prices, last ${state.bt.days} days. Updated ${esc(state.bt.generated_at)}.</div>`;
+  const view = { agents: viewAgents, backtest: viewBacktest, split: viewSplit, votes: viewVotes, admin: viewAdmin }[state.tab];
+  $("#main").innerHTML = banner + `<div id="view"></div>`;
+  view($("#view"));
+}
+
+function versionPicker(onPick) {
+  const vs = state.bt ? state.bt.versions : [];
+  return `<div class="row" style="margin-bottom:14px">${vs.map((v) =>
+    `<button class="btn ${v.key === state.pickVersion ? "primary" : ""}" data-pick="${v.key}">${esc(v.name)}</button>`).join("")}</div>`;
+}
+function wirePicker(el, rerender) {
+  el.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => { state.pickVersion = b.dataset.pick; rerender(el); });
+}
+const currentVersion = () => state.bt?.versions.find((v) => v.key === state.pickVersion);
+
+// ------------------------------------------------------------ Agents
+function viewAgents(el) {
+  const agents = state.bt?.agents || [];
+  const v = currentVersion();
+  const steps = [["bars", "5-minute candles checked"], ["session", "Session gate said yes"], ["trend", "Trend analyst said yes"],
+                 ["zone", "Zone mapper said yes"], ["candle", "Candle reader saw a signal"], ["rr", "R:R checker approved"], ["skeptic", "Skeptic didn't veto = trades"]];
+  const funnel = v ? `<div class="card" style="margin-bottom:16px"><h2>How the team filters trades: ${esc(v.name)}</h2>
+    ${versionPicker()}
+    ${steps.map(([k, label]) => { const n = v.funnel[k], top = v.funnel.bars || 1;
+      return `<div class="small" style="margin:6px 0">${label}: <b>${n.toLocaleString()}</b></div>
+              <div class="bar"><span style="width:${Math.max(0.5, n / top * 100)}%"></span></div>`; }).join("")}
+    <p class="small muted">Each agent can stop a trade. Most of the time the answer is "not now", which is how it should be.</p></div>` : "";
+  el.innerHTML = funnel + `<div class="grid">${agents.map((a) => `<div class="card">
+      <h3>${esc(a.name)}</h3>
+      <div class="label">What</div><div>${esc(a.what)}</div>
+      <div class="label">How</div><div>${esc(a.how)}</div>
+      <div class="label">Why</div><div>${esc(a.why)}</div></div>`).join("")}</div>`;
+  wirePicker(el, viewAgents);
+}
+
+// ------------------------------------------------------------ Backtest
+function curveSvg(curve) {
+  if (!curve || curve.length < 2) return `<p class="muted small">No trades yet.</p>`;
+  const W = 640, H = 180, ys = curve.map((p) => p.b), lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
+  const pts = curve.map((p, i) => `${(i / (curve.length - 1) * W).toFixed(1)},${(H - (p.b - lo) / span * (H - 10) - 5).toFixed(1)}`).join(" ");
+  const base = H - (100000 - lo) / span * (H - 10) - 5;
+  const color = ys[ys.length - 1] >= 100000 ? "var(--good)" : "var(--bad)";
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:200px" role="img" aria-label="Account balance after each trade">
+    ${base >= 0 && base <= H ? `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-dasharray="4 4"/>` : ""}
+    <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/></svg>
+    <div class="row small muted" style="justify-content:space-between"><span>Start ${money(100000)}</span><span>Low ${money(lo)} · High ${money(hi)}</span></div>`;
+}
+
+function viewBacktest(el) {
+  if (!state.bt) { el.innerHTML = ""; return; }
+  const cards = state.bt.versions.map((v) => `<div class="card pick ${v.key === state.pickVersion ? "on" : ""}" data-pick="${v.key}">
+      <h3>${esc(v.name)}</h3><div class="small muted" style="min-height:40px">${esc(v.blurb)}</div>
+      <div class="stat"><span>Trades</span><b>${v.trades}</b></div>
+      <div class="stat"><span>Return</span><b class="${v.return_pct >= 0 ? "good" : "bad"}">${pct(v.return_pct)}</b></div>
+      <div class="stat"><span>Win rate (need ${v.breakeven_win_rate}%)</span><b>${v.win_rate}%</b></div>
+      <div class="stat"><span>Average per trade</span><b>${v.expectancy_r > 0 ? "+" : ""}${v.expectancy_r}R</b></div>
+      <div class="stat"><span>Worst drop</span><b>${v.max_drawdown_pct}%</b></div>
+      <p class="small" style="margin:8px 0 0"><b>${esc(v.verdict)}</b></p></div>`).join("");
+  const v = currentVersion();
+  const pairs = Object.entries(v.pairs).map(([p, s]) => `<tr><td>${p.replace("_", "/")}</td><td>${s.trades}</td><td>${s.trades ? Math.round(s.wins / s.trades * 100) : 0}%</td><td>${s.r > 0 ? "+" : ""}${s.r}R</td></tr>`).join("");
+  const trades = v.recent.map((t) => `<tr><td>${esc(t.opened)}</td><td>${t.pair.replace("_", "/")}</td><td>${t.side}</td><td>${esc(t.signal)}</td>
+      <td>${t.lots}</td><td>${esc(t.exit)}</td><td class="${t.r >= 0 ? "good" : "bad"}">${t.r > 0 ? "+" : ""}${t.r}R</td>
+      <td><details><summary>why</summary><ul class="small" style="padding-left:18px;margin:4px 0">${t.why.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details></td></tr>`).join("");
+  el.innerHTML = `<div class="grid" style="margin-bottom:16px">${cards}</div>
+    <div class="grid" style="grid-template-columns:2fr 1fr">
+      <div class="card"><h2>${esc(v.name)}: balance after each trade</h2>${curveSvg(v.curve)}</div>
+      <div class="card"><h2>Prop-firm challenge</h2>
+        ${v.challenge.map((c) => `<div class="stat"><span>Phase ${c.phase} (+${c.target_pct}%)</span></div><p class="small ${c.result.startsWith("Passed") ? "good" : c.result.startsWith("Failed") ? "bad" : "muted"}" style="margin:0 0 8px">${esc(c.result)}</p>`).join("")}
+        <p class="small muted">Rules: 5% max daily loss, 12% max total loss.</p>
+        <h3 style="margin-top:12px">By pair</h3><table><tr><th>Pair</th><th>Trades</th><th>Wins</th><th>Total</th></tr>${pairs}</table></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Latest trades (New York time)</h2>
+      ${trades ? `<div style="overflow-x:auto"><table><tr><th>Opened</th><th>Pair</th><th>Side</th><th>Signal</th><th>Lots</th><th>Exit</th><th>Result</th><th></th></tr>${trades}</table></div>` : `<p class="muted">No trades.</p>`}</div>`;
+  wirePicker(el, viewBacktest);
+}
+
+// ------------------------------------------------------------ My split
+async function viewSplit(el) {
+  let alloc = { strict: 34, balanced: 33, aggressive: 33 };
+  if (!state.preview) {
+    const { data } = await sb.from("forex_allocations").select("version,pct");
+    (data || []).forEach((r) => alloc[r.version] = Number(r.pct));
+  }
+  const bal = Number(state.member.paper_balance);
+  const info = Object.fromEntries((state.bt?.versions || []).map((v) => [v.key, v]));
+  el.innerHTML = `<div class="card"><h2>Split your ${money(bal)} paper money across the versions</h2>
+    <p class="small muted">Each share becomes its own paper account, so you can compare them fairly.</p>
+    ${VERSION_KEYS.map((k) => `<div style="margin:14px 0"><div class="row" style="justify-content:space-between">
+        <b>${esc(info[k]?.name || k)}</b><span id="amt-${k}"></span></div>
+        <input type="range" min="0" max="100" step="1" value="${alloc[k]}" data-k="${k}">
+        <div class="small muted">${info[k] ? `${esc(info[k].blurb)} Backtest: ${pct(info[k].return_pct)}, ${info[k].trades} trades.` : ""}</div></div>`).join("")}
+    <div class="row"><b id="total"></b><span class="small muted" id="totalHint"></span>
+      <button class="btn primary" id="saveSplit">Save</button>
+      <span id="saved" class="small good"></span></div></div>`;
+  const update = () => {
+    const total = VERSION_KEYS.reduce((s, k) => s + alloc[k], 0);
+    VERSION_KEYS.forEach((k) => $("#amt-" + k).textContent = `${alloc[k]}% = ${money(bal * alloc[k] / 100)}`);
+    $("#total").textContent = `Total: ${total}%`;
+    $("#total").className = total === 100 ? "good" : "bad";
+    $("#totalHint").textContent = total === 100 ? "" : "must be exactly 100%";
+    $("#saveSplit").disabled = total !== 100 || state.preview;
+    $("#saved").textContent = "";
+  };
+  el.querySelectorAll("input[type=range]").forEach((r) => r.oninput = () => { alloc[r.dataset.k] = Number(r.value); update(); });
+  $("#saveSplit").onclick = async () => {
+    const rows = VERSION_KEYS.map((k) => ({ user_id: state.user.id, version: k, pct: alloc[k], updated_at: new Date().toISOString() }));
+    const { error } = await sb.from("forex_allocations").upsert(rows);
+    $("#saved").textContent = error ? "Error: " + error.message : "Saved.";
+  };
+  update();
+}
+
+// ------------------------------------------------------------ Trade votes
+async function viewVotes(el) {
+  let proposals = [], myVotes = {};
+  if (!state.preview) {
+    const since = new Date(Date.now() - 3 * 864e5).toISOString();
+    const { data } = await sb.from("forex_proposals").select("*").gte("created_at", since).order("created_at", { ascending: false }).limit(50);
+    proposals = data || [];
+    const { data: v } = await sb.from("forex_votes").select("proposal_id,choice");
+    (v || []).forEach((r) => myVotes[r.proposal_id] = r.choice);
+  }
+  const now = Date.now();
+  const open = proposals.filter((p) => p.status === "open" && new Date(p.expires_at) > now);
+  const past = proposals.filter((p) => !open.includes(p));
+  const card = (p, live) => {
+    const left = Math.max(0, Math.round((new Date(p.expires_at) - now) / 1000));
+    const mine = myVotes[p.id];
+    return `<div class="card"><div class="row" style="justify-content:space-between">
+        <h3>${p.side === "buy" ? "Buy" : "Sell"} ${p.pair.replace("_", "/")}</h3><span class="small muted">${esc(p.version)}</span></div>
+      <div class="small">Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}${p.stop_pips ? ` · ${Number(p.stop_pips).toFixed(1)} pip stop` : ""}</div>
+      <div style="margin:8px 0">${(p.votes || []).map((v) => `<div class="vote"><span class="${v.ok ? "good" : "bad"}">${v.ok ? "✔" : "✖"}</span><span>${esc(v.why)}</span></div>`).join("")}</div>
+      ${live ? `<div class="row"><button class="btn ${mine === "take" ? "primary" : ""}" data-vote="take" data-id="${p.id}">Take</button>
+          <button class="btn ${mine === "skip" ? "primary" : ""}" data-vote="skip" data-id="${p.id}">Skip</button>
+          <span class="small muted">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left · no vote = ${state.member.default_vote === "follow" ? "take" : "skip"}</span></div>`
+        : `<div class="small muted">Your vote: ${mine || "default"}${p.result_r != null ? ` · Result: <b class="${p.result_r >= 0 ? "good" : "bad"}">${p.result_r}R</b>` : ""}</div>`}</div>`;
+  };
+  el.innerHTML = `<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">
+      <div><h2>Trade votes</h2><div class="small muted">When the agents propose a trade it appears here for ${state.settings?.vote_window_minutes ?? 5} minutes. Your vote only affects your own paper money.</div></div>
+      <label class="small">If I don't vote:
+        <select id="defVote" ${state.preview ? "disabled" : ""}><option value="follow">follow the agents</option><option value="skip">skip</option></select></label></div></div>
+    ${open.length ? `<div class="grid">${open.map((p) => card(p, true)).join("")}</div>`
+      : `<div class="card muted">No open proposals right now. ${proposals.length ? "" : "The live agents are the next build step; until then this stays empty."}</div>`}
+    ${past.length ? `<h2 style="margin-top:20px">Recent</h2><div class="grid">${past.map((p) => card(p, false)).join("")}</div>` : ""}`;
+  const sel = $("#defVote"); sel.value = state.member.default_vote;
+  sel.onchange = async () => { const { error } = await sb.rpc("forex_set_default_vote", { choice: sel.value }); if (!error) state.member.default_vote = sel.value; };
+  el.querySelectorAll("[data-vote]").forEach((b) => b.onclick = async () => {
+    const { error } = await sb.from("forex_votes").upsert({ proposal_id: Number(b.dataset.id), user_id: state.user.id, choice: b.dataset.vote });
+    if (error) alert("Vote not saved: " + error.message); else viewVotes(el);
+  });
+  if (open.length) setTimeout(() => { if (state.tab === "votes") viewVotes(el); }, 15000);
+}
+
+// ------------------------------------------------------------ Admin
+async function viewAdmin(el) {
+  if (state.preview) { el.innerHTML = `<div class="card muted">Member management appears here once Supabase is connected.</div>`; return; }
+  const { data: members } = await sb.from("forex_members").select("*").order("created_at");
+  const { data: s } = await sb.from("forex_settings").select("*").single();
+  el.innerHTML = `<div class="card" style="margin-bottom:16px"><h2>Access</h2>
+      <label class="row"><input type="checkbox" id="openToggle" ${s.allow_new_members ? "checked" : ""}>
+      Let new people request access (you still approve each one)</label>
+      <p class="small muted">Off = only you can sign in. Anyone else who tries sees "This desk is private".</p></div>
+    <div class="card"><h2>Members</h2><div style="overflow-x:auto"><table>
+      <tr><th>Email</th><th>Role</th><th>Status</th><th>Paper money</th><th></th></tr>
+      ${(members || []).map((m) => `<tr><td>${esc(m.email)}</td><td>${m.role}</td><td>${m.status}</td>
+        <td><input type="number" value="${m.paper_balance}" step="1000" min="0" style="width:120px" data-bal="${m.user_id}"></td>
+        <td class="row">${m.role === "admin" ? "" : `
+          ${m.status !== "approved" ? `<button class="btn" data-act="approved" data-id="${m.user_id}">Approve</button>` : ""}
+          ${m.status !== "blocked" ? `<button class="btn" data-act="blocked" data-id="${m.user_id}">Block</button>` : ""}`}
+          <button class="btn" data-save="${m.user_id}">Save money</button></td></tr>`).join("")}
+    </table></div></div>`;
+  $("#openToggle").onchange = async (e) => { await sb.rpc("forex_admin_set_open", { open_to_new: e.target.checked }); };
+  el.querySelectorAll("[data-act]").forEach((b) => b.onclick = async () => {
+    const { error } = await sb.rpc("forex_admin_set_member", { target: b.dataset.id, new_status: b.dataset.act, new_balance: null });
+    if (error) alert(error.message); viewAdmin(el);
+  });
+  el.querySelectorAll("[data-save]").forEach((b) => b.onclick = async () => {
+    const val = Number(el.querySelector(`[data-bal="${b.dataset.save}"]`).value);
+    const { error } = await sb.rpc("forex_admin_set_member", { target: b.dataset.save, new_status: null, new_balance: val });
+    if (error) alert(error.message); else { if (b.dataset.save === state.user.id) state.member.paper_balance = val; b.textContent = "Saved"; }
+  });
+}
+
+boot();
+</script>
+</body>
+</html>

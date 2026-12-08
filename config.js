@@ -1,0 +1,7 @@
+// Fill these in from Supabase > Project Settings > API (your "paper-desk" project).
+// The anon / publishable key is meant to be public: the database rules (schema.sql)
+// are what keep each person's data private.
+window.FOREX_CONFIG = {
+  SUPABASE_URL: "https://YOUR-PROJECT-REF.supabase.co",
+  SUPABASE_ANON_KEY: "YOUR-ANON-OR-PUBLISHABLE-KEY",
+};
