@@ -185,7 +185,16 @@ create policy "change vote while open" on public.forex_votes
                 where p.id = proposal_id and p.status = 'open' and p.expires_at > now())
   );
 
+-- Newer Supabase projects don't open new tables to signed-in users automatically.
+-- These grants let the website reach the tables; the row rules above still decide which rows.
+grant usage on schema public to authenticated;
+grant select on public.forex_settings, public.forex_members, public.forex_proposals to authenticated;
+grant select, insert, update on public.forex_allocations, public.forex_votes to authenticated;
+
 grant execute on function public.forex_join() to authenticated;
 grant execute on function public.forex_admin_set_member(uuid, text, numeric) to authenticated;
 grant execute on function public.forex_admin_set_open(boolean) to authenticated;
 grant execute on function public.forex_set_default_vote(text) to authenticated;
+
+-- Tell Supabase to notice the changes right away
+notify pgrst, 'reload schema';
