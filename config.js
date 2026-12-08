@@ -3,5 +3,5 @@
 // are what keep each person's data private.
 window.FOREX_CONFIG = {
   SUPABASE_URL: "https://gmclthmvtzqpynlwaxeq.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR-ANON-OR-PUBLISHABLE-KEY",
+  SUPABASE_ANON_KEY: "sb_publishable_wBMC-4_NsgJCh5-yoKc_LA_NJrMYm0W",
 };
