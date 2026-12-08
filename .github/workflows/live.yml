@@ -1,0 +1,33 @@
+name: Live agents
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 6-16 * * 1-5"   # every 5 min, Mon-Fri, covering London + New York windows (UTC)
+    - cron: "7 * * * *"          # once an hour, all week, to close trades that run late
+
+concurrency:
+  group: live-agents
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the agents on the newest candles
+        env:
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          SITE_URL: https://housect2020-gif.github.io/forex-desk/
+        run: python agents/live.py
