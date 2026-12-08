@@ -42,6 +42,24 @@ def _parse_time(s):
     return datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
 
 
+def _get_json(req):
+    """GET with a few retries, because busy servers sometimes answer 5xx for a moment."""
+    import time
+    import urllib.error
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 4:
+                raise SystemExit(f"OANDA request failed: {e.code} {e.read().decode()[:300]}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == 4:
+                raise SystemExit(f"OANDA unreachable: {e}")
+        print("OANDA busy, retrying ...", flush=True)
+        time.sleep(2 ** attempt * 3)
+
+
 def fetch_m5(pair, start, end, token):
     """Download completed 5-minute mid-price candles from OANDA, 5000 at a time."""
     out = []
@@ -57,8 +75,7 @@ def fetch_m5(pair, start, end, token):
             OANDA_URL.format(pair=pair) + "?" + params,
             headers={"Authorization": "Bearer " + token},
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.load(resp)
+        data = _get_json(req)
         batch = [c for c in data.get("candles", []) if c.get("complete")]
         if not batch:
             break

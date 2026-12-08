@@ -15,6 +15,8 @@ import json
 import os
 import smtplib
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -54,13 +56,22 @@ class SupabaseDB:
         if prefer:
             headers["Prefer"] = prefer
         data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(url, data=data, headers=headers, method=method)
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                text = resp.read().decode()
-        except urllib.error.HTTPError as e:
-            raise SystemExit(f"Supabase {method} {table} failed: {e.code} {e.read().decode()}")
-        return json.loads(text) if text else None
+        for attempt in range(5):
+            req = urllib.request.Request(url, data=data, headers=headers, method=method)
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    text = resp.read().decode()
+                return json.loads(text) if text else None
+            except urllib.error.HTTPError as e:
+                detail = e.read().decode()[:300]
+                if e.code < 500 or attempt == 4:          # 4xx = our mistake, don't retry
+                    raise SystemExit(f"Supabase {method} {table} failed: {e.code} {detail}")
+                print(f"Supabase busy ({e.code}), retrying in {2 ** attempt * 3}s ...", flush=True)
+            except (urllib.error.URLError, TimeoutError) as e:
+                if attempt == 4:
+                    raise SystemExit(f"Supabase {method} {table} unreachable: {e}")
+                print(f"Supabase unreachable ({e}), retrying ...", flush=True)
+            time.sleep(2 ** attempt * 3)              # 3, 6, 12, 24 seconds
 
     def settings(self):
         return self._req("GET", "forex_settings", {"select": "*"})[0]
@@ -75,7 +86,8 @@ class SupabaseDB:
         return self._req("GET", "forex_accounts", {"select": "*"})
 
     def insert_accounts(self, rows):
-        self._req("POST", "forex_accounts", body=rows, prefer="return=minimal")
+        self._req("POST", "forex_accounts", {"on_conflict": "user_id,version"}, rows,
+                  prefer="return=minimal,resolution=ignore-duplicates")
 
     def update_account(self, user_id, version, fields):
         self._req("PATCH", "forex_accounts", {"user_id": f"eq.{user_id}", "version": f"eq.{version}"}, fields)
@@ -106,7 +118,8 @@ class SupabaseDB:
 
     def insert_positions(self, rows):
         if rows:
-            self._req("POST", "forex_positions", body=rows, prefer="return=minimal")
+            self._req("POST", "forex_positions", {"on_conflict": "proposal_id,user_id"}, rows,
+                      prefer="return=minimal,resolution=ignore-duplicates")
 
     def get_state(self, key):
         out = self._req("GET", "forex_runner_state", {"select": "value", "key": f"eq.{key}"})
