@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forex desk - health check</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2128; --muted:#5f6b7a; --line:#e3e6ea; --good:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; --accent:#2457c5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171c; --card:#1d2128; --text:#e6e9ee; --muted:#9aa4b2; --line:#2e343d; --good:#5fd39a; --bad:#ff8a80; --warn:#ffc65c; --accent:#7aa2ff; } }
+  body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:900px; margin:0 auto; padding:24px 20px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:24px 0 8px; }
+  .muted { color:var(--muted); } .small { font-size:13px; }
+  .row { display:grid; grid-template-columns:28px 1fr; gap:8px; padding:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:8px; }
+  .icon { font-size:18px; line-height:1.3; }
+  .pass .icon { color:var(--good); } .fail .icon { color:var(--bad); } .warn .icon { color:var(--warn); } .wait .icon { color:var(--muted); }
+  .fix { margin-top:4px; font-size:13px; color:var(--muted); }
+  .summary { padding:12px 14px; border-radius:10px; background:var(--card); border:1px solid var(--line); margin:16px 0; font-weight:600; }
+  a { color:var(--accent); } button { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--text); cursor:pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Forex desk: health check</h1>
+  <div class="muted small">Checks every part of the setup and says how to fix anything that's wrong. <a href="./">Back to the desk</a> · <button id="again">Run again</button></div>
+  <div class="summary" id="summary">Running checks…</div>
+  <div id="out"></div>
+</main>
+<script>
+const REPO = "housect2020-gif/forex-desk";
+const out = document.getElementById("out");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const results = [];
+function section(title) { out.insertAdjacentHTML("beforeend", `<h2>${esc(title)}</h2>`); }
+function report(status, name, detail, fix) {
+  results.push(status);
+  const icon = { pass: "✔", fail: "✖", warn: "!", wait: "–" }[status];
+  out.insertAdjacentHTML("beforeend", `<div class="row ${status}"><div class="icon">${icon}</div><div><b>${esc(name)}</b>
+    ${detail ? `<div class="small">${esc(detail)}</div>` : ""}${fix && status !== "pass" ? `<div class="fix">How to fix: ${fix}</div>` : ""}</div></div>`);
+}
+const ago = (iso) => { const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
+async function text(path) { const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? r.text() : null; }
+
+async function checkFiles() {
+  section("1. Files on the website");
+  const html = await text("index.html");
+  if (!html) report("fail", "index.html", "Not found.", "Upload index.html to the repo.");
+  else if (html.includes("Scoreboard: your votes")) report("pass", "index.html is the phase 2 version", "Has the scoreboard and live trade cards.");
+  else report("fail", "index.html is still the phase 1 version", "The Trade votes tab won't show the scoreboard.", "Upload the index.html from forex-desk-phase2.zip (Add file → Upload files), then wait 1-2 minutes.");
+  for (const [f, what] of [["agents/live.py", "live agent runner"], ["agents/backtest.py", "backtest engine"], ["agents/team.py", "the agents"], ["agents/oanda.py", "price download"]]) {
+    const t = await text(f);
+    if (!t) report("fail", f, `Missing (${what}).`, "Upload the agents folder.");
+    else if (f === "agents/backtest.py" && !t.includes("on_open")) report("fail", f, "Old version - the live runner needs the new one.", "Upload agents/backtest.py from forex-desk-phase2.zip.");
+    else report("pass", f, what);
+  }
+  const bt = await text("data/backtest.json");
+  if (!bt) { report("fail", "Backtest results", "data/backtest.json not found.", "Actions → Backtest → Run workflow."); return; }
+  try {
+    const j = JSON.parse(bt);
+    const days = (Date.now() - new Date(j.generated_at.replace(" UTC", "Z").replace(" ", "T"))) / 864e5;
+    if (j.mode !== "oanda") report("warn", "Backtest results", "Still the made-up demo results.", "Actions → Backtest → Run workflow (needs the OANDA_TOKEN secret).");
+    else if (days > 8) report("warn", "Backtest results", `Real prices, but ${Math.round(days)} days old.`, "It should refresh every Sunday. Check Actions → Backtest for errors.");
+    else report("pass", "Backtest results", `Real OANDA prices, ${j.days} days, updated ${j.generated_at}.`);
+  } catch (e) { report("fail", "Backtest results", "File is damaged.", "Run the Backtest workflow again."); }
+}
+
+async function checkActions() {
+  section("2. GitHub Actions (the robots)");
+  for (const [file, name, maxH] of [["backtest.yml", "Backtest", 24 * 8], ["live.yml", "Live agents", null]]) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/runs?per_page=1`);
+      if (r.status === 404) { report("fail", `${name} workflow`, `.github/workflows/${file} not found.`, `Add file → Create new file named .github/workflows/${file} and paste its contents.`); continue; }
+      const j = await r.json();
+      const run = j.workflow_runs?.[0];
+      if (!run) { report("warn", `${name} workflow`, "Exists but has never run.", `Actions → ${name} → Run workflow.`); continue; }
+      const when = ago(run.created_at);
+      if (run.status !== "completed") report("wait", `${name}: running now`, `Started ${when}.`, "");
+      else if (run.conclusion === "success") report("pass", `${name}: last run succeeded`, `${when}.`);
+      else report("fail", `${name}: last run failed`, `${when} (${run.conclusion}).`,
+        `Open <a href="${esc(run.html_url)}" target="_blank">the failed run</a>, click the red step, and send the error lines to Claude. Common causes: a missing or mistyped secret (OANDA_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_KEY).`);
+    } catch (e) { report("warn", `${name} workflow`, "Couldn't reach GitHub to check.", "Try again in a minute."); }
+  }
+}
+
+async function checkSupabase() {
+  section("3. Database (Supabase)");
+  const cfg = window.FOREX_CONFIG || {};
+  if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes("YOUR-PROJECT")) {
+    report("fail", "config.js", "Supabase address and key aren't filled in.", "Edit config.js on GitHub with paper-desk's Project URL and publishable/anon key."); return;
+  }
+  if (/\/rest\/v1/.test(cfg.SUPABASE_URL)) report("fail", "config.js URL", "Ends with /rest/v1/.", "Edit config.js and delete /rest/v1/ from the end of the URL.");
+  else if (cfg.SUPABASE_URL.includes("owobaxyh")) report("fail", "config.js URL", "This is the sports project, not paper-desk.", "Replace the URL and key in config.js with paper-desk's.");
+  else report("pass", "config.js", cfg.SUPABASE_URL);
+  if (/^(sb_secret_)/.test(cfg.SUPABASE_ANON_KEY || "")) report("fail", "config.js key", "That's the SECRET key - it must never be in config.js.", "Replace it with the publishable/anon key right away, then delete and recreate the secret key in Supabase (API Keys).");
+  if (!window.supabase) { report("fail", "Supabase library", "Couldn't load.", "Check your internet connection or ad blocker and reload."); return; }
+  const sb = supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { report("warn", "Signed in", "You're not signed in, so the database checks are skipped.", `<a href="./">Sign in on the desk</a>, then come back and click Run again.`); return; }
+  report("pass", "Signed in", session.user.email);
+  const { data: me, error: je } = await sb.rpc("forex_join");
+  if (je) { report("fail", "Setup script (schema.sql)", je.message, "Run supabase/schema.sql in the paper-desk SQL Editor."); return; }
+  if (me.status !== "approved") { report("fail", "Your access", `Status: ${me.status}.`, "Make sure the admin email in schema.sql is your Google email, then run it again."); return; }
+  report("pass", "Your access", `Approved as ${me.role}.`);
+
+  const tables = [["forex_settings", "schema.sql"], ["forex_members", "schema.sql"], ["forex_allocations", "schema.sql"], ["forex_proposals", "schema.sql"],
+                  ["forex_votes", "schema.sql"], ["forex_accounts", "phase2.sql"], ["forex_positions", "phase2.sql"], ["forex_runner_state", "phase2.sql"]];
+  for (const [t, file] of tables) {
+    const { error } = await sb.from(t).select("*", { head: true, count: "exact" });
+    if (!error) report("pass", `Table ${t}`, "Reachable.");
+    else if (/permission denied/i.test(error.message) || error.code === "42501") report("fail", `Table ${t}`, "Exists but signed-in users can't reach it (403).", `Run supabase/${file} again in paper-desk - it includes the grant lines.`);
+    else report("fail", `Table ${t}`, error.message, `Run supabase/${file} in the paper-desk SQL Editor.`);
+  }
+  const { error: ce } = await sb.from("forex_proposals").select("entry_time,signal,breakeven,exit_reason").limit(1);
+  if (ce) report("fail", "Phase 2 columns", ce.message, "Run supabase/phase2.sql in paper-desk.");
+  else report("pass", "Phase 2 columns", "Proposals table has the live-trading columns.");
+
+  const { data: alloc } = await sb.from("forex_allocations").select("version,pct");
+  const total = (alloc || []).reduce((s, a) => s + Number(a.pct), 0);
+  if (Math.round(total) === 100) report("pass", "Your money split", (alloc || []).map((a) => `${a.version} ${a.pct}%`).join(", "));
+  else report("warn", "Your money split", `Adds up to ${total}%.`, "Open My split, set it to 100%, and Save.");
+
+  const { data: accts } = await sb.from("forex_accounts").select("version,balance,shadow_balance");
+  if (accts && accts.length) report("pass", "Your paper accounts", accts.map((a) => `${a.version} $${Math.round(a.balance).toLocaleString()}`).join(", "));
+  else report("warn", "Your paper accounts", "Not created yet.", "They're created on the next Live agents run (Actions → Live agents → Run workflow).");
+
+  const { data: lr } = await sb.from("forex_runner_state").select("value,updated_at").eq("key", "last_run").maybeSingle();
+  if (!lr) { report("fail", "Live agents reached the database", "No check-in found yet.", "Run Actions → Live agents. If it fails, check the SUPABASE_URL and SUPABASE_SERVICE_KEY secrets."); return; }
+  const mins = (Date.now() - new Date(lr.value.at)) / 60000;
+  const utc = new Date(), ny = new Date(utc.toLocaleString("en-US", { timeZone: "America/New_York" }));
+  const busy = ny.getDay() >= 1 && ny.getDay() <= 5 && utc.getUTCHours() >= 6 && utc.getUTCHours() < 17;
+  const limit = busy ? 20 : 90;
+  const detail = `Last check-in ${ago(lr.value.at)}: ${lr.value.new_cards} new card(s), ${lr.value.closed} closed, ${lr.value.open} live.`;
+  if (mins <= limit) report("pass", "Live agents are checking in", detail + (busy ? " (session hours: every 5 min)" : " (outside sessions: hourly)"));
+  else report("warn", "Live agents are checking in", detail + ` Expected within ${limit} min.`, "GitHub sometimes delays scheduled runs. If this lasts over an hour, open Actions → Live agents and look for a red ✖.");
+
+  const { data: props } = await sb.from("forex_proposals").select("status,expires_at").in("status", ["open", "active"]);
+  const stuck = (props || []).filter((p) => p.status === "open" && Date.now() - new Date(p.expires_at) > 30 * 60000);
+  if (stuck.length) report("warn", "Vote windows", `${stuck.length} card(s) still open 30+ min after their timer.`, "The live run should close them; check Actions → Live agents for errors.");
+  else report("pass", "Vote windows", `${(props || []).length} card(s) live, none stuck.`);
+}
+
+async function runAll() {
+  out.innerHTML = ""; results.length = 0;
+  document.getElementById("summary").textContent = "Running checks…";
+  await checkFiles(); await checkActions(); await checkSupabase();
+  const f = results.filter((s) => s === "fail").length, w = results.filter((s) => s === "warn").length;
+  const s = document.getElementById("summary");
+  s.textContent = f ? `✖ ${f} problem(s) to fix${w ? `, ${w} warning(s)` : ""}.` : w ? `! All working, ${w} thing(s) to keep an eye on.` : "✔ Everything is working.";
+  s.style.color = f ? "var(--bad)" : w ? "var(--warn)" : "var(--good)";
+}
+document.getElementById("again").onclick = runAll;
+runAll();
+</script>
+</body>
+</html>

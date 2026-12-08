@@ -361,7 +361,8 @@ async function viewAdmin(el) {
   el.innerHTML = `<div class="card" style="margin-bottom:16px"><h2>Access</h2>
       <label class="row"><input type="checkbox" id="openToggle" ${s.allow_new_members ? "checked" : ""}>
       Let new people request access (you still approve each one)</label>
-      <p class="small muted">Off = only you can sign in. Anyone else who tries sees "This desk is private".</p></div>
+      <p class="small muted">Off = only you can sign in. Anyone else who tries sees "This desk is private".</p>
+      <p class="small"><a href="check.html">Open the health check</a>: tests every part of the setup.</p></div>
     <div class="card"><h2>Members</h2><div style="overflow-x:auto"><table>
       <tr><th>Email</th><th>Role</th><th>Status</th><th>Paper money</th><th></th></tr>
       ${(members || []).map((m) => `<tr><td>${esc(m.email)}</td><td>${m.role}</td><td>${m.status}</td>
