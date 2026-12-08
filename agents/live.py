@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import oanda  # noqa: E402
 from backtest import run_version  # noqa: E402
-from team import NY, SPREAD_PIPS, VERSIONS, pip_size, usd_per_quote  # noqa: E402
+from team import NY, SPREAD_PIPS, VERSIONS, pip_size, trend_of, usd_per_quote  # noqa: E402
 
 FRESH_MINUTES = 15          # only post signals this recent (protects against late runs)
 REPLAY_DAYS = 10
@@ -120,6 +120,10 @@ class SupabaseDB:
         if rows:
             self._req("POST", "forex_positions", {"on_conflict": "proposal_id,user_id"}, rows,
                       prefer="return=minimal,resolution=ignore-duplicates")
+
+    def upsert_charts(self, rows):
+        self._req("POST", "forex_chart", {"on_conflict": "pair"}, rows,
+                  prefer="resolution=merge-duplicates,return=minimal")
 
     def get_state(self, key):
         out = self._req("GET", "forex_runner_state", {"select": "value", "key": f"eq.{key}"})
@@ -237,10 +241,12 @@ def run(db, data, now, log=print):
     still_live = {(p["version"], p["pair"]) for p in proposals if p["status"] != "closed"}
     last_seen = db.get_state("last_seen") or {}
     new_cards = []
+    zones_now = {}
     for key, v in VERSIONS.items():
         signals = []
         subset = {p: data[p] for p in v["pairs"] if p in data}
-        run_version(key, v, subset, on_open=lambda pair, tr: signals.append((pair, tr)), live=True)
+        run_version(key, v, subset, on_open=lambda pair, tr: signals.append((pair, tr)), live=True,
+                    snapshot=zones_now)
         seen = parse_ts(last_seen[key]) if key in last_seen else now - timedelta(minutes=FRESH_MINUTES)
         for pair, tr in signals:
             et = tr["entry_time"]
@@ -276,7 +282,38 @@ def run(db, data, now, log=print):
     db.set_state("last_run", {"at": ts(now), "new_cards": len(new_cards), "closed": closed,
                               "open": len(still_live)})
     log(f"Done: {len(new_cards)} new, {closed} closed, {len(still_live)} live")
+    save_charts(db, data, zones_now, now, log)
     return new_cards
+
+
+def chart_payload(pair, d, zones, now):
+    """Recent candles, fresh zones and trends for the website's 'What the agents see' chart."""
+    dec = 3 if pair.endswith("JPY") else 5
+    row = lambda c: [int(c.t.timestamp()), round(c.o, dec), round(c.h, dec), round(c.l, dec), round(c.c, dec)]
+    h1 = [c for c in d["h1"] if c.end <= now]
+    h4 = [c for c in d["h4"] if c.end <= now]
+    t4, why4 = trend_of(h4[-120:], "4h")
+    t1, why1 = trend_of(h1[-120:], "1h")
+    return {
+        "m5": [row(c) for c in d["m5"][-288:]],
+        "h1": [row(c) for c in h1[-168:]],
+        "zones": [{"kind": z["kind"], "bottom": round(z["bottom"], dec), "top": round(z["top"], dec),
+                   "born": int(z["born"].timestamp())} for z in zones],
+        "trend4h": t4, "trend4h_why": why4, "trend1h": t1, "trend1h_why": why1,
+        "pip": pip_size(pair), "spread_pips": SPREAD_PIPS.get(pair, 1.5), "decimals": dec,
+        "at": ts(now),
+    }
+
+
+def save_charts(db, data, zones_now, now, log=print):
+    """Optional: a chart problem must never stop the trading agents."""
+    try:
+        rows = [{"pair": p, "payload": chart_payload(p, d, zones_now.get(p, []), now), "updated_at": ts(now)}
+                for p, d in data.items()]
+        db.upsert_charts(rows)
+        log(f"Saved charts for {len(rows)} pairs")
+    except (SystemExit, Exception) as e:  # noqa: BLE001
+        log(f"Chart not saved (the agents still ran fine): {e}")
 
 
 def email_alert(cards):
@@ -296,21 +333,49 @@ def email_alert(cards):
     print("Email sent")
 
 
+def report(db, now, stage, message):
+    """Save why a run failed (or that it worked), so the check page can explain it."""
+    if db is None:
+        return
+    try:
+        db.set_state("last_error", {"at": ts(now), "ok": stage == "ok", "stage": stage, "message": message})
+    except (SystemExit, Exception) as e:  # noqa: BLE001 - reporting must never hide the real error
+        print(f"(Couldn't save the error report: {e})")
+
+
 def main():
-    for k in ("OANDA_TOKEN", "SUPABASE_URL", "SUPABASE_SERVICE_KEY"):
-        if not os.environ.get(k):
-            raise SystemExit(f"{k} is not set. Add it as a GitHub secret.")
     now = datetime.now(timezone.utc)
-    if now.astimezone(NY).weekday() == 5:
-        print("Saturday - market closed.")
-    db = SupabaseDB(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
-    pairs = sorted({p for v in VERSIONS.values() for p in v["pairs"]})
-    data = {}
-    for p in pairs:
-        m5, h1, h4, test_start = oanda.load(p, REPLAY_DAYS)
-        data[p] = {"m5": m5, "h1": h1, "h4": h4, "test_start": test_start}
-    cards = run(db, data, now)
-    email_alert(cards)
+    db, stage = None, "settings"
+    try:
+        if os.environ.get("SUPABASE_URL") and os.environ.get("SUPABASE_SERVICE_KEY"):
+            db = SupabaseDB(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"])
+        for k in ("SUPABASE_URL", "SUPABASE_SERVICE_KEY", "OANDA_TOKEN"):
+            if not os.environ.get(k):
+                raise SystemExit(f"{k} is not set. Add it as a GitHub secret.")
+        if now.astimezone(NY).weekday() == 5:
+            print("Saturday - market closed.")
+        stage = "oanda"
+        pairs = sorted({p for v in VERSIONS.values() for p in v["pairs"]})
+        data = {}
+        for p in pairs:
+            m5, h1, h4, test_start = oanda.load(p, REPLAY_DAYS)
+            data[p] = {"m5": m5, "h1": h1, "h4": h4, "test_start": test_start}
+        stage = "database"
+        db.set_state("oanda_ok", {"at": ts(now), "pairs": len(data),
+                                  "newest_candle": ts(max(d["m5"][-1].end for d in data.values() if d["m5"]))})
+        stage = "agents"
+        cards = run(db, data, now)
+    except SystemExit as e:
+        report(db, now, stage, str(e))
+        raise
+    except Exception as e:  # noqa: BLE001
+        report(db, now, stage, f"{type(e).__name__}: {e}")
+        raise
+    report(db, now, "ok", None)
+    try:
+        email_alert(cards)
+    except Exception as e:  # noqa: BLE001 - a failed email must not fail the run
+        print(f"Email not sent: {e}")
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ START_BALANCE = 100_000
 FUNNEL = ["bars", "session", "trend", "zone", "candle", "rr", "skeptic"]
 
 
-def run_version(key, v, data, on_open=None, live=False):
+def run_version(key, v, data, on_open=None, live=False, snapshot=None):
     """Replay the agents over the data.
 
     on_open(pair, trade) is called whenever the team opens a trade. With live=True,
@@ -149,6 +149,9 @@ def run_version(key, v, data, on_open=None, live=False):
         if on_open:
             on_open(pair, open_trades[pair])
 
+    if snapshot is not None:            # live chart: which zones are still fresh right now
+        for p, zm in zones.items():
+            snapshot.setdefault(p, list(zm.zones))
     return grade(key, v, trades, funnel, len(open_trades))
 
 
