@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08 01:15 UTC",
- "mode": "demo",
+ "generated_at": "2026-12-08 02:27 UTC",
+ "mode": "oanda",
  "days": 180,
  "start_balance": 100000,
  "agents": [
@@ -87,49 +87,44 @@
     "risk_pct": 1.0,
     "breakeven_r": 1.5
    },
-   "trades": 25,
+   "trades": 20,
    "still_open": 0,
-   "win_rate": 32.0,
+   "win_rate": 15.0,
    "breakeven_win_rate": 25.0,
-   "avg_win_r": 2.93,
-   "avg_loss_r": -0.85,
-   "expectancy_r": 0.358,
-   "profit_factor": 1.59,
-   "return_pct": 8.91,
-   "max_drawdown_pct": 4.98,
-   "final_balance": 108906.47,
+   "avg_win_r": 2.87,
+   "avg_loss_r": -0.92,
+   "expectancy_r": -0.352,
+   "profit_factor": 0.53,
+   "return_pct": -7.01,
+   "max_drawdown_pct": 10.22,
+   "final_balance": 92988.92,
    "verdict": "Not enough trades to judge (need 30+).",
    "funnel": {
-    "bars": 71971,
-    "session": 8811,
-    "trend": 5451,
-    "zone": 283,
-    "candle": 78,
-    "rr": 25,
-    "skeptic": 25
+    "bars": 72538,
+    "session": 8931,
+    "trend": 4817,
+    "zone": 176,
+    "candle": 42,
+    "rr": 20,
+    "skeptic": 20
    },
    "pairs": {
     "EUR_USD": {
-     "trades": 17,
-     "wins": 5,
-     "r": 5.57
+     "trades": 10,
+     "wins": 1,
+     "r": -6.98
     },
     "GBP_USD": {
-     "trades": 8,
-     "wins": 3,
-     "r": 3.38
+     "trades": 10,
+     "wins": 2,
+     "r": -0.07
     }
    },
    "challenge": [
     {
      "phase": 1,
      "target_pct": 8.0,
-     "result": "Passed on 2026-11-10 after 24 trades"
-    },
-    {
-     "phase": 2,
-     "target_pct": 5.0,
-     "result": "Not finished (-1.1% so far)"
+     "result": "Not finished (-7.0% so far)"
     }
    ],
    "curve": [
@@ -138,655 +133,525 @@
      "b": 100000
     },
     {
-     "t": "2026-06-15 11:40",
-     "b": 98909.73
+     "t": "2026-06-25 10:05",
+     "b": 98928.06
     },
     {
-     "t": "2026-07-03 03:45",
-     "b": 101819.98
+     "t": "2026-07-01 09:45",
+     "b": 97878.08
     },
     {
-     "t": "2026-07-06 00:45",
-     "b": 100751.91
+     "t": "2026-07-02 08:35",
+     "b": 100667.08
     },
     {
-     "t": "2026-07-07 11:30",
-     "b": 99704.13
+     "t": "2026-07-20 08:25",
+     "b": 99472.5
     },
     {
-     "t": "2026-07-20 11:35",
-     "b": 99618.0
+     "t": "2026-07-28 10:05",
+     "b": 98383.04
     },
     {
-     "t": "2026-07-23 18:50",
-     "b": 102542.06
+     "t": "2026-08-06 10:10",
+     "b": 97276.23
     },
     {
-     "t": "2026-07-24 10:10",
-     "b": 101438.78
+     "t": "2026-08-11 08:05",
+     "b": 96176.19
     },
     {
-     "t": "2026-07-31 04:05",
-     "b": 104447.12
+     "t": "2026-08-12 10:55",
+     "b": 95162.04
     },
     {
-     "t": "2026-08-03 10:40",
-     "b": 103318.58
+     "t": "2026-08-21 08:40",
+     "b": 94141.96
     },
     {
-     "t": "2026-08-06 15:30",
-     "b": 106324.77
+     "t": "2026-08-21 08:40",
+     "b": 93104.38
     },
     {
-     "t": "2026-08-13 11:55",
-     "b": 105179.22
+     "t": "2026-09-02 08:25",
+     "b": 92040.33
     },
     {
-     "t": "2026-08-17 11:05",
-     "b": 105061.97
+     "t": "2026-09-03 03:05",
+     "b": 91060.93
     },
     {
-     "t": "2026-09-04 08:10",
-     "b": 103901.17
+     "t": "2026-09-22 10:45",
+     "b": 93664.5
     },
     {
-     "t": "2026-09-04 10:05",
-     "b": 102729.68
+     "t": "2026-09-29 07:55",
+     "b": 92604.61
     },
     {
-     "t": "2026-09-07 09:50",
-     "b": 105701.05
+     "t": "2026-10-02 08:55",
+     "b": 91606.78
     },
     {
-     "t": "2026-09-10 08:20",
-     "b": 104439.3
+     "t": "2026-10-19 11:50",
+     "b": 90647.24
     },
     {
-     "t": "2026-09-15 08:05",
-     "b": 103335.17
+     "t": "2026-11-17 00:50",
+     "b": 90586.23
     },
     {
-     "t": "2026-09-17 08:50",
-     "b": 102191.26
+     "t": "2026-11-19 05:45",
+     "b": 90541.09
     },
     {
-     "t": "2026-09-22 03:55",
-     "b": 102131.31
+     "t": "2026-11-25 08:35",
+     "b": 90376.47
     },
     {
-     "t": "2026-09-28 08:40",
-     "b": 101034.95
-    },
-    {
-     "t": "2026-10-21 17:40",
-     "b": 103974.91
-    },
-    {
-     "t": "2026-10-23 10:40",
-     "b": 107005.81
-    },
-    {
-     "t": "2026-10-28 13:00",
-     "b": 106901.22
-    },
-    {
-     "t": "2026-11-10 13:05",
-     "b": 110064.56
-    },
-    {
-     "t": "2026-11-25 10:45",
-     "b": 108906.47
+     "t": "2026-12-02 21:55",
+     "b": 92988.92
     }
    ],
    "recent": [
     {
-     "opened": "2026-11-25 08:30",
-     "closed": "2026-11-25 10:45",
+     "opened": "2026-12-02 09:45",
+     "closed": "2026-12-02 21:55",
+     "day": "2026-12-02",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 7.06,
+     "exit": "target",
+     "r": 2.89,
+     "pnl": 2612.44,
+     "balance": 92988.92,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3027-1.3034).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 12.8 pips, target 3x that.",
+      "No objections.",
+      "Risking $904 (1.0%) = 7.06 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-25 07:25",
+     "closed": "2026-11-25 08:35",
      "day": "2026-11-25",
      "pair": "GBP_USD",
      "side": "sell",
-     "signal": "engulfing",
-     "lots": 4.1,
-     "exit": "stop",
-     "r": -1.05,
-     "pnl": -1158.1,
-     "balance": 108906.47,
-     "why": [
-      "Inside the New York window (08:30 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3266-1.3289).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 26.8 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,101 (1.0%) = 4.10 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-10 07:00",
-     "closed": "2026-11-10 13:05",
-     "day": "2026-11-10",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 4.37,
-     "exit": "target",
-     "r": 2.96,
-     "pnl": 3163.34,
-     "balance": 110064.56,
-     "why": [
-      "Inside the New York window (07:00 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0758-1.0779).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 24.5 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,069 (1.0%) = 4.37 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-28 08:15",
-     "closed": "2026-10-28 13:00",
-     "day": "2026-10-28",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 10.46,
+     "signal": "hammer",
+     "lots": 11.76,
      "exit": "breakeven",
-     "r": -0.1,
-     "pnl": -104.59,
-     "balance": 106901.22,
+     "r": -0.18,
+     "pnl": -164.62,
+     "balance": 90376.47,
      "why": [
-      "Inside the New York window (08:15 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0484-1.0493).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 10.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,070 (1.0%) = 10.46 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-23 07:35",
-     "closed": "2026-10-23 10:40",
-     "day": "2026-10-23",
-     "pair": "EUR_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 8.83,
-     "exit": "target",
-     "r": 2.92,
-     "pnl": 3030.91,
-     "balance": 107005.81,
-     "why": [
-      "Inside the New York window (07:35 ET).",
+      "Inside the New York window (07:25 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0377-1.0386).",
+      "Price is in a fresh supply zone (1.3069-1.3083).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.8 pips, target 3x that.",
+      "Stop 7.7 pips, target 3x that.",
       "No objections.",
-      "Risking $1,040 (1.0%) = 8.83 lots."
+      "Risking $905 (1.0%) = 11.76 lots."
      ]
     },
     {
-     "opened": "2026-10-21 09:05",
-     "closed": "2026-10-21 17:40",
-     "day": "2026-10-21",
-     "pair": "EUR_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 9.11,
-     "exit": "target",
-     "r": 2.91,
-     "pnl": 2939.96,
-     "balance": 103974.91,
-     "why": [
-      "Inside the New York window (09:05 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0463-1.0473).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.1 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,010 (1.0%) = 9.11 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-28 07:55",
-     "closed": "2026-09-28 08:40",
-     "day": "2026-09-28",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 7.51,
-     "exit": "stop",
-     "r": -1.07,
-     "pnl": -1096.36,
-     "balance": 101034.95,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0742-1.0751).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 13.6 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,021 (1.0%) = 7.51 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-21 09:45",
-     "closed": "2026-09-22 03:55",
-     "day": "2026-09-22",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.99,
-     "exit": "breakeven",
-     "r": -0.06,
-     "pnl": -59.94,
-     "balance": 102131.31,
-     "why": [
-      "Inside the New York window (09:45 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0669-1.0683).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 17.0 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,022 (1.0%) = 5.99 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-17 07:55",
-     "closed": "2026-09-17 08:50",
-     "day": "2026-09-17",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 11.06,
-     "exit": "stop",
-     "r": -1.11,
-     "pnl": -1143.91,
-     "balance": 102191.26,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0581-1.0595).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 9.3 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,033 (1.0%) = 11.06 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-15 07:20",
-     "closed": "2026-09-15 08:05",
-     "day": "2026-09-15",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.97,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -1104.13,
-     "balance": 103335.17,
-     "why": [
-      "Inside the New York window (07:20 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0519-1.0533).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 17.5 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,044 (1.0%) = 5.97 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-10 08:10",
-     "closed": "2026-09-10 08:20",
-     "day": "2026-09-10",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 20.47,
-     "exit": "stop",
-     "r": -1.19,
-     "pnl": -1261.75,
-     "balance": 104439.3,
-     "why": [
-      "Inside the New York window (08:10 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0347-1.0351).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 5.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,057 (1.0%) = 20.47 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-07 07:55",
-     "closed": "2026-09-07 09:50",
-     "day": "2026-09-07",
+     "opened": "2026-11-18 08:15",
+     "closed": "2026-11-19 05:45",
+     "day": "2026-11-19",
      "pair": "GBP_USD",
      "side": "sell",
-     "signal": "engulfing",
-     "lots": 7.89,
-     "exit": "target",
-     "r": 2.89,
-     "pnl": 2971.37,
-     "balance": 105701.05,
+     "signal": "hammer",
+     "lots": 3.22,
+     "exit": "breakeven",
+     "r": -0.05,
+     "pnl": -45.13,
+     "balance": 90541.09,
      "why": [
-      "Inside the New York window (07:55 ET).",
+      "Inside the New York window (08:15 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3015-1.3028).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 13.0 pips, target 3x that.",
+      "Price is in a fresh supply zone (1.3173-1.3195).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 28.1 pips, target 3x that.",
       "No objections.",
-      "Risking $1,027 (1.0%) = 7.89 lots."
+      "Risking $906 (1.0%) = 3.22 lots."
      ]
     },
     {
-     "opened": "2026-09-04 08:45",
-     "closed": "2026-09-04 10:05",
-     "day": "2026-09-04",
+     "opened": "2026-11-16 08:35",
+     "closed": "2026-11-17 00:50",
+     "day": "2026-11-17",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 4.36,
+     "exit": "breakeven",
+     "r": -0.07,
+     "pnl": -61.01,
+     "balance": 90586.23,
+     "why": [
+      "Inside the New York window (08:35 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3203-1.3222).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 20.8 pips, target 3x that.",
+      "No objections.",
+      "Risking $906 (1.0%) = 4.36 lots."
+     ]
+    },
+    {
+     "opened": "2026-10-19 07:05",
+     "closed": "2026-10-19 11:50",
+     "day": "2026-10-19",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 3.11,
+     "exit": "stop",
+     "r": -1.05,
+     "pnl": -959.54,
+     "balance": 90647.24,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3307-1.3335).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 29.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $916 (1.0%) = 3.11 lots."
+     ]
+    },
+    {
+     "opened": "2026-10-02 08:45",
+     "closed": "2026-10-02 08:55",
+     "day": "2026-10-02",
      "pair": "EUR_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 13.25,
+     "lots": 7.18,
      "exit": "stop",
-     "r": -1.13,
-     "pnl": -1171.49,
-     "balance": 102729.68,
+     "r": -1.08,
+     "pnl": -997.83,
+     "balance": 91606.78,
      "why": [
       "Inside the New York window (08:45 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0145-1.0157).",
+      "Price is in a fresh supply zone (1.1251-1.1253).",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.8 pips, target 3x that.",
+      "Stop 12.9 pips, target 3x that.",
       "No objections.",
-      "Risking $1,039 (1.0%) = 13.25 lots."
+      "Risking $926 (1.0%) = 7.18 lots."
      ]
     },
     {
-     "opened": "2026-09-04 07:05",
-     "closed": "2026-09-04 08:10",
-     "day": "2026-09-04",
-     "pair": "GBP_USD",
+     "opened": "2026-09-29 07:05",
+     "closed": "2026-09-29 07:55",
+     "day": "2026-09-29",
+     "pair": "EUR_USD",
      "side": "sell",
-     "signal": "hammer",
-     "lots": 7.87,
+     "signal": "engulfing",
+     "lots": 12.32,
      "exit": "stop",
-     "r": -1.1,
-     "pnl": -1160.8,
-     "balance": 103901.17,
+     "r": -1.13,
+     "pnl": -1059.89,
+     "balance": 92604.61,
      "why": [
       "Inside the New York window (07:05 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3053-1.3066).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 13.3 pips, target 3x that.",
+      "Price is in a fresh supply zone (1.1347-1.1352).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.6 pips, target 3x that.",
       "No objections.",
-      "Risking $1,051 (1.0%) = 7.87 lots."
+      "Risking $937 (1.0%) = 12.32 lots."
      ]
     },
     {
-     "opened": "2026-08-17 08:00",
-     "closed": "2026-08-17 11:05",
-     "day": "2026-08-17",
+     "opened": "2026-09-22 07:05",
+     "closed": "2026-09-22 10:45",
+     "day": "2026-09-22",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 12.83,
+     "exit": "target",
+     "r": 2.86,
+     "pnl": 2603.57,
+     "balance": 93664.5,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1465-1.1471).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.1 pips, target 3x that.",
+      "No objections.",
+      "Risking $911 (1.0%) = 12.83 lots."
+     ]
+    },
+    {
+     "opened": "2026-09-02 09:30",
+     "closed": "2026-09-03 03:05",
+     "day": "2026-09-03",
      "pair": "EUR_USD",
      "side": "sell",
      "signal": "hammer",
-     "lots": 11.72,
-     "exit": "breakeven",
-     "r": -0.11,
-     "pnl": -117.24,
-     "balance": 105061.97,
+     "lots": 5.9,
+     "exit": "stop",
+     "r": -1.06,
+     "pnl": -979.4,
+     "balance": 91060.93,
      "why": [
-      "Inside the New York window (08:00 ET).",
+      "Inside the New York window (09:30 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0355-1.0361).",
+      "Price is in a fresh supply zone (1.1605-1.1609).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 9.0 pips, target 3x that.",
+      "Stop 15.6 pips, target 3x that.",
       "No objections.",
-      "Risking $1,052 (1.0%) = 11.72 lots."
+      "Risking $920 (1.0%) = 5.90 lots."
      ]
     },
     {
-     "opened": "2026-08-13 09:55",
-     "closed": "2026-08-13 11:55",
-     "day": "2026-08-13",
+     "opened": "2026-09-02 07:25",
+     "closed": "2026-09-02 08:25",
+     "day": "2026-09-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 13.3,
+     "exit": "stop",
+     "r": -1.14,
+     "pnl": -1064.05,
+     "balance": 92040.33,
+     "why": [
+      "Inside the New York window (07:25 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1576-1.1582).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 7.0 pips, target 3x that.",
+      "No objections.",
+      "Risking $931 (1.0%) = 13.30 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-21 07:10",
+     "closed": "2026-08-21 08:40",
+     "day": "2026-08-21",
      "pair": "GBP_USD",
      "side": "buy",
      "signal": "engulfing",
-     "lots": 5.88,
+     "lots": 6.14,
      "exit": "stop",
-     "r": -1.08,
-     "pnl": -1145.55,
-     "balance": 105179.22,
+     "r": -1.09,
+     "pnl": -1037.57,
+     "balance": 93104.38,
      "why": [
-      "Inside the New York window (09:55 ET).",
+      "Inside the New York window (07:10 ET).",
       "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.3275-1.3285).",
+      "Price is in a fresh demand zone (1.3638-1.3649).",
       "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 18.1 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,063 (1.0%) = 5.88 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-06 08:55",
-     "closed": "2026-08-06 15:30",
-     "day": "2026-08-06",
-     "pair": "GBP_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 6.67,
-     "exit": "target",
-     "r": 2.91,
-     "pnl": 3006.18,
-     "balance": 106324.77,
-     "why": [
-      "Inside the New York window (08:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.319-1.3202).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
       "Stop 15.5 pips, target 3x that.",
       "No objections.",
-      "Risking $1,033 (1.0%) = 6.67 lots."
+      "Risking $952 (1.0%) = 6.14 lots."
      ]
     },
     {
-     "opened": "2026-08-03 07:05",
-     "closed": "2026-08-03 10:40",
-     "day": "2026-08-03",
-     "pair": "GBP_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 6.0,
-     "exit": "stop",
-     "r": -1.08,
-     "pnl": -1128.54,
-     "balance": 103318.58,
-     "why": [
-      "Inside the New York window (07:05 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.3016-1.303).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 17.4 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,044 (1.0%) = 6.00 lots."
-     ]
-    },
-    {
-     "opened": "2026-07-30 07:45",
-     "closed": "2026-07-31 04:05",
-     "day": "2026-07-31",
+     "opened": "2026-08-21 07:45",
+     "closed": "2026-08-21 08:40",
+     "day": "2026-08-21",
      "pair": "EUR_USD",
      "side": "buy",
      "signal": "hammer",
-     "lots": 3.48,
-     "exit": "target",
-     "r": 2.97,
-     "pnl": 3008.34,
-     "balance": 104447.12,
+     "lots": 6.85,
+     "exit": "stop",
+     "r": -1.07,
+     "pnl": -1020.08,
+     "balance": 94141.96,
      "why": [
       "Inside the New York window (07:45 ET).",
       "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0424-1.045).",
+      "Price is in a fresh demand zone (1.1687-1.1698).",
       "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 29.1 pips, target 3x that.",
+      "Stop 13.9 pips, target 3x that.",
       "No objections.",
-      "Risking $1,014 (1.0%) = 3.48 lots."
+      "Risking $952 (1.0%) = 6.85 lots."
      ]
     },
     {
-     "opened": "2026-07-24 07:00",
-     "closed": "2026-07-24 10:10",
-     "day": "2026-07-24",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 7.79,
-     "exit": "stop",
-     "r": -1.08,
-     "pnl": -1103.28,
-     "balance": 101438.78,
-     "why": [
-      "Inside the New York window (07:00 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0219-1.0241).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 13.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,025 (1.0%) = 7.79 lots."
-     ]
-    },
-    {
-     "opened": "2026-07-23 08:50",
-     "closed": "2026-07-23 18:50",
-     "day": "2026-07-23",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 6.45,
-     "exit": "target",
-     "r": 2.94,
-     "pnl": 2924.05,
-     "balance": 102542.06,
-     "why": [
-      "Inside the New York window (08:50 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0173-1.0207).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 15.4 pips, target 3x that.",
-      "No objections.",
-      "Risking $996 (1.0%) = 6.45 lots."
-     ]
-    },
-    {
-     "opened": "2026-07-20 09:30",
-     "closed": "2026-07-20 11:35",
-     "day": "2026-07-20",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 8.61,
-     "exit": "breakeven",
-     "r": -0.09,
-     "pnl": -86.13,
-     "balance": 99618.0,
-     "why": [
-      "Inside the New York window (09:30 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0179-1.0191).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 11.6 pips, target 3x that.",
-      "No objections.",
-      "Risking $997 (1.0%) = 8.61 lots."
-     ]
-    },
-    {
-     "opened": "2026-07-07 07:05",
-     "closed": "2026-07-07 11:30",
-     "day": "2026-07-07",
-     "pair": "EUR_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 4.03,
-     "exit": "stop",
-     "r": -1.04,
-     "pnl": -1047.78,
-     "balance": 99704.13,
-     "why": [
-      "Inside the New York window (07:05 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0218-1.0241).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 25.0 pips, target 3x that.",
-      "No objections.",
-      "Risking $1,008 (1.0%) = 4.03 lots."
-     ]
-    },
-    {
-     "opened": "2026-07-03 09:30",
-     "closed": "2026-07-06 00:45",
-     "day": "2026-07-06",
+     "opened": "2026-08-12 08:35",
+     "closed": "2026-08-12 10:55",
+     "day": "2026-08-12",
      "pair": "GBP_USD",
-     "side": "sell",
+     "side": "buy",
      "signal": "engulfing",
-     "lots": 3.56,
+     "lots": 3.74,
      "exit": "stop",
      "r": -1.05,
-     "pnl": -1068.07,
-     "balance": 100751.91,
+     "pnl": -1014.15,
+     "balance": 95162.04,
      "why": [
-      "Inside the New York window (09:30 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3081-1.3103).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 28.6 pips, target 3x that.",
+      "Inside the New York window (08:35 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3513-1.3515).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 25.7 pips, target 3x that.",
       "No objections.",
-      "Risking $1,018 (1.0%) = 3.56 lots."
+      "Risking $962 (1.0%) = 3.74 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-11 07:05",
+     "closed": "2026-08-11 08:05",
+     "day": "2026-08-11",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 9.09,
+     "exit": "stop",
+     "r": -1.13,
+     "pnl": -1100.04,
+     "balance": 96176.19,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3495-1.3505).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 10.7 pips, target 3x that.",
+      "No objections.",
+      "Risking $973 (1.0%) = 9.09 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-06 07:55",
+     "closed": "2026-08-06 10:10",
+     "day": "2026-08-06",
+     "pair": "EUR_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 12.3,
+     "exit": "stop",
+     "r": -1.13,
+     "pnl": -1106.81,
+     "balance": 97276.23,
+     "why": [
+      "Inside the New York window (07:55 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.1535-1.154).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 8.0 pips, target 3x that.",
+      "No objections.",
+      "Risking $984 (1.0%) = 12.30 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-28 07:45",
+     "closed": "2026-07-28 10:05",
+     "day": "2026-07-28",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 9.47,
+     "exit": "stop",
+     "r": -1.1,
+     "pnl": -1089.46,
+     "balance": 98383.04,
+     "why": [
+      "Inside the New York window (07:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1365-1.1373).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 10.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $995 (1.0%) = 9.47 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-20 08:05",
+     "closed": "2026-07-20 08:25",
+     "day": "2026-07-20",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "hammer",
+     "lots": 13.42,
+     "exit": "stop",
+     "r": -1.19,
+     "pnl": -1194.58,
+     "balance": 99472.5,
+     "why": [
+      "Inside the New York window (08:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3458-1.3466).",
+      "Bullish hammer: long lower wick, buyers rejected lower prices.",
+      "Stop 7.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,007 (1.0%) = 13.42 lots."
      ]
     },
     {
      "opened": "2026-07-02 08:25",
-     "closed": "2026-07-03 03:45",
-     "day": "2026-07-03",
+     "closed": "2026-07-02 08:35",
+     "day": "2026-07-02",
      "pair": "GBP_USD",
-     "side": "sell",
+     "side": "buy",
      "signal": "engulfing",
-     "lots": 4.07,
+     "lots": 10.52,
      "exit": "target",
-     "r": 2.94,
-     "pnl": 2910.25,
-     "balance": 101819.98,
+     "r": 2.85,
+     "pnl": 2789.0,
+     "balance": 100667.08,
      "why": [
       "Inside the New York window (08:25 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3161-1.3182).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 24.3 pips, target 3x that.",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3298-1.3337).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 9.3 pips, target 3x that.",
       "No objections.",
-      "Risking $989 (1.0%) = 4.07 lots."
+      "Risking $979 (1.0%) = 10.52 lots."
      ]
     },
     {
-     "opened": "2026-06-15 09:20",
-     "closed": "2026-06-15 11:40",
-     "day": "2026-06-15",
+     "opened": "2026-07-01 08:00",
+     "closed": "2026-07-01 09:45",
+     "day": "2026-07-01",
      "pair": "EUR_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 9.03,
+     "lots": 6.07,
      "exit": "stop",
-     "r": -1.09,
-     "pnl": -1090.27,
-     "balance": 98909.73,
+     "r": -1.06,
+     "pnl": -1049.97,
+     "balance": 97878.08,
      "why": [
-      "Inside the New York window (09:20 ET).",
+      "Inside the New York window (08:00 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0474-1.0484).",
+      "Price is in a fresh supply zone (1.1388-1.14).",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 11.1 pips, target 3x that.",
+      "Stop 16.3 pips, target 3x that.",
       "No objections.",
-      "Risking $1,000 (1.0%) = 9.03 lots."
+      "Risking $989 (1.0%) = 6.07 lots."
+     ]
+    },
+    {
+     "opened": "2026-06-25 09:45",
+     "closed": "2026-06-25 10:05",
+     "day": "2026-06-25",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.19,
+     "exit": "stop",
+     "r": -1.07,
+     "pnl": -1071.94,
+     "balance": 98928.06,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1362-1.1374).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 13.9 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,000 (1.0%) = 7.19 lots."
      ]
     }
    ]
@@ -810,49 +675,49 @@
     "risk_pct": 1.0,
     "breakeven_r": null
    },
-   "trades": 58,
-   "still_open": 0,
-   "win_rate": 25.9,
+   "trades": 32,
+   "still_open": 1,
+   "win_rate": 25.0,
    "breakeven_win_rate": 25.0,
-   "avg_win_r": 2.9,
-   "avg_loss_r": -1.11,
-   "expectancy_r": -0.069,
-   "profit_factor": 0.89,
-   "return_pct": -4.85,
-   "max_drawdown_pct": 18.98,
-   "final_balance": 95145.31,
+   "avg_win_r": 2.88,
+   "avg_loss_r": -1.1,
+   "expectancy_r": -0.107,
+   "profit_factor": 0.85,
+   "return_pct": -3.84,
+   "max_drawdown_pct": 15.41,
+   "final_balance": 96160.28,
    "verdict": "Loses money after costs - don't run it as is.",
    "funnel": {
-    "bars": 107336,
-    "session": 12965,
-    "trend": 10983,
-    "zone": 708,
-    "candle": 186,
-    "rr": 60,
-    "skeptic": 58
+    "bars": 107729,
+    "session": 13129,
+    "trend": 10330,
+    "zone": 382,
+    "candle": 97,
+    "rr": 38,
+    "skeptic": 33
    },
    "pairs": {
-    "USD_JPY": {
-     "trades": 25,
-     "wins": 5,
-     "r": -7.94
-    },
     "EUR_USD": {
-     "trades": 20,
-     "wins": 6,
-     "r": 2.24
+     "trades": 12,
+     "wins": 1,
+     "r": -9.15
+    },
+    "USD_JPY": {
+     "trades": 7,
+     "wins": 2,
+     "r": 0.23
     },
     "GBP_USD": {
      "trades": 13,
-     "wins": 4,
-     "r": 1.67
+     "wins": 5,
+     "r": 5.51
     }
    },
    "challenge": [
     {
      "phase": 1,
      "target_pct": 8.0,
-     "result": "Failed on 2026-09-04 (max loss limit) after 30 trades"
+     "result": "Failed on 2026-09-03 (max loss limit) after 19 trades"
     }
    ],
    "curve": [
@@ -861,1117 +726,837 @@
      "b": 100000
     },
     {
-     "t": "2026-06-12 08:25",
-     "b": 98927.93
+     "t": "2026-06-25 10:05",
+     "b": 98928.06
     },
     {
-     "t": "2026-06-15 11:40",
-     "b": 97849.35
+     "t": "2026-06-29 15:00",
+     "b": 101784.85
     },
     {
-     "t": "2026-06-18 08:15",
-     "b": 96732.85
+     "t": "2026-07-01 09:45",
+     "b": 100704.56
     },
     {
-     "t": "2026-06-26 10:15",
-     "b": 95577.13
+     "t": "2026-07-02 08:35",
+     "b": 103574.1
     },
     {
-     "t": "2026-06-30 12:55",
-     "b": 94475.06
+     "t": "2026-07-10 09:10",
+     "b": 102428.17
     },
     {
-     "t": "2026-07-03 03:45",
-     "b": 97254.83
+     "t": "2026-07-20 08:25",
+     "b": 101212.69
     },
     {
-     "t": "2026-07-06 00:45",
-     "b": 96234.65
+     "t": "2026-07-28 10:05",
+     "b": 100104.17
     },
     {
-     "t": "2026-07-07 11:30",
-     "b": 95233.84
+     "t": "2026-07-30 08:45",
+     "b": 98967.53
     },
     {
-     "t": "2026-07-08 08:45",
-     "b": 94110.44
+     "t": "2026-08-06 10:10",
+     "b": 97854.15
     },
     {
-     "t": "2026-07-10 10:10",
-     "b": 93009.37
+     "t": "2026-08-06 10:10",
+     "b": 96716.6
     },
     {
-     "t": "2026-07-15 09:30",
-     "b": 92001.93
+     "t": "2026-08-10 14:55",
+     "b": 95702.19
     },
     {
-     "t": "2026-07-19 23:05",
-     "b": 91008.5
+     "t": "2026-08-11 08:05",
+     "b": 94619.95
     },
     {
-     "t": "2026-07-20 09:40",
-     "b": 89972.64
+     "t": "2026-08-12 10:55",
+     "b": 93622.2
     },
     {
-     "t": "2026-07-20 11:50",
-     "b": 88983.94
+     "t": "2026-08-12 12:35",
+     "b": 92623.44
     },
     {
-     "t": "2026-07-23 18:50",
-     "b": 91595.85
+     "t": "2026-08-21 08:40",
+     "b": 91630.57
     },
     {
-     "t": "2026-07-24 10:10",
-     "b": 90610.35
+     "t": "2026-08-21 08:40",
+     "b": 90620.67
     },
     {
-     "t": "2026-07-28 05:30",
-     "b": 93270.73
+     "t": "2026-08-26 06:20",
+     "b": 89583.67
     },
     {
-     "t": "2026-07-29 16:15",
-     "b": 92245.96
+     "t": "2026-09-02 08:25",
+     "b": 88559.86
     },
     {
-     "t": "2026-07-31 04:05",
-     "b": 94981.67
+     "t": "2026-09-03 03:05",
+     "b": 87617.49
     },
     {
-     "t": "2026-08-03 10:40",
-     "b": 93955.41
+     "t": "2026-09-08 08:30",
+     "b": 90143.54
     },
     {
-     "t": "2026-08-04 07:45",
-     "b": 92843.12
+     "t": "2026-09-10 08:35",
+     "b": 89130.06
     },
     {
-     "t": "2026-08-06 15:30",
-     "b": 95544.51
+     "t": "2026-09-22 10:45",
+     "b": 91678.42
     },
     {
-     "t": "2026-08-13 11:55",
-     "b": 94515.11
+     "t": "2026-09-29 07:55",
+     "b": 90641.01
     },
     {
-     "t": "2026-08-14 07:35",
-     "b": 93510.07
+     "t": "2026-10-01 03:30",
+     "b": 93284.71
     },
     {
-     "t": "2026-08-14 08:25",
-     "b": 92511.84
+     "t": "2026-10-02 08:55",
+     "b": 92279.55
     },
     {
-     "t": "2026-08-17 14:40",
-     "b": 91483.6
+     "t": "2026-10-19 11:50",
+     "b": 91312.96
     },
     {
-     "t": "2026-08-20 16:25",
-     "b": 90461.65
+     "t": "2026-10-26 10:00",
+     "b": 90219.77
     },
     {
-     "t": "2026-08-28 08:45",
-     "b": 89433.05
+     "t": "2026-11-17 12:20",
+     "b": 89256.85
     },
     {
-     "t": "2026-09-04 08:10",
-     "b": 88444.93
+     "t": "2026-11-19 16:30",
+     "b": 91890.09
     },
     {
-     "t": "2026-09-04 10:05",
-     "b": 87447.71
+     "t": "2026-11-23 09:00",
+     "b": 90897.09
     },
     {
-     "t": "2026-09-07 09:50",
-     "b": 89977.07
+     "t": "2026-11-25 09:45",
+     "b": 93458.74
     },
     {
-     "t": "2026-09-10 08:20",
-     "b": 88903.01
-    },
-    {
-     "t": "2026-09-15 08:05",
-     "b": 87963.13
-    },
-    {
-     "t": "2026-09-15 09:40",
-     "b": 86920.81
-    },
-    {
-     "t": "2026-09-15 10:15",
-     "b": 85941.32
-    },
-    {
-     "t": "2026-09-17 07:40",
-     "b": 84995.16
-    },
-    {
-     "t": "2026-09-17 08:50",
-     "b": 84054.27
-    },
-    {
-     "t": "2026-09-17 10:00",
-     "b": 83156.54
-    },
-    {
-     "t": "2026-09-22 06:10",
-     "b": 82276.19
-    },
-    {
-     "t": "2026-09-23 11:20",
-     "b": 84661.24
-    },
-    {
-     "t": "2026-09-28 08:40",
-     "b": 83752.42
-    },
-    {
-     "t": "2026-10-01 10:25",
-     "b": 82811.0
-    },
-    {
-     "t": "2026-10-06 07:30",
-     "b": 81877.1
-    },
-    {
-     "t": "2026-10-07 11:55",
-     "b": 81019.16
-    },
-    {
-     "t": "2026-10-20 09:50",
-     "b": 83297.71
-    },
-    {
-     "t": "2026-10-21 17:40",
-     "b": 85721.55
-    },
-    {
-     "t": "2026-10-23 10:40",
-     "b": 88220.36
-    },
-    {
-     "t": "2026-10-28 13:50",
-     "b": 87251.93
-    },
-    {
-     "t": "2026-11-10 13:05",
-     "b": 89833.82
-    },
-    {
-     "t": "2026-11-12 08:40",
-     "b": 92441.53
-    },
-    {
-     "t": "2026-11-18 09:10",
-     "b": 95098.22
-    },
-    {
-     "t": "2026-11-24 09:50",
-     "b": 97763.93
-    },
-    {
-     "t": "2026-11-25 10:45",
-     "b": 96735.26
-    },
-    {
-     "t": "2026-11-26 09:30",
-     "b": 95601.08
-    },
-    {
-     "t": "2026-12-02 00:10",
-     "b": 94543.33
-    },
-    {
-     "t": "2026-12-03 08:35",
-     "b": 93517.2
-    },
-    {
-     "t": "2026-12-03 09:10",
-     "b": 92487.4
-    },
-    {
-     "t": "2026-12-07 20:10",
-     "b": 95145.31
+     "t": "2026-12-02 21:55",
+     "b": 96160.28
     }
    ],
    "recent": [
     {
-     "opened": "2026-12-07 07:55",
-     "closed": "2026-12-07 20:10",
-     "day": "2026-12-07",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 14.6,
-     "exit": "target",
-     "r": 2.87,
-     "pnl": 2657.92,
-     "balance": 95145.31,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (156.8-156.85).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 9.9 pips, target 3x that.",
-      "No objections.",
-      "Risking $925 (1.0%) = 14.60 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-03 08:50",
-     "closed": "2026-12-03 09:10",
-     "day": "2026-12-03",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 12.43,
-     "exit": "stop",
-     "r": -1.1,
-     "pnl": -1029.8,
-     "balance": 92487.4,
-     "why": [
-      "Inside the New York window (08:50 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (156.34-156.45).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.8 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $935 (1.0%) = 12.43 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-03 07:55",
-     "closed": "2026-12-03 08:35",
-     "day": "2026-12-03",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 10.63,
-     "exit": "stop",
-     "r": -1.09,
-     "pnl": -1026.14,
-     "balance": 93517.2,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (156.26-156.36).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 13.9 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $945 (1.0%) = 10.63 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-01 08:00",
-     "closed": "2026-12-02 00:10",
+     "opened": "2026-12-02 09:45",
+     "closed": "2026-12-02 21:55",
      "day": "2026-12-02",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 13.33,
-     "exit": "stop",
-     "r": -1.11,
-     "pnl": -1057.74,
-     "balance": 94543.33,
-     "why": [
-      "Inside the New York window (08:00 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (156.09-156.2).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 11.2 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $956 (1.0%) = 13.33 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-26 07:55",
-     "closed": "2026-11-26 09:30",
-     "day": "2026-11-26",
-     "pair": "USD_JPY",
+     "pair": "GBP_USD",
      "side": "sell",
      "signal": "hammer",
-     "lots": 21.79,
-     "exit": "stop",
-     "r": -1.17,
-     "pnl": -1134.18,
-     "balance": 95601.08,
+     "lots": 7.3,
+     "exit": "target",
+     "r": 2.89,
+     "pnl": 2701.54,
+     "balance": 96160.28,
      "why": [
-      "Inside the New York window (07:55 ET).",
+      "Inside the New York window (09:45 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (156.27-156.31).",
+      "Price is in a fresh supply zone (1.3027-1.3034).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 6.9 pips, target 3x that.",
+      "Stop 12.8 pips, target 3x that.",
       "No objections.",
-      "Risking $967 (1.0%) = 21.79 lots."
+      "Risking $935 (1.0%) = 7.30 lots."
      ]
     },
     {
-     "opened": "2026-11-25 08:30",
-     "closed": "2026-11-25 10:45",
+     "opened": "2026-11-25 07:25",
+     "closed": "2026-11-25 09:45",
      "day": "2026-11-25",
      "pair": "GBP_USD",
      "side": "sell",
-     "signal": "engulfing",
-     "lots": 3.64,
-     "exit": "stop",
-     "r": -1.05,
-     "pnl": -1028.67,
-     "balance": 96735.26,
-     "why": [
-      "Inside the New York window (08:30 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3266-1.3289).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 26.8 pips, target 3x that.",
-      "No objections.",
-      "Risking $978 (1.0%) = 3.64 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-24 09:15",
-     "closed": "2026-11-24 09:50",
-     "day": "2026-11-24",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 24.14,
-     "exit": "target",
-     "r": 2.8,
-     "pnl": 2665.71,
-     "balance": 97763.93,
-     "why": [
-      "Inside the New York window (09:15 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (157.33-157.47).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.2 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $951 (1.0%) = 24.14 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-18 08:00",
-     "closed": "2026-11-18 09:10",
-     "day": "2026-11-18",
-     "pair": "GBP_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 8.33,
-     "exit": "target",
-     "r": 2.87,
-     "pnl": 2656.69,
-     "balance": 95098.22,
-     "why": [
-      "Inside the New York window (08:00 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.3395-1.3399).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 11.1 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $924 (1.0%) = 8.33 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-12 07:00",
-     "closed": "2026-11-12 08:40",
-     "day": "2026-11-12",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 10.46,
-     "exit": "target",
-     "r": 2.9,
-     "pnl": 2607.71,
-     "balance": 92441.53,
-     "why": [
-      "Inside the New York window (07:00 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (155.6-155.73).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 13.4 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $898 (1.0%) = 10.46 lots."
-     ]
-    },
-    {
-     "opened": "2026-11-10 07:00",
-     "closed": "2026-11-10 13:05",
-     "day": "2026-11-10",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 3.57,
-     "exit": "target",
-     "r": 2.96,
-     "pnl": 2581.89,
-     "balance": 89833.82,
-     "why": [
-      "Inside the New York window (07:00 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0758-1.0779).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 24.5 pips, target 3x that.",
-      "No objections.",
-      "Risking $873 (1.0%) = 3.57 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-28 08:15",
-     "closed": "2026-10-28 13:50",
-     "day": "2026-10-28",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 8.62,
-     "exit": "stop",
-     "r": -1.1,
-     "pnl": -968.43,
-     "balance": 87251.93,
-     "why": [
-      "Inside the New York window (08:15 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0484-1.0493).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 10.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $882 (1.0%) = 8.62 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-23 07:35",
-     "closed": "2026-10-23 10:40",
-     "day": "2026-10-23",
-     "pair": "EUR_USD",
-     "side": "sell",
      "signal": "hammer",
-     "lots": 7.28,
+     "lots": 11.8,
      "exit": "target",
-     "r": 2.92,
-     "pnl": 2498.81,
-     "balance": 88220.36,
-     "why": [
-      "Inside the New York window (07:35 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0377-1.0386).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.8 pips, target 3x that.",
-      "No objections.",
-      "Risking $857 (1.0%) = 7.28 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-21 09:05",
-     "closed": "2026-10-21 17:40",
-     "day": "2026-10-21",
-     "pair": "EUR_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 7.51,
-     "exit": "target",
-     "r": 2.91,
-     "pnl": 2423.83,
-     "balance": 85721.55,
-     "why": [
-      "Inside the New York window (09:05 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0463-1.0473).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.1 pips, target 3x that.",
-      "No objections.",
-      "Risking $833 (1.0%) = 7.51 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-20 07:05",
-     "closed": "2026-10-20 09:50",
-     "day": "2026-10-20",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 18.72,
-     "exit": "target",
-     "r": 2.81,
-     "pnl": 2278.55,
-     "balance": 83297.71,
-     "why": [
-      "Inside the New York window (07:05 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (150.61-150.72).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 6.5 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $810 (1.0%) = 18.72 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-07 09:45",
-     "closed": "2026-10-07 11:55",
-     "day": "2026-10-07",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 4.99,
-     "exit": "stop",
-     "r": -1.05,
-     "pnl": -857.93,
-     "balance": 81019.16,
-     "why": [
-      "Inside the New York window (09:45 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (147.53-147.69).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 24.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $819 (1.0%) = 4.99 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-06 07:15",
-     "closed": "2026-10-06 07:30",
-     "day": "2026-10-06",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 13.16,
-     "exit": "stop",
-     "r": -1.13,
-     "pnl": -933.91,
-     "balance": 81877.1,
-     "why": [
-      "Inside the New York window (07:15 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (148.5-148.57).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.3 pips, target 3x that.",
-      "No objections.",
-      "Risking $828 (1.0%) = 13.16 lots."
-     ]
-    },
-    {
-     "opened": "2026-10-01 08:55",
-     "closed": "2026-10-01 10:25",
-     "day": "2026-10-01",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 13.0,
-     "exit": "stop",
-     "r": -1.12,
-     "pnl": -941.41,
-     "balance": 82811.0,
-     "why": [
-      "Inside the New York window (08:55 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (149.3-149.4).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.6 pips, target 3x that.",
-      "No objections.",
-      "Risking $838 (1.0%) = 13.00 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-28 07:55",
-     "closed": "2026-09-28 08:40",
-     "day": "2026-09-28",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 6.22,
-     "exit": "stop",
-     "r": -1.07,
-     "pnl": -908.83,
-     "balance": 83752.42,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0742-1.0751).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 13.6 pips, target 3x that.",
-      "No objections.",
-      "Risking $847 (1.0%) = 6.22 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-23 08:35",
-     "closed": "2026-09-23 11:20",
-     "day": "2026-09-23",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 8.32,
-     "exit": "target",
-     "r": 2.9,
-     "pnl": 2385.05,
-     "balance": 84661.24,
-     "why": [
-      "Inside the New York window (08:35 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0649-1.0673).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 9.9 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $823 (1.0%) = 8.32 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-21 09:45",
-     "closed": "2026-09-22 06:10",
-     "day": "2026-09-22",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 4.88,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -880.34,
-     "balance": 82276.19,
-     "why": [
-      "Inside the New York window (09:45 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0669-1.0683).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 17.0 pips, target 3x that.",
-      "No objections.",
-      "Risking $832 (1.0%) = 4.88 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-17 07:50",
-     "closed": "2026-09-17 10:00",
-     "day": "2026-09-17",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 6.15,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -897.74,
-     "balance": 83156.54,
-     "why": [
-      "Inside the New York window (07:50 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (150.6-150.76).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 20.8 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $850 (1.0%) = 6.15 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-17 07:55",
-     "closed": "2026-09-17 08:50",
-     "day": "2026-09-17",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 9.09,
-     "exit": "stop",
-     "r": -1.11,
-     "pnl": -940.89,
-     "balance": 84054.27,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0581-1.0595).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 9.3 pips, target 3x that.",
-      "No objections.",
-      "Risking $850 (1.0%) = 9.09 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-17 07:25",
-     "closed": "2026-09-17 07:40",
-     "day": "2026-09-17",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 10.97,
-     "exit": "stop",
-     "r": -1.1,
-     "pnl": -946.15,
-     "balance": 84995.16,
+     "r": 2.82,
+     "pnl": 2561.65,
+     "balance": 93458.74,
      "why": [
       "Inside the New York window (07:25 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (150.39-150.53).",
+      "Price is in a fresh supply zone (1.3069-1.3083).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 11.8 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $859 (1.0%) = 10.97 lots."
+      "Stop 7.7 pips, target 3x that.",
+      "No objections.",
+      "Risking $909 (1.0%) = 11.80 lots."
      ]
     },
     {
-     "opened": "2026-09-15 07:55",
-     "closed": "2026-09-15 10:15",
-     "day": "2026-09-15",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 6.46,
-     "exit": "stop",
-     "r": -1.1,
-     "pnl": -979.5,
-     "balance": 85941.32,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.2801-1.2825).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 13.8 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $889 (1.0%) = 6.46 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-15 09:20",
-     "closed": "2026-09-15 09:40",
-     "day": "2026-09-15",
+     "opened": "2026-11-23 07:05",
+     "closed": "2026-11-23 09:00",
+     "day": "2026-11-23",
      "pair": "USD_JPY",
-     "side": "buy",
+     "side": "sell",
      "signal": "hammer",
-     "lots": 20.36,
+     "lots": 9.94,
      "exit": "stop",
-     "r": -1.18,
-     "pnl": -1042.32,
-     "balance": 86920.81,
+     "r": -1.08,
+     "pnl": -993.0,
+     "balance": 90897.09,
      "why": [
-      "Inside the New York window (09:20 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (150.58-150.72).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 6.5 pips, target 3x that.",
+      "Inside the New York window (07:05 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (159.05-159.22).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 14.7 pips, target 3x that.",
       "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $880 (1.0%) = 20.36 lots."
+      "Risking $919 (1.0%) = 9.94 lots."
      ]
     },
     {
-     "opened": "2026-09-15 07:20",
-     "closed": "2026-09-15 08:05",
-     "day": "2026-09-15",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.08,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -939.88,
-     "balance": 87963.13,
-     "why": [
-      "Inside the New York window (07:20 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0519-1.0533).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 17.5 pips, target 3x that.",
-      "No objections.",
-      "Risking $889 (1.0%) = 5.08 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-10 08:10",
-     "closed": "2026-09-10 08:20",
-     "day": "2026-09-10",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 17.43,
-     "exit": "stop",
-     "r": -1.19,
-     "pnl": -1074.06,
-     "balance": 88903.01,
-     "why": [
-      "Inside the New York window (08:10 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0347-1.0351).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 5.2 pips, target 3x that.",
-      "No objections.",
-      "Risking $900 (1.0%) = 17.43 lots."
-     ]
-    },
-    {
-     "opened": "2026-09-07 07:55",
-     "closed": "2026-09-07 09:50",
-     "day": "2026-09-07",
+     "opened": "2026-11-18 08:15",
+     "closed": "2026-11-19 16:30",
+     "day": "2026-11-19",
      "pair": "GBP_USD",
      "side": "sell",
-     "signal": "engulfing",
-     "lots": 6.72,
+     "signal": "hammer",
+     "lots": 3.18,
      "exit": "target",
-     "r": 2.89,
-     "pnl": 2529.35,
-     "balance": 89977.07,
+     "r": 2.95,
+     "pnl": 2633.24,
+     "balance": 91890.09,
      "why": [
-      "Inside the New York window (07:55 ET).",
+      "Inside the New York window (08:15 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3015-1.3028).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 13.0 pips, target 3x that.",
+      "Price is in a fresh supply zone (1.3173-1.3195).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 28.1 pips, target 3x that.",
       "No objections.",
-      "Risking $874 (1.0%) = 6.72 lots."
+      "Risking $893 (1.0%) = 3.18 lots."
      ]
     },
     {
-     "opened": "2026-09-04 08:45",
-     "closed": "2026-09-04 10:05",
-     "day": "2026-09-04",
+     "opened": "2026-11-16 08:35",
+     "closed": "2026-11-17 12:20",
+     "day": "2026-11-17",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 4.34,
+     "exit": "stop",
+     "r": -1.07,
+     "pnl": -962.92,
+     "balance": 89256.85,
+     "why": [
+      "Inside the New York window (08:35 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3203-1.3222).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 20.8 pips, target 3x that.",
+      "No objections.",
+      "Risking $902 (1.0%) = 4.34 lots."
+     ]
+    },
+    {
+     "opened": "2026-10-26 09:45",
+     "closed": "2026-10-26 10:00",
+     "day": "2026-10-26",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 12.86,
+     "exit": "stop",
+     "r": -1.2,
+     "pnl": -1093.18,
+     "balance": 90219.77,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3337-1.3343).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 7.1 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $913 (1.0%) = 12.86 lots."
+     ]
+    },
+    {
+     "opened": "2026-10-19 07:05",
+     "closed": "2026-10-19 11:50",
+     "day": "2026-10-19",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 3.13,
+     "exit": "stop",
+     "r": -1.05,
+     "pnl": -966.59,
+     "balance": 91312.96,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3307-1.3335).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 29.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $923 (1.0%) = 3.13 lots."
+     ]
+    },
+    {
+     "opened": "2026-10-02 08:45",
+     "closed": "2026-10-02 08:55",
+     "day": "2026-10-02",
      "pair": "EUR_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 11.28,
+     "lots": 7.23,
      "exit": "stop",
-     "r": -1.13,
-     "pnl": -997.22,
-     "balance": 87447.71,
+     "r": -1.08,
+     "pnl": -1005.16,
+     "balance": 92279.55,
      "why": [
       "Inside the New York window (08:45 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0145-1.0157).",
+      "Price is in a fresh supply zone (1.1251-1.1253).",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.8 pips, target 3x that.",
+      "Stop 12.9 pips, target 3x that.",
       "No objections.",
-      "Risking $884 (1.0%) = 11.28 lots."
+      "Risking $933 (1.0%) = 7.23 lots."
      ]
     },
     {
-     "opened": "2026-09-04 07:05",
-     "closed": "2026-09-04 08:10",
-     "day": "2026-09-04",
+     "opened": "2026-09-30 08:50",
+     "closed": "2026-10-01 03:30",
+     "day": "2026-10-01",
      "pair": "GBP_USD",
      "side": "sell",
-     "signal": "hammer",
-     "lots": 6.7,
+     "signal": "engulfing",
+     "lots": 5.4,
+     "exit": "target",
+     "r": 2.92,
+     "pnl": 2643.7,
+     "balance": 93284.71,
+     "why": [
+      "Inside the New York window (08:50 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3301-1.331).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 16.8 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $906 (1.0%) = 5.40 lots."
+     ]
+    },
+    {
+     "opened": "2026-09-29 07:05",
+     "closed": "2026-09-29 07:55",
+     "day": "2026-09-29",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 12.06,
      "exit": "stop",
-     "r": -1.1,
-     "pnl": -988.12,
-     "balance": 88444.93,
+     "r": -1.13,
+     "pnl": -1037.41,
+     "balance": 90641.01,
      "why": [
       "Inside the New York window (07:05 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3053-1.3066).",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 13.3 pips, target 3x that.",
+      "Price is in a fresh supply zone (1.1347-1.1352).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.6 pips, target 3x that.",
       "No objections.",
-      "Risking $894 (1.0%) = 6.70 lots."
+      "Risking $917 (1.0%) = 12.06 lots."
      ]
     },
     {
-     "opened": "2026-08-28 08:35",
-     "closed": "2026-08-28 08:45",
-     "day": "2026-08-28",
-     "pair": "GBP_USD",
+     "opened": "2026-09-22 07:05",
+     "closed": "2026-09-22 10:45",
+     "day": "2026-09-22",
+     "pair": "EUR_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 8.86,
-     "exit": "stop",
-     "r": -1.14,
-     "pnl": -1028.59,
-     "balance": 89433.05,
+     "lots": 12.55,
+     "exit": "target",
+     "r": 2.86,
+     "pnl": 2548.37,
+     "balance": 91678.42,
      "why": [
-      "Inside the New York window (08:35 ET).",
+      "Inside the New York window (07:05 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.3173-1.3186).",
+      "Price is in a fresh supply zone (1.1465-1.1471).",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 10.2 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $905 (1.0%) = 8.86 lots."
+      "Stop 7.1 pips, target 3x that.",
+      "No objections.",
+      "Risking $891 (1.0%) = 12.55 lots."
      ]
     },
     {
-     "opened": "2026-08-20 07:55",
-     "closed": "2026-08-20 16:25",
-     "day": "2026-08-20",
+     "opened": "2026-09-10 08:25",
+     "closed": "2026-09-10 08:35",
+     "day": "2026-09-10",
      "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 13.34,
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 14.49,
      "exit": "stop",
      "r": -1.12,
-     "pnl": -1021.95,
-     "balance": 90461.65,
+     "pnl": -1013.48,
+     "balance": 89130.06,
      "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (150.4-150.48).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 10.3 pips, target 3x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $915 (1.0%) = 13.34 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-17 08:00",
-     "closed": "2026-08-17 14:40",
-     "day": "2026-08-17",
-     "pair": "EUR_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 10.31,
-     "exit": "stop",
-     "r": -1.11,
-     "pnl": -1028.24,
-     "balance": 91483.6,
-     "why": [
-      "Inside the New York window (08:00 ET).",
+      "Inside the New York window (08:25 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (1.0355-1.0361).",
+      "Price is in a fresh supply zone (154.22-154.33).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 9.0 pips, target 3x that.",
-      "No objections.",
-      "Risking $925 (1.0%) = 10.31 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-14 07:05",
-     "closed": "2026-08-14 08:25",
-     "day": "2026-08-14",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 6.48,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -998.23,
-     "balance": 92511.84,
-     "why": [
-      "Inside the New York window (07:05 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (150.53-150.7).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 22.0 pips, target 3x that.",
-      "No objections.",
-      "Risking $945 (1.0%) = 6.48 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-14 07:10",
-     "closed": "2026-08-14 07:35",
-     "day": "2026-08-14",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.99,
-     "exit": "stop",
-     "r": -1.06,
-     "pnl": -1005.04,
-     "balance": 93510.07,
-     "why": [
-      "Inside the New York window (07:10 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0361-1.038).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 15.8 pips, target 3x that.",
+      "Stop 9.6 pips, target 3x that.",
       "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $945 (1.0%) = 5.99 lots."
+      "Risking $901 (1.0%) = 14.49 lots."
      ]
     },
     {
-     "opened": "2026-08-13 09:55",
-     "closed": "2026-08-13 11:55",
-     "day": "2026-08-13",
-     "pair": "GBP_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.28,
-     "exit": "stop",
-     "r": -1.08,
-     "pnl": -1029.4,
-     "balance": 94515.11,
-     "why": [
-      "Inside the New York window (09:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.3275-1.3285).",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 18.1 pips, target 3x that.",
-      "No objections.",
-      "Risking $955 (1.0%) = 5.28 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-06 08:55",
-     "closed": "2026-08-06 15:30",
-     "day": "2026-08-06",
-     "pair": "GBP_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 5.99,
-     "exit": "target",
-     "r": 2.91,
-     "pnl": 2701.39,
-     "balance": 95544.51,
-     "why": [
-      "Inside the New York window (08:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.319-1.3202).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 15.5 pips, target 3x that.",
-      "No objections.",
-      "Risking $928 (1.0%) = 5.99 lots."
-     ]
-    },
-    {
-     "opened": "2026-08-04 07:25",
-     "closed": "2026-08-04 07:45",
-     "day": "2026-08-04",
+     "opened": "2026-09-08 07:15",
+     "closed": "2026-09-08 08:30",
+     "day": "2026-09-08",
      "pair": "USD_JPY",
      "side": "sell",
      "signal": "hammer",
-     "lots": 21.57,
+     "lots": 13.8,
+     "exit": "target",
+     "r": 2.88,
+     "pnl": 2526.05,
+     "balance": 90143.54,
+     "why": [
+      "Inside the New York window (07:15 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (154.16-154.38).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 9.8 pips, target 3x that.",
+      "No objections.",
+      "Risking $876 (1.0%) = 13.80 lots."
+     ]
+    },
+    {
+     "opened": "2026-09-02 09:30",
+     "closed": "2026-09-03 03:05",
+     "day": "2026-09-03",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 5.68,
      "exit": "stop",
-     "r": -1.18,
-     "pnl": -1112.28,
-     "balance": 92843.12,
+     "r": -1.06,
+     "pnl": -942.37,
+     "balance": 87617.49,
+     "why": [
+      "Inside the New York window (09:30 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1605-1.1609).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 15.6 pips, target 3x that.",
+      "No objections.",
+      "Risking $886 (1.0%) = 5.68 lots."
+     ]
+    },
+    {
+     "opened": "2026-09-02 07:25",
+     "closed": "2026-09-02 08:25",
+     "day": "2026-09-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 12.8,
+     "exit": "stop",
+     "r": -1.14,
+     "pnl": -1023.81,
+     "balance": 88559.86,
      "why": [
       "Inside the New York window (07:25 ET).",
       "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (149.43-149.49).",
+      "Price is in a fresh supply zone (1.1576-1.1582).",
       "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 6.5 pips, target 3x that.",
+      "Stop 7.0 pips, target 3x that.",
       "No objections.",
-      "Risking $940 (1.0%) = 21.57 lots."
+      "Risking $896 (1.0%) = 12.80 lots."
      ]
     },
     {
-     "opened": "2026-08-03 07:05",
-     "closed": "2026-08-03 10:40",
-     "day": "2026-08-03",
+     "opened": "2026-08-25 07:20",
+     "closed": "2026-08-26 06:20",
+     "day": "2026-08-26",
      "pair": "GBP_USD",
      "side": "buy",
      "signal": "hammer",
-     "lots": 5.46,
+     "lots": 9.34,
      "exit": "stop",
-     "r": -1.08,
-     "pnl": -1026.26,
-     "balance": 93955.41,
+     "r": -1.14,
+     "pnl": -1037.0,
+     "balance": 89583.67,
      "why": [
-      "Inside the New York window (07:05 ET).",
+      "Inside the New York window (07:20 ET).",
       "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.3016-1.303).",
+      "Price is in a fresh demand zone (1.3622-1.3628).",
       "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 17.4 pips, target 3x that.",
-      "No objections.",
-      "Risking $950 (1.0%) = 5.46 lots."
+      "Stop 9.7 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $906 (1.0%) = 9.34 lots."
      ]
     },
     {
-     "opened": "2026-07-30 07:45",
-     "closed": "2026-07-31 04:05",
-     "day": "2026-07-31",
+     "opened": "2026-08-21 07:10",
+     "closed": "2026-08-21 08:40",
+     "day": "2026-08-21",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 5.98,
+     "exit": "stop",
+     "r": -1.09,
+     "pnl": -1009.89,
+     "balance": 90620.67,
+     "why": [
+      "Inside the New York window (07:10 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3638-1.3649).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 15.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $926 (1.0%) = 5.98 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-21 07:45",
+     "closed": "2026-08-21 08:40",
+     "day": "2026-08-21",
      "pair": "EUR_USD",
      "side": "buy",
      "signal": "hammer",
-     "lots": 3.17,
-     "exit": "target",
-     "r": 2.97,
-     "pnl": 2735.71,
-     "balance": 94981.67,
+     "lots": 6.66,
+     "exit": "stop",
+     "r": -1.07,
+     "pnl": -992.87,
+     "balance": 91630.57,
      "why": [
       "Inside the New York window (07:45 ET).",
       "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (1.0424-1.045).",
+      "Price is in a fresh demand zone (1.1687-1.1698).",
       "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 29.1 pips, target 3x that.",
+      "Stop 13.9 pips, target 3x that.",
       "No objections.",
-      "Risking $922 (1.0%) = 3.17 lots."
+      "Risking $926 (1.0%) = 6.66 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-12 08:35",
+     "closed": "2026-08-12 12:35",
+     "day": "2026-08-12",
+     "pair": "EUR_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 5.26,
+     "exit": "stop",
+     "r": -1.06,
+     "pnl": -998.77,
+     "balance": 92623.44,
+     "why": [
+      "Inside the New York window (08:35 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.1533-1.1536).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 18.0 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $946 (1.0%) = 5.26 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-12 08:35",
+     "closed": "2026-08-12 10:55",
+     "day": "2026-08-12",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 3.68,
+     "exit": "stop",
+     "r": -1.05,
+     "pnl": -997.74,
+     "balance": 93622.2,
+     "why": [
+      "Inside the New York window (08:35 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3513-1.3515).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 25.7 pips, target 3x that.",
+      "No objections.",
+      "Risking $946 (1.0%) = 3.68 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-11 07:05",
+     "closed": "2026-08-11 08:05",
+     "day": "2026-08-11",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 8.94,
+     "exit": "stop",
+     "r": -1.13,
+     "pnl": -1082.24,
+     "balance": 94619.95,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3495-1.3505).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 10.7 pips, target 3x that.",
+      "No objections.",
+      "Risking $957 (1.0%) = 8.94 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-10 09:55",
+     "closed": "2026-08-10 14:55",
+     "day": "2026-08-10",
+     "pair": "USD_JPY",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 6.46,
+     "exit": "stop",
+     "r": -1.05,
+     "pnl": -1014.41,
+     "balance": 95702.19,
+     "why": [
+      "Inside the New York window (09:55 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (158.9-159.25).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 23.8 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $967 (1.0%) = 6.46 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-06 07:30",
+     "closed": "2026-08-06 10:10",
+     "day": "2026-08-06",
+     "pair": "USD_JPY",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 19.53,
+     "exit": "stop",
+     "r": -1.15,
+     "pnl": -1137.55,
+     "balance": 96716.6,
+     "why": [
+      "Inside the New York window (07:30 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (157.82-157.96).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 8.0 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $990 (1.0%) = 19.53 lots."
+     ]
+    },
+    {
+     "opened": "2026-08-06 07:55",
+     "closed": "2026-08-06 10:10",
+     "day": "2026-08-06",
+     "pair": "EUR_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 12.37,
+     "exit": "stop",
+     "r": -1.13,
+     "pnl": -1113.38,
+     "balance": 97854.15,
+     "why": [
+      "Inside the New York window (07:55 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.1535-1.154).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 8.0 pips, target 3x that.",
+      "No objections.",
+      "Risking $990 (1.0%) = 12.37 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-30 07:15",
+     "closed": "2026-07-30 08:45",
+     "day": "2026-07-30",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 18.31,
+     "exit": "stop",
+     "r": -1.14,
+     "pnl": -1136.64,
+     "balance": 98967.53,
+     "why": [
+      "Inside the New York window (07:15 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (162.72-162.87).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 8.9 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $1,001 (1.0%) = 18.31 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-28 07:45",
+     "closed": "2026-07-28 10:05",
+     "day": "2026-07-28",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 9.64,
+     "exit": "stop",
+     "r": -1.1,
+     "pnl": -1108.52,
+     "balance": 100104.17,
+     "why": [
+      "Inside the New York window (07:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1365-1.1373).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 10.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,012 (1.0%) = 9.64 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-20 08:05",
+     "closed": "2026-07-20 08:25",
+     "day": "2026-07-20",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "hammer",
+     "lots": 13.66,
+     "exit": "stop",
+     "r": -1.19,
+     "pnl": -1215.48,
+     "balance": 101212.69,
+     "why": [
+      "Inside the New York window (08:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3458-1.3466).",
+      "Bullish hammer: long lower wick, buyers rejected lower prices.",
+      "Stop 7.5 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,024 (1.0%) = 13.66 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-10 07:20",
+     "closed": "2026-07-10 09:10",
+     "day": "2026-07-10",
+     "pair": "EUR_USD",
+     "side": "buy",
+     "signal": "hammer",
+     "lots": 11.02,
+     "exit": "stop",
+     "r": -1.11,
+     "pnl": -1145.93,
+     "balance": 102428.17,
+     "why": [
+      "Inside the New York window (07:20 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.1423-1.143).",
+      "Bullish hammer: long lower wick, buyers rejected lower prices.",
+      "Stop 9.4 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $1,036 (1.0%) = 11.02 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-02 08:25",
+     "closed": "2026-07-02 08:35",
+     "day": "2026-07-02",
+     "pair": "GBP_USD",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 10.83,
+     "exit": "target",
+     "r": 2.85,
+     "pnl": 2869.54,
+     "balance": 103574.1,
+     "why": [
+      "Inside the New York window (08:25 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (1.3298-1.3337).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 9.3 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,007 (1.0%) = 10.83 lots."
+     ]
+    },
+    {
+     "opened": "2026-07-01 08:00",
+     "closed": "2026-07-01 09:45",
+     "day": "2026-07-01",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.24,
+     "exit": "stop",
+     "r": -1.06,
+     "pnl": -1080.29,
+     "balance": 100704.56,
+     "why": [
+      "Inside the New York window (08:00 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1388-1.14).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 16.3 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,018 (1.0%) = 6.24 lots."
+     ]
+    },
+    {
+     "opened": "2026-06-26 07:05",
+     "closed": "2026-06-29 15:00",
+     "day": "2026-06-29",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 14.15,
+     "exit": "target",
+     "r": 2.89,
+     "pnl": 2856.79,
+     "balance": 101784.85,
+     "why": [
+      "Inside the New York window (07:05 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (161.54-161.63).",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 11.3 pips, target 3x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $989 (1.0%) = 14.15 lots."
+     ]
+    },
+    {
+     "opened": "2026-06-25 09:45",
+     "closed": "2026-06-25 10:05",
+     "day": "2026-06-25",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.19,
+     "exit": "stop",
+     "r": -1.07,
+     "pnl": -1071.94,
+     "balance": 98928.06,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.1362-1.1374).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 13.9 pips, target 3x that.",
+      "No objections.",
+      "Risking $1,000 (1.0%) = 7.19 lots."
      ]
     }
    ]
@@ -1997,54 +1582,54 @@
     "risk_pct": 1.0,
     "breakeven_r": null
    },
-   "trades": 1067,
+   "trades": 681,
    "still_open": 0,
-   "win_rate": 37.7,
+   "win_rate": 34.1,
    "breakeven_win_rate": 33.3,
    "avg_win_r": 1.85,
    "avg_loss_r": -1.15,
-   "expectancy_r": -0.022,
-   "profit_factor": 0.96,
-   "return_pct": -29.22,
-   "max_drawdown_pct": 56.74,
-   "final_balance": 70780.92,
-   "verdict": "Roughly breaks even - no clear edge.",
+   "expectancy_r": -0.131,
+   "profit_factor": 0.79,
+   "return_pct": -62.11,
+   "max_drawdown_pct": 68.33,
+   "final_balance": 37885.59,
+   "verdict": "Loses money after costs - don't run it as is.",
    "funnel": {
-    "bars": 125729,
-    "session": 21010,
-    "trend": 17285,
-    "zone": 17285,
-    "candle": 6012,
-    "rr": 4793,
-    "skeptic": 1067
+    "bars": 126893,
+    "session": 24258,
+    "trend": 18464,
+    "zone": 18464,
+    "candle": 6087,
+    "rr": 4718,
+    "skeptic": 681
    },
    "pairs": {
     "EUR_USD": {
-     "trades": 367,
-     "wins": 132,
-     "r": -24.28
+     "trades": 238,
+     "wins": 91,
+     "r": -2.73
     },
     "AUD_USD": {
-     "trades": 236,
-     "wins": 91,
-     "r": 0.16
-    },
-    "USD_JPY": {
-     "trades": 252,
-     "wins": 99,
-     "r": 6.78
+     "trades": 62,
+     "wins": 17,
+     "r": -21.06
     },
     "GBP_USD": {
-     "trades": 212,
-     "wins": 80,
-     "r": -6.29
+     "trades": 165,
+     "wins": 57,
+     "r": -20.23
+    },
+    "USD_JPY": {
+     "trades": 216,
+     "wins": 67,
+     "r": -45.17
     }
    },
    "challenge": [
     {
      "phase": 1,
      "target_pct": 8.0,
-     "result": "Failed on 2026-06-19 (daily loss limit) after 62 trades"
+     "result": "Failed on 2026-06-19 (daily loss limit) after 41 trades"
     }
    ],
    "curve": [
@@ -2053,1685 +1638,1685 @@
      "b": 100000
     },
     {
-     "t": "2026-06-11 07:50",
-     "b": 100125.0
+     "t": "2026-06-11 08:25",
+     "b": 99411.88
     },
     {
-     "t": "2026-06-11 09:15",
-     "b": 106331.33
+     "t": "2026-06-11 09:25",
+     "b": 102019.23
     },
     {
-     "t": "2026-06-12 04:45",
-     "b": 105312.52
+     "t": "2026-06-12 04:05",
+     "b": 100363.51
     },
     {
-     "t": "2026-06-12 12:05",
-     "b": 102588.81
+     "t": "2026-06-15 08:10",
+     "b": 96853.67
     },
     {
-     "t": "2026-06-15 05:15",
-     "b": 102729.29
+     "t": "2026-06-16 06:25",
+     "b": 98063.82
     },
     {
-     "t": "2026-06-15 08:55",
-     "b": 101797.62
+     "t": "2026-06-17 04:20",
+     "b": 97452.39
     },
     {
-     "t": "2026-06-16 03:20",
-     "b": 98973.78
+     "t": "2026-06-18 02:05",
+     "b": 94020.72
     },
     {
-     "t": "2026-06-17 04:10",
-     "b": 102369.89
+     "t": "2026-06-18 04:35",
+     "b": 101074.07
     },
     {
-     "t": "2026-06-18 04:25",
-     "b": 104422.7
+     "t": "2026-06-18 07:10",
+     "b": 103541.02
     },
     {
-     "t": "2026-06-18 09:20",
-     "b": 101551.84
+     "t": "2026-06-18 09:40",
+     "b": 98837.82
     },
     {
-     "t": "2026-06-19 06:10",
-     "b": 101736.64
+     "t": "2026-06-19 03:00",
+     "b": 95426.11
     },
     {
-     "t": "2026-06-22 04:00",
-     "b": 94755.56
+     "t": "2026-06-19 04:20",
+     "b": 92083.21
     },
     {
-     "t": "2026-06-22 12:30",
-     "b": 100747.18
+     "t": "2026-06-22 08:15",
+     "b": 87848.22
     },
     {
-     "t": "2026-06-23 09:00",
-     "b": 107104.78
+     "t": "2026-06-22 10:55",
+     "b": 87383.57
     },
     {
-     "t": "2026-06-24 04:40",
-     "b": 112631.41
+     "t": "2026-06-23 06:50",
+     "b": 86029.32
     },
     {
-     "t": "2026-06-24 08:40",
-     "b": 109418.1
+     "t": "2026-06-23 09:10",
+     "b": 88148.57
     },
     {
-     "t": "2026-06-25 06:40",
-     "b": 116378.16
+     "t": "2026-06-23 13:00",
+     "b": 90360.64
     },
     {
-     "t": "2026-06-26 03:35",
-     "b": 115248.41
+     "t": "2026-06-24 07:35",
+     "b": 91570.07
     },
     {
-     "t": "2026-06-29 03:30",
-     "b": 111934.6
+     "t": "2026-06-24 09:25",
+     "b": 93800.96
     },
     {
-     "t": "2026-06-29 08:30",
-     "b": 112326.96
+     "t": "2026-06-25 09:25",
+     "b": 89582.9
     },
     {
-     "t": "2026-06-30 04:25",
-     "b": 125155.1
+     "t": "2026-06-25 11:05",
+     "b": 86657.87
     },
     {
-     "t": "2026-06-30 08:20",
-     "b": 125183.99
+     "t": "2026-06-28 18:05",
+     "b": 85266.22
     },
     {
-     "t": "2026-07-01 03:15",
-     "b": 117951.22
+     "t": "2026-06-29 09:30",
+     "b": 84884.22
     },
     {
-     "t": "2026-07-01 07:55",
-     "b": 120237.13
+     "t": "2026-06-30 07:45",
+     "b": 84485.19
     },
     {
-     "t": "2026-07-02 03:05",
-     "b": 116878.1
+     "t": "2026-07-01 04:00",
+     "b": 80572.03
     },
     {
-     "t": "2026-07-02 05:20",
-     "b": 116972.61
+     "t": "2026-07-01 11:00",
+     "b": 80344.3
     },
     {
-     "t": "2026-07-03 04:10",
-     "b": 115916.41
+     "t": "2026-07-02 05:10",
+     "b": 79110.75
     },
     {
-     "t": "2026-07-03 07:15",
-     "b": 123240.59
+     "t": "2026-07-02 09:30",
+     "b": 78817.29
     },
     {
-     "t": "2026-07-06 00:45",
-     "b": 116402.24
+     "t": "2026-07-03 03:00",
+     "b": 78519.65
     },
     {
-     "t": "2026-07-07 04:20",
-     "b": 118760.38
+     "t": "2026-07-03 04:45",
+     "b": 74957.1
     },
     {
-     "t": "2026-07-08 03:35",
-     "b": 122888.1
+     "t": "2026-07-07 03:20",
+     "b": 72303.4
     },
     {
-     "t": "2026-07-08 13:30",
-     "b": 123302.06
+     "t": "2026-07-08 02:30",
+     "b": 71166.65
     },
     {
-     "t": "2026-07-09 07:35",
-     "b": 122155.05
+     "t": "2026-07-08 05:05",
+     "b": 70815.58
     },
     {
-     "t": "2026-07-09 09:55",
-     "b": 126115.72
+     "t": "2026-07-09 03:00",
+     "b": 70419.95
     },
     {
-     "t": "2026-07-10 04:15",
-     "b": 126209.98
+     "t": "2026-07-09 08:55",
+     "b": 69221.01
     },
     {
-     "t": "2026-07-10 09:10",
-     "b": 121249.87
+     "t": "2026-07-10 04:05",
+     "b": 68863.53
     },
     {
-     "t": "2026-07-13 07:20",
-     "b": 117935.71
+     "t": "2026-07-13 04:15",
+     "b": 67690.69
     },
     {
-     "t": "2026-07-14 05:30",
-     "b": 118091.38
+     "t": "2026-07-14 04:45",
+     "b": 65283.27
     },
     {
-     "t": "2026-07-15 04:00",
-     "b": 116899.86
+     "t": "2026-07-15 10:00",
+     "b": 66924.42
     },
     {
-     "t": "2026-07-15 08:10",
-     "b": 113690.98
+     "t": "2026-07-16 08:25",
+     "b": 65763.21
     },
     {
-     "t": "2026-07-16 05:45",
-     "b": 107207.35
+     "t": "2026-07-17 04:00",
+     "b": 63526.25
     },
     {
-     "t": "2026-07-17 09:40",
-     "b": 102985.45
+     "t": "2026-07-20 17:30",
+     "b": 62470.72
     },
     {
-     "t": "2026-07-20 04:35",
-     "b": 100266.4
+     "t": "2026-07-22 04:55",
+     "b": 65927.43
     },
     {
-     "t": "2026-07-21 06:00",
-     "b": 97656.37
+     "t": "2026-07-23 07:50",
+     "b": 62921.55
     },
     {
-     "t": "2026-07-22 03:35",
-     "b": 96745.04
+     "t": "2026-07-23 10:20",
+     "b": 64508.06
     },
     {
-     "t": "2026-07-23 05:25",
-     "b": 94175.88
+     "t": "2026-07-24 06:00",
+     "b": 64189.52
     },
     {
-     "t": "2026-07-24 04:40",
-     "b": 94463.07
+     "t": "2026-07-27 04:00",
+     "b": 65100.43
     },
     {
-     "t": "2026-07-27 03:45",
-     "b": 88175.58
+     "t": "2026-07-28 10:05",
+     "b": 66766.48
     },
     {
-     "t": "2026-07-27 08:10",
-     "b": 91027.46
+     "t": "2026-07-30 04:00",
+     "b": 67617.57
     },
     {
-     "t": "2026-07-28 04:00",
-     "b": 92883.87
+     "t": "2026-07-30 08:40",
+     "b": 69248.71
     },
     {
-     "t": "2026-07-28 10:10",
-     "b": 98794.89
+     "t": "2026-07-31 02:10",
+     "b": 71008.32
     },
     {
-     "t": "2026-07-29 05:10",
-     "b": 96069.78
+     "t": "2026-07-31 04:10",
+     "b": 67862.86
     },
     {
-     "t": "2026-07-30 04:50",
-     "b": 98057.06
+     "t": "2026-08-03 02:15",
+     "b": 65560.42
     },
     {
-     "t": "2026-07-31 04:25",
-     "b": 98409.19
+     "t": "2026-08-03 03:45",
+     "b": 64455.24
     },
     {
-     "t": "2026-07-31 08:45",
-     "b": 95680.23
+     "t": "2026-08-03 04:55",
+     "b": 62224.54
     },
     {
-     "t": "2026-08-03 06:40",
-     "b": 91982.23
+     "t": "2026-08-04 03:40",
+     "b": 60086.05
     },
     {
-     "t": "2026-08-04 03:55",
-     "b": 92329.95
+     "t": "2026-08-04 09:00",
+     "b": 60883.63
     },
     {
-     "t": "2026-08-05 04:25",
-     "b": 92433.35
+     "t": "2026-08-05 04:05",
+     "b": 60660.69
     },
     {
-     "t": "2026-08-06 04:45",
-     "b": 91547.65
+     "t": "2026-08-05 10:10",
+     "b": 59602.27
     },
     {
-     "t": "2026-08-07 03:40",
-     "b": 91715.24
+     "t": "2026-08-06 10:10",
+     "b": 57539.57
     },
     {
-     "t": "2026-08-07 09:45",
-     "b": 89150.62
+     "t": "2026-08-07 10:00",
+     "b": 56581.47
     },
     {
-     "t": "2026-08-10 04:55",
-     "b": 88329.7
+     "t": "2026-08-10 08:20",
+     "b": 54590.76
     },
     {
-     "t": "2026-08-10 12:10",
-     "b": 88441.32
+     "t": "2026-08-12 05:15",
+     "b": 55975.16
     },
     {
-     "t": "2026-08-11 04:50",
-     "b": 86006.48
+     "t": "2026-08-12 10:55",
+     "b": 55138.62
     },
     {
-     "t": "2026-08-12 03:20",
-     "b": 87721.71
+     "t": "2026-08-13 10:20",
+     "b": 54895.16
     },
     {
-     "t": "2026-08-13 03:05",
-     "b": 90462.68
+     "t": "2026-08-14 08:35",
+     "b": 57278.73
     },
     {
-     "t": "2026-08-13 07:55",
-     "b": 90645.24
+     "t": "2026-08-14 12:30",
+     "b": 56979.92
     },
     {
-     "t": "2026-08-13 10:10",
-     "b": 86981.92
+     "t": "2026-08-17 10:55",
+     "b": 56686.02
     },
     {
-     "t": "2026-08-14 08:25",
-     "b": 84655.91
+     "t": "2026-08-18 09:05",
+     "b": 54021.61
     },
     {
-     "t": "2026-08-17 05:35",
-     "b": 89950.91
+     "t": "2026-08-19 05:55",
+     "b": 55377.47
     },
     {
-     "t": "2026-08-17 10:35",
-     "b": 86533.31
+     "t": "2026-08-19 09:55",
+     "b": 57856.78
     },
     {
-     "t": "2026-08-19 03:15",
-     "b": 86604.78
+     "t": "2026-08-20 03:45",
+     "b": 61150.05
     },
     {
-     "t": "2026-08-19 08:10",
-     "b": 84198.91
+     "t": "2026-08-20 05:25",
+     "b": 62637.61
     },
     {
-     "t": "2026-08-20 08:45",
-     "b": 85807.87
+     "t": "2026-08-20 08:35",
+     "b": 59725.41
     },
     {
-     "t": "2026-08-21 08:55",
-     "b": 88421.28
+     "t": "2026-08-21 03:35",
+     "b": 59451.99
     },
     {
-     "t": "2026-08-24 08:15",
-     "b": 91141.56
+     "t": "2026-08-21 08:40",
+     "b": 58494.69
     },
     {
-     "t": "2026-08-25 04:40",
-     "b": 87475.61
+     "t": "2026-08-25 05:10",
+     "b": 58174.28
     },
     {
-     "t": "2026-08-25 08:00",
-     "b": 90169.67
+     "t": "2026-08-26 02:50",
+     "b": 56177.74
     },
     {
-     "t": "2026-08-25 10:05",
-     "b": 87708.46
+     "t": "2026-08-28 10:00",
+     "b": 53635.77
     },
     {
-     "t": "2026-08-26 05:35",
-     "b": 89473.55
+     "t": "2026-08-31 04:05",
+     "b": 51783.38
     },
     {
-     "t": "2026-08-26 10:10",
-     "b": 89564.51
-    },
-    {
-     "t": "2026-08-27 04:55",
-     "b": 87151.61
-    },
-    {
-     "t": "2026-08-27 10:20",
-     "b": 86341.24
-    },
-    {
-     "t": "2026-08-31 03:55",
-     "b": 86559.56
-    },
-    {
-     "t": "2026-08-31 13:55",
-     "b": 89391.53
+     "t": "2026-09-01 07:25",
+     "b": 49415.91
     },
     {
      "t": "2026-09-02 03:40",
-     "b": 83438.08
+     "b": 47724.41
     },
     {
-     "t": "2026-09-02 08:55",
-     "b": 83574.88
+     "t": "2026-09-03 02:45",
+     "b": 46909.98
     },
     {
-     "t": "2026-09-03 05:00",
-     "b": 86255.0
+     "t": "2026-09-03 03:30",
+     "b": 46745.45
     },
     {
-     "t": "2026-09-03 09:30",
-     "b": 88067.54
+     "t": "2026-09-03 04:55",
+     "b": 48016.01
     },
     {
-     "t": "2026-09-04 03:35",
-     "b": 85610.99
+     "t": "2026-09-03 09:15",
+     "b": 47377.14
     },
     {
-     "t": "2026-09-04 08:10",
-     "b": 85755.07
+     "t": "2026-09-03 10:15",
+     "b": 47157.32
     },
     {
-     "t": "2026-09-07 04:00",
-     "b": 87573.38
+     "t": "2026-09-04 08:50",
+     "b": 47862.43
     },
     {
-     "t": "2026-09-07 11:30",
-     "b": 90503.02
+     "t": "2026-09-07 02:25",
+     "b": 49204.5
     },
     {
-     "t": "2026-09-08 05:30",
-     "b": 88032.86
+     "t": "2026-09-07 04:05",
+     "b": 50483.25
     },
     {
-     "t": "2026-09-09 04:50",
-     "b": 89760.64
+     "t": "2026-09-08 02:20",
+     "b": 49757.89
     },
     {
-     "t": "2026-09-09 09:00",
-     "b": 89878.45
+     "t": "2026-09-09 02:45",
+     "b": 48144.08
+    },
+    {
+     "t": "2026-09-09 05:00",
+     "b": 47389.19
     },
     {
      "t": "2026-09-09 11:05",
-     "b": 90124.03
+     "b": 45781.21
     },
     {
-     "t": "2026-09-10 08:20",
-     "b": 86600.93
+     "t": "2026-09-10 04:25",
+     "b": 45518.56
     },
     {
-     "t": "2026-09-11 07:35",
-     "b": 84164.65
+     "t": "2026-09-11 06:30",
+     "b": 46137.93
     },
     {
-     "t": "2026-09-14 03:45",
-     "b": 85887.28
+     "t": "2026-09-11 10:00",
+     "b": 44550.39
     },
     {
-     "t": "2026-09-14 07:55",
-     "b": 91312.43
+     "t": "2026-09-14 04:10",
+     "b": 45149.83
     },
     {
-     "t": "2026-09-15 04:05",
-     "b": 91505.63
+     "t": "2026-09-14 08:10",
+     "b": 44873.23
     },
     {
-     "t": "2026-09-16 04:00",
-     "b": 93414.43
+     "t": "2026-09-14 09:20",
+     "b": 45443.71
     },
     {
-     "t": "2026-09-16 08:05",
-     "b": 96549.94
+     "t": "2026-09-15 02:35",
+     "b": 43889.42
     },
     {
-     "t": "2026-09-17 03:20",
-     "b": 96745.77
+     "t": "2026-09-15 07:25",
+     "b": 42338.32
     },
     {
-     "t": "2026-09-18 02:35",
-     "b": 93048.41
+     "t": "2026-09-16 10:40",
+     "b": 42897.31
     },
     {
-     "t": "2026-09-18 05:25",
-     "b": 90470.89
+     "t": "2026-09-17 04:50",
+     "b": 42675.22
     },
     {
-     "t": "2026-09-21 02:55",
-     "b": 90688.66
+     "t": "2026-09-17 09:05",
+     "b": 42010.17
     },
     {
-     "t": "2026-09-22 03:20",
-     "b": 84565.76
+     "t": "2026-09-17 10:35",
+     "b": 43107.39
     },
     {
-     "t": "2026-09-23 07:40",
-     "b": 87186.7
+     "t": "2026-09-18 07:55",
+     "b": 45620.7
     },
     {
-     "t": "2026-09-24 04:20",
-     "b": 87507.26
+     "t": "2026-09-18 10:45",
+     "b": 44873.53
     },
     {
-     "t": "2026-09-24 08:40",
-     "b": 84015.86
+     "t": "2026-09-21 04:15",
+     "b": 43321.82
     },
     {
-     "t": "2026-09-25 07:55",
-     "b": 81660.0
+     "t": "2026-09-21 10:05",
+     "b": 43919.39
     },
     {
-     "t": "2026-09-28 03:20",
-     "b": 79497.35
+     "t": "2026-09-22 04:05",
+     "b": 46338.63
     },
     {
-     "t": "2026-09-28 08:40",
-     "b": 81312.1
+     "t": "2026-09-22 05:15",
+     "b": 46141.33
     },
     {
-     "t": "2026-09-29 18:50",
-     "b": 79107.16
+     "t": "2026-09-23 05:00",
+     "b": 49577.21
     },
     {
-     "t": "2026-09-30 06:50",
-     "b": 79294.75
+     "t": "2026-09-23 09:35",
+     "b": 49298.14
     },
     {
-     "t": "2026-10-01 03:50",
-     "b": 78648.75
+     "t": "2026-09-24 02:10",
+     "b": 49950.27
     },
     {
-     "t": "2026-10-01 10:25",
-     "b": 76608.28
+     "t": "2026-09-24 03:40",
+     "b": 48236.39
     },
     {
-     "t": "2026-10-02 05:15",
-     "b": 74477.25
+     "t": "2026-09-25 04:10",
+     "b": 46561.37
     },
     {
-     "t": "2026-10-05 04:55",
-     "b": 73728.33
+     "t": "2026-09-28 03:25",
+     "b": 47163.32
     },
     {
-     "t": "2026-10-05 07:55",
-     "b": 73885.96
+     "t": "2026-09-28 09:10",
+     "b": 48344.55
+    },
+    {
+     "t": "2026-09-29 07:55",
+     "b": 47589.32
+    },
+    {
+     "t": "2026-09-30 02:30",
+     "b": 48761.89
+    },
+    {
+     "t": "2026-10-01 02:45",
+     "b": 47958.13
+    },
+    {
+     "t": "2026-10-01 05:55",
+     "b": 49214.77
+    },
+    {
+     "t": "2026-10-01 07:35",
+     "b": 50398.67
+    },
+    {
+     "t": "2026-10-01 10:15",
+     "b": 51071.36
+    },
+    {
+     "t": "2026-10-02 07:20",
+     "b": 50807.51
+    },
+    {
+     "t": "2026-10-02 08:55",
+     "b": 50048.65
+    },
+    {
+     "t": "2026-10-05 03:35",
+     "b": 49811.44
+    },
+    {
+     "t": "2026-10-05 09:05",
+     "b": 48108.06
+    },
+    {
+     "t": "2026-10-06 02:50",
+     "b": 47321.1
     },
     {
      "t": "2026-10-06 03:55",
-     "b": 71862.98
+     "b": 45652.42
     },
     {
-     "t": "2026-10-06 08:05",
-     "b": 69146.91
+     "t": "2026-10-07 08:05",
+     "b": 46320.47
     },
     {
-     "t": "2026-10-07 05:15",
-     "b": 69262.02
+     "t": "2026-10-07 09:55",
+     "b": 44738.41
     },
     {
-     "t": "2026-10-07 08:25",
-     "b": 69331.97
+     "t": "2026-10-08 03:15",
+     "b": 44503.45
     },
     {
-     "t": "2026-10-07 11:55",
-     "b": 70693.7
+     "t": "2026-10-08 08:10",
+     "b": 43779.34
     },
     {
-     "t": "2026-10-08 05:10",
-     "b": 68677.12
+     "t": "2026-10-09 04:45",
+     "b": 42298.25
     },
     {
-     "t": "2026-10-09 03:45",
-     "b": 66757.67
+     "t": "2026-10-12 04:15",
+     "b": 42850.53
     },
     {
-     "t": "2026-10-12 04:50",
-     "b": 66141.11
+     "t": "2026-10-13 04:35",
+     "b": 43920.53
     },
     {
-     "t": "2026-10-13 04:40",
-     "b": 72332.77
+     "t": "2026-10-14 02:55",
+     "b": 43714.33
     },
     {
-     "t": "2026-10-13 07:40",
-     "b": 72553.86
+     "t": "2026-10-14 09:00",
+     "b": 41699.05
     },
     {
-     "t": "2026-10-13 10:00",
-     "b": 71890.12
+     "t": "2026-10-15 10:25",
+     "b": 41546.31
     },
     {
-     "t": "2026-10-14 07:05",
-     "b": 72143.2
+     "t": "2026-10-16 10:00",
+     "b": 42126.63
     },
     {
-     "t": "2026-10-14 10:00",
-     "b": 72178.67
+     "t": "2026-10-19 03:25",
+     "b": 40676.74
     },
     {
-     "t": "2026-10-15 09:05",
-     "b": 73651.53
+     "t": "2026-10-20 08:35",
+     "b": 40143.61
     },
     {
-     "t": "2026-10-16 04:30",
-     "b": 69462.86
+     "t": "2026-10-21 10:05",
+     "b": 41129.88
     },
     {
-     "t": "2026-10-19 04:55",
-     "b": 67532.74
+     "t": "2026-10-22 03:15",
+     "b": 42226.42
     },
     {
-     "t": "2026-10-19 09:55",
-     "b": 68935.48
+     "t": "2026-10-22 08:15",
+     "b": 42814.0
     },
     {
-     "t": "2026-10-20 05:45",
-     "b": 65063.16
+     "t": "2026-10-22 10:05",
+     "b": 41375.95
     },
     {
-     "t": "2026-10-21 07:50",
-     "b": 63277.28
+     "t": "2026-10-23 08:35",
+     "b": 43264.35
     },
     {
-     "t": "2026-10-22 03:25",
-     "b": 68472.09
+     "t": "2026-10-23 09:45",
+     "b": 43087.62
     },
     {
-     "t": "2026-10-22 09:00",
-     "b": 68564.52
+     "t": "2026-10-27 03:30",
+     "b": 41623.92
     },
     {
-     "t": "2026-10-23 03:05",
-     "b": 70715.71
+     "t": "2026-10-27 12:20",
+     "b": 42183.77
     },
     {
-     "t": "2026-10-23 07:15",
-     "b": 67957.2
+     "t": "2026-10-28 06:10",
+     "b": 41968.57
     },
     {
-     "t": "2026-10-26 09:25",
-     "b": 66113.71
+     "t": "2026-10-29 03:55",
+     "b": 41285.53
     },
     {
-     "t": "2026-10-27 04:20",
-     "b": 62440.79
+     "t": "2026-10-29 09:20",
+     "b": 42314.59
     },
     {
-     "t": "2026-10-28 10:40",
-     "b": 63754.99
+     "t": "2026-10-29 16:10",
+     "b": 40880.76
     },
     {
-     "t": "2026-10-29 03:45",
-     "b": 63779.32
+     "t": "2026-10-30 08:05",
+     "b": 41378.11
     },
     {
-     "t": "2026-10-29 09:55",
-     "b": 65014.35
+     "t": "2026-11-02 04:05",
+     "b": 42401.87
     },
     {
-     "t": "2026-10-30 07:45",
-     "b": 65111.6
+     "t": "2026-11-03 03:30",
+     "b": 40455.49
     },
     {
-     "t": "2026-11-02 03:15",
-     "b": 69214.82
+     "t": "2026-11-03 06:15",
+     "b": 40271.08
     },
     {
-     "t": "2026-11-02 06:35",
-     "b": 66502.88
+     "t": "2026-11-03 10:25",
+     "b": 38453.34
     },
     {
-     "t": "2026-11-03 03:00",
-     "b": 62705.82
+     "t": "2026-11-04 04:15",
+     "b": 40634.9
     },
     {
-     "t": "2026-11-04 03:55",
-     "b": 59111.26
+     "t": "2026-11-04 07:35",
+     "b": 40419.69
     },
     {
-     "t": "2026-11-05 04:00",
-     "b": 60318.71
+     "t": "2026-11-04 09:40",
+     "b": 38555.02
     },
     {
-     "t": "2026-11-05 07:55",
-     "b": 62240.37
+     "t": "2026-11-05 04:50",
+     "b": 37224.86
     },
     {
-     "t": "2026-11-06 03:10",
-     "b": 62403.95
+     "t": "2026-11-05 09:55",
+     "b": 36613.01
     },
     {
-     "t": "2026-11-06 06:50",
-     "b": 58155.75
+     "t": "2026-11-06 09:40",
+     "b": 35334.93
     },
     {
-     "t": "2026-11-09 07:25",
-     "b": 58257.03
+     "t": "2026-11-10 04:05",
+     "b": 34121.84
     },
     {
-     "t": "2026-11-10 02:30",
-     "b": 58343.37
+     "t": "2026-11-10 10:00",
+     "b": 33566.19
     },
     {
-     "t": "2026-11-10 10:10",
-     "b": 59665.73
+     "t": "2026-11-11 08:05",
+     "b": 34393.08
     },
     {
-     "t": "2026-11-11 07:50",
-     "b": 59749.12
+     "t": "2026-11-11 09:55",
+     "b": 36967.0
     },
     {
-     "t": "2026-11-12 02:35",
-     "b": 59853.39
+     "t": "2026-11-12 04:10",
+     "b": 35675.44
     },
     {
-     "t": "2026-11-12 06:40",
-     "b": 59352.72
+     "t": "2026-11-12 10:25",
+     "b": 35531.36
     },
     {
-     "t": "2026-11-12 09:35",
-     "b": 63092.57
+     "t": "2026-11-13 09:25",
+     "b": 37071.51
     },
     {
-     "t": "2026-11-13 03:00",
-     "b": 63141.79
+     "t": "2026-11-16 03:50",
+     "b": 35841.07
     },
     {
-     "t": "2026-11-13 08:15",
-     "b": 64461.65
+     "t": "2026-11-16 10:20",
+     "b": 36281.41
     },
     {
-     "t": "2026-11-16 02:30",
-     "b": 62665.66
+     "t": "2026-11-17 04:50",
+     "b": 35041.92
     },
     {
-     "t": "2026-11-16 04:35",
-     "b": 62780.03
+     "t": "2026-11-18 07:40",
+     "b": 34885.31
     },
     {
-     "t": "2026-11-17 02:20",
-     "b": 65912.14
+     "t": "2026-11-19 02:45",
+     "b": 36422.2
     },
     {
-     "t": "2026-11-17 08:10",
-     "b": 64097.77
+     "t": "2026-11-19 04:50",
+     "b": 36225.56
     },
     {
-     "t": "2026-11-18 03:45",
-     "b": 66258.3
+     "t": "2026-11-20 05:20",
+     "b": 36691.24
     },
     {
-     "t": "2026-11-18 10:40",
-     "b": 65737.4
+     "t": "2026-11-20 10:20",
+     "b": 36480.33
     },
     {
-     "t": "2026-11-19 04:15",
-     "b": 67801.37
+     "t": "2026-11-23 05:20",
+     "b": 38098.12
     },
     {
-     "t": "2026-11-19 08:10",
-     "b": 67899.57
+     "t": "2026-11-23 09:25",
+     "b": 37958.78
     },
     {
-     "t": "2026-11-20 04:35",
-     "b": 69230.11
+     "t": "2026-11-24 02:30",
+     "b": 38940.34
     },
     {
-     "t": "2026-11-20 09:25",
-     "b": 71522.59
+     "t": "2026-11-24 04:35",
+     "b": 37175.61
     },
     {
-     "t": "2026-11-23 04:15",
-     "b": 71660.95
+     "t": "2026-11-25 05:15",
+     "b": 35893.2
     },
     {
-     "t": "2026-11-23 09:10",
-     "b": 75300.76
+     "t": "2026-11-26 08:35",
+     "b": 34299.93
     },
     {
-     "t": "2026-11-24 02:40",
-     "b": 73211.59
+     "t": "2026-11-30 04:55",
+     "b": 35132.39
     },
     {
-     "t": "2026-11-25 02:25",
-     "b": 69047.55
-    },
-    {
-     "t": "2026-11-25 07:30",
-     "b": 68449.83
-    },
-    {
-     "t": "2026-11-26 03:05",
-     "b": 66565.17
-    },
-    {
-     "t": "2026-11-26 07:20",
-     "b": 62758.19
-    },
-    {
-     "t": "2026-11-27 02:30",
-     "b": 65925.39
-    },
-    {
-     "t": "2026-11-27 05:20",
-     "b": 66032.37
-    },
-    {
-     "t": "2026-11-27 09:40",
-     "b": 68136.25
-    },
-    {
-     "t": "2026-11-30 09:10",
-     "b": 69504.03
-    },
-    {
-     "t": "2026-12-01 06:05",
-     "b": 67575.77
+     "t": "2026-11-30 10:05",
+     "b": 36031.21
     },
     {
      "t": "2026-12-01 08:50",
-     "b": 67665.43
+     "b": 37581.39
     },
     {
-     "t": "2026-12-02 07:35",
-     "b": 71191.74
+     "t": "2026-12-02 03:10",
+     "b": 39691.59
     },
     {
-     "t": "2026-12-02 09:25",
-     "b": 67175.16
+     "t": "2026-12-02 06:25",
+     "b": 40223.33
     },
     {
-     "t": "2026-12-03 08:05",
-     "b": 67401.45
+     "t": "2026-12-02 09:35",
+     "b": 40047.75
     },
     {
-     "t": "2026-12-04 02:30",
-     "b": 66852.1
+     "t": "2026-12-03 03:45",
+     "b": 41055.56
     },
     {
-     "t": "2026-12-04 05:10",
-     "b": 69000.73
+     "t": "2026-12-03 07:45",
+     "b": 39157.13
+    },
+    {
+     "t": "2026-12-04 04:00",
+     "b": 38927.84
     },
     {
      "t": "2026-12-04 08:35",
-     "b": 69093.38
+     "b": 38253.21
     },
     {
-     "t": "2026-12-07 02:30",
-     "b": 70465.61
+     "t": "2026-12-06 18:00",
+     "b": 39244.92
     },
     {
-     "t": "2026-12-07 05:40",
-     "b": 70590.01
-    },
-    {
-     "t": "2026-12-07 11:35",
-     "b": 70780.92
+     "t": "2026-12-07 05:10",
+     "b": 37885.59
     }
    ],
    "recent": [
     {
-     "opened": "2026-12-07 07:55",
-     "closed": "2026-12-07 11:35",
-     "day": "2026-12-07",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 10.76,
-     "exit": "target",
-     "r": 1.88,
-     "pnl": 1279.86,
-     "balance": 70780.92,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price above its rising 50-average.",
-      "Price is in a fresh demand zone (156.8-156.85).",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 9.9 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $682 (1.0%) = 10.76 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 07:00",
-     "closed": "2026-12-07 09:55",
+     "opened": "2026-12-07 04:35",
+     "closed": "2026-12-07 05:10",
      "day": "2026-12-07",
      "pair": "EUR_USD",
-     "side": "buy",
+     "side": "sell",
      "signal": "engulfing",
-     "lots": 8.48,
-     "exit": "target",
-     "r": 1.88,
-     "pnl": 1310.72,
-     "balance": 69501.06,
-     "why": [
-      "Inside the New York window (07:00 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 8.2 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $698 (1.0%) = 8.48 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 07:35",
-     "closed": "2026-12-07 07:45",
-     "day": "2026-12-07",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 16.48,
+     "lots": 6.8,
      "exit": "stop",
      "r": -1.18,
-     "pnl": -816.35,
-     "balance": 68190.34,
+     "pnl": -455.87,
+     "balance": 37885.59,
      "why": [
-      "Inside the New York window (07:35 ET).",
-      "4h: price above its rising 50-average.",
+      "Inside the London window (04:35 ET).",
+      "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.6 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $690 (1.0%) = 16.48 lots."
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.7 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $388 (1.0%) = 6.80 lots."
      ]
     },
     {
-     "opened": "2026-12-07 07:10",
-     "closed": "2026-12-07 07:30",
+     "opened": "2026-12-07 04:00",
+     "closed": "2026-12-07 05:05",
      "day": "2026-12-07",
      "pair": "USD_JPY",
      "side": "buy",
      "signal": "engulfing",
-     "lots": 9.47,
+     "lots": 7.16,
      "exit": "stop",
-     "r": -1.1,
-     "pnl": -770.64,
-     "balance": 69006.69,
+     "r": -1.14,
+     "pnl": -441.56,
+     "balance": 38341.46,
      "why": [
-      "Inside the New York window (07:10 ET).",
+      "Inside the London window (04:00 ET).",
       "4h: price above its rising 50-average.",
       "No zone, but this version doesn't need one.",
       "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 11.6 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $698 (1.0%) = 9.47 lots."
+      "Stop 8.7 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $388 (1.0%) = 7.16 lots."
      ]
     },
     {
-     "opened": "2026-12-07 03:10",
-     "closed": "2026-12-07 06:05",
+     "opened": "2026-12-07 02:45",
+     "closed": "2026-12-07 02:55",
      "day": "2026-12-07",
-     "pair": "AUD_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 8.92,
-     "exit": "stop",
-     "r": -1.17,
-     "pnl": -812.68,
-     "balance": 69777.33,
-     "why": [
-      "Inside the London window (03:10 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 7.8 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $697 (1.0%) = 8.92 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 04:45",
-     "closed": "2026-12-07 05:40",
-     "day": "2026-12-07",
-     "pair": "EUR_USD",
+     "pair": "USD_JPY",
      "side": "buy",
      "signal": "engulfing",
-     "lots": 10.02,
-     "exit": "target",
-     "r": 1.86,
-     "pnl": 1285.83,
-     "balance": 70590.01,
+     "lots": 9.28,
+     "exit": "stop",
+     "r": -1.18,
+     "pnl": -461.9,
+     "balance": 38783.02,
      "why": [
-      "Inside the London window (04:45 ET).",
+      "Inside the London window (02:45 ET).",
       "4h: price above its rising 50-average.",
       "No zone, but this version doesn't need one.",
       "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.9 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $693 (1.0%) = 10.02 lots."
+      "Stop 6.8 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $392 (1.0%) = 9.28 lots."
      ]
     },
     {
-     "opened": "2026-12-07 04:05",
-     "closed": "2026-12-07 04:20",
-     "day": "2026-12-07",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 9.8,
-     "exit": "stop",
-     "r": -1.2,
-     "pnl": -838.61,
-     "balance": 69304.18,
-     "why": [
-      "Inside the London window (04:05 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.2 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $701 (1.0%) = 9.80 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 03:45",
-     "closed": "2026-12-07 03:55",
-     "day": "2026-12-07",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 9.93,
-     "exit": "stop",
-     "r": -1.2,
-     "pnl": -848.9,
-     "balance": 70142.79,
-     "why": [
-      "Inside the London window (03:45 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.2 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $710 (1.0%) = 9.93 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 02:25",
-     "closed": "2026-12-07 03:40",
-     "day": "2026-12-07",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 7.76,
-     "exit": "target",
-     "r": 1.85,
-     "pnl": 1316.98,
-     "balance": 70991.69,
-     "why": [
-      "Inside the London window (02:25 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.2 pips, target 2x that.",
-      "No objections.",
-      "Risking $713 (1.0%) = 7.76 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 02:35",
-     "closed": "2026-12-07 03:00",
-     "day": "2026-12-07",
+     "opened": "2026-12-04 08:50",
+     "closed": "2026-12-06 18:00",
+     "day": "2026-12-06",
      "pair": "AUD_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 6.63,
-     "exit": "stop",
-     "r": -1.12,
-     "pnl": -790.9,
-     "balance": 69674.71,
-     "why": [
-      "Inside the London window (02:35 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 10.6 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $705 (1.0%) = 6.63 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 02:25",
-     "closed": "2026-12-07 02:30",
-     "day": "2026-12-07",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 10.31,
-     "exit": "stop",
-     "r": -1.14,
-     "pnl": -815.88,
-     "balance": 70465.61,
-     "why": [
-      "Inside the London window (02:25 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.9 pips, target 2x that.",
-      "No objections.",
-      "Risking $713 (1.0%) = 10.31 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 02:05",
-     "closed": "2026-12-07 02:20",
-     "day": "2026-12-07",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 7.27,
-     "exit": "stop",
-     "r": -1.14,
-     "pnl": -809.67,
-     "balance": 71281.5,
-     "why": [
-      "Inside the London window (02:05 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.7 pips, target 2x that.",
-      "No objections.",
-      "Risking $708 (1.0%) = 7.27 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-07 02:00",
-     "closed": "2026-12-07 02:20",
-     "day": "2026-12-07",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 11.87,
+     "lots": 3.38,
      "exit": "target",
-     "r": 1.83,
-     "pnl": 1297.14,
-     "balance": 72091.16,
+     "r": 1.88,
+     "pnl": 712.42,
+     "balance": 39244.92,
      "why": [
-      "Inside the London window (02:00 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.0 pips, target 2x that.",
-      "No objections.",
-      "Risking $708 (1.0%) = 11.87 lots."
+      "Inside the New York window (08:50 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (0.66032-0.66088).",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 11.2 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $378 (1.0%) = 3.38 lots."
      ]
     },
     {
-     "opened": "2026-12-04 08:55",
-     "closed": "2026-12-04 09:25",
+     "opened": "2026-12-04 08:40",
+     "closed": "2026-12-04 09:30",
      "day": "2026-12-04",
-     "pair": "EUR_USD",
+     "pair": "USD_JPY",
      "side": "buy",
      "signal": "hammer",
-     "lots": 11.5,
+     "lots": 5.1,
      "exit": "target",
-     "r": 1.83,
-     "pnl": 1250.63,
-     "balance": 70794.02,
+     "r": 1.9,
+     "pnl": 717.11,
+     "balance": 38532.51,
      "why": [
-      "Inside the New York window (08:55 ET).",
+      "Inside the New York window (08:40 ET).",
       "4h: price above its rising 50-average.",
       "No zone, but this version doesn't need one.",
       "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 5.9 pips, target 2x that.",
+      "Stop 11.9 pips, target 2x that.",
       "One concern, not enough to veto: two losses already today.",
-      "Risking $683 (1.0%) = 11.50 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 08:45",
-     "closed": "2026-12-04 09:20",
-     "day": "2026-12-04",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 7.59,
-     "exit": "target",
-     "r": 1.84,
-     "pnl": 1259.41,
-     "balance": 69543.39,
-     "why": [
-      "Inside the New York window (08:45 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.0 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $683 (1.0%) = 7.59 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 08:00",
-     "closed": "2026-12-04 08:45",
-     "day": "2026-12-04",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 11.49,
-     "exit": "stop",
-     "r": -1.17,
-     "pnl": -809.4,
-     "balance": 68283.98,
-     "why": [
-      "Inside the New York window (08:00 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.0 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $694 (1.0%) = 11.49 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 08:20",
-     "closed": "2026-12-04 08:35",
-     "day": "2026-12-04",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "hammer",
-     "lots": 9.46,
-     "exit": "stop",
-     "r": -1.19,
-     "pnl": -831.7,
-     "balance": 69093.38,
-     "why": [
-      "Inside the New York window (08:20 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 7.4 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $699 (1.0%) = 9.46 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 08:05",
-     "closed": "2026-12-04 08:15",
-     "day": "2026-12-04",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 8.62,
-     "exit": "stop",
-     "r": -1.17,
-     "pnl": -828.2,
-     "balance": 69925.08,
-     "why": [
-      "Inside the New York window (08:05 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 8.2 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $708 (1.0%) = 8.62 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 07:10",
-     "closed": "2026-12-04 08:00",
-     "day": "2026-12-04",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 6.95,
-     "exit": "target",
-     "r": 1.86,
-     "pnl": 1307.95,
-     "balance": 70753.28,
-     "why": [
-      "Inside the New York window (07:10 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 10.1 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $703 (1.0%) = 6.95 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 07:20",
-     "closed": "2026-12-04 07:30",
-     "day": "2026-12-04",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 11.61,
-     "exit": "stop",
-     "r": -1.17,
-     "pnl": -818.78,
-     "balance": 69445.32,
-     "why": [
-      "Inside the New York window (07:20 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 6.1 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $703 (1.0%) = 11.61 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 04:05",
-     "closed": "2026-12-04 05:20",
-     "day": "2026-12-04",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 9.15,
-     "exit": "target",
-     "r": 1.86,
-     "pnl": 1263.37,
-     "balance": 70264.1,
-     "why": [
-      "Inside the London window (04:05 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 7.4 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $677 (1.0%) = 9.15 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 03:05",
-     "closed": "2026-12-04 05:10",
-     "day": "2026-12-04",
-     "pair": "USD_JPY",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 11.29,
-     "exit": "target",
-     "r": 1.87,
-     "pnl": 1258.12,
-     "balance": 69000.73,
-     "why": [
-      "Inside the London window (03:05 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 9.3 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $673 (1.0%) = 11.29 lots."
+      "Risking $378 (1.0%) = 5.10 lots."
      ]
     },
     {
      "opened": "2026-12-04 03:35",
-     "closed": "2026-12-04 04:00",
+     "closed": "2026-12-04 08:35",
      "day": "2026-12-04",
-     "pair": "EUR_USD",
+     "pair": "USD_JPY",
      "side": "buy",
      "signal": "engulfing",
-     "lots": 9.73,
+     "lots": 7.42,
      "exit": "stop",
-     "r": -1.14,
-     "pnl": -782.52,
-     "balance": 67742.61,
+     "r": -1.15,
+     "pnl": -437.81,
+     "balance": 37815.4,
      "why": [
       "Inside the London window (03:35 ET).",
       "4h: price above its rising 50-average.",
       "No zone, but this version doesn't need one.",
       "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 7.0 pips, target 2x that.",
+      "Stop 8.3 pips, target 2x that.",
       "One concern, not enough to veto: two losses already today.",
-      "Risking $685 (1.0%) = 9.73 lots."
+      "Risking $382 (1.0%) = 7.42 lots."
      ]
     },
     {
-     "opened": "2026-12-04 03:10",
-     "closed": "2026-12-04 03:30",
-     "day": "2026-12-04",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 12.8,
-     "exit": "target",
-     "r": 1.81,
-     "pnl": 1218.1,
-     "balance": 68525.13,
-     "why": [
-      "Inside the London window (03:10 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 5.3 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $673 (1.0%) = 12.80 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-04 02:05",
-     "closed": "2026-12-04 03:00",
+     "opened": "2026-12-04 08:05",
+     "closed": "2026-12-04 08:35",
      "day": "2026-12-04",
      "pair": "AUD_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 9.11,
-     "exit": "target",
-     "r": 1.82,
-     "pnl": 1234.73,
-     "balance": 67307.03,
+     "lots": 5.69,
+     "exit": "stop",
+     "r": -1.19,
+     "pnl": -461.16,
+     "balance": 38253.21,
      "why": [
-      "Inside the London window (02:05 ET).",
+      "Inside the New York window (08:05 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.4 pips, target 2x that.",
-      "No objections.",
-      "Risking $677 (1.0%) = 9.11 lots."
+      "Stop 6.8 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $387 (1.0%) = 5.69 lots."
      ]
     },
     {
-     "opened": "2026-12-04 02:40",
-     "closed": "2026-12-04 02:45",
+     "opened": "2026-12-04 07:20",
+     "closed": "2026-12-04 07:40",
+     "day": "2026-12-04",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.68,
+     "exit": "stop",
+     "r": -1.2,
+     "pnl": -468.66,
+     "balance": 38714.37,
+     "why": [
+      "Inside the New York window (07:20 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.1 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $392 (1.0%) = 7.68 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-04 04:25",
+     "closed": "2026-12-04 05:45",
+     "day": "2026-12-04",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.13,
+     "exit": "target",
+     "r": 1.81,
+     "pnl": 698.42,
+     "balance": 39183.03,
+     "why": [
+      "Inside the London window (04:25 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.4 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $385 (1.0%) = 7.13 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-04 04:00",
+     "closed": "2026-12-04 04:15",
      "day": "2026-12-04",
      "pair": "GBP_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 7.95,
+     "lots": 3.85,
      "exit": "stop",
-     "r": -1.17,
-     "pnl": -779.81,
-     "balance": 66072.29,
+     "r": -1.14,
+     "pnl": -443.24,
+     "balance": 38484.6,
      "why": [
-      "Inside the London window (02:40 ET).",
+      "Inside the London window (04:00 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 8.4 pips, target 2x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $669 (1.0%) = 7.95 lots."
+      "Stop 10.1 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $389 (1.0%) = 3.85 lots."
      ]
     },
     {
-     "opened": "2026-12-04 02:10",
-     "closed": "2026-12-04 02:30",
+     "opened": "2026-12-04 03:40",
+     "closed": "2026-12-04 04:00",
      "day": "2026-12-04",
      "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "hammer",
-     "lots": 12.87,
-     "exit": "stop",
-     "r": -1.19,
-     "pnl": -805.29,
-     "balance": 66852.1,
-     "why": [
-      "Inside the London window (02:10 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish hammer: long lower wick, buyers rejected lower prices.",
-      "Stop 5.3 pips, target 2x that.",
-      "No objections.",
-      "Risking $677 (1.0%) = 12.87 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-03 09:05",
-     "closed": "2026-12-03 12:15",
-     "day": "2026-12-03",
-     "pair": "AUD_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 6.56,
+     "lots": 6.83,
      "exit": "target",
-     "r": 1.87,
-     "pnl": 1257.79,
-     "balance": 67657.39,
+     "r": 1.82,
+     "pnl": 696.36,
+     "balance": 38927.84,
      "why": [
-      "Inside the New York window (09:05 ET).",
+      "Inside the London window (03:40 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 10.2 pips, target 2x that.",
+      "Stop 5.6 pips, target 2x that.",
       "One concern, not enough to veto: two losses already today.",
-      "Risking $672 (1.0%) = 6.56 lots."
+      "Risking $382 (1.0%) = 6.83 lots."
      ]
     },
     {
-     "opened": "2026-12-03 09:40",
-     "closed": "2026-12-03 10:15",
-     "day": "2026-12-03",
-     "pair": "EUR_USD",
-     "side": "buy",
+     "opened": "2026-12-04 02:00",
+     "closed": "2026-12-04 03:25",
+     "day": "2026-12-04",
+     "pair": "GBP_USD",
+     "side": "sell",
      "signal": "engulfing",
-     "lots": 8.46,
+     "lots": 5.44,
      "exit": "stop",
-     "r": -1.13,
-     "pnl": -756.18,
-     "balance": 66399.61,
+     "r": -1.19,
+     "pnl": -467.71,
+     "balance": 38231.48,
      "why": [
-      "Inside the New York window (09:40 ET).",
-      "4h: price above its rising 50-average.",
+      "Inside the London window (02:00 ET).",
+      "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 7.9 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $672 (1.0%) = 8.46 lots."
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.2 pips, target 2x that.",
+      "No objections.",
+      "Risking $392 (1.0%) = 5.44 lots."
      ]
     },
     {
-     "opened": "2026-12-03 08:25",
-     "closed": "2026-12-03 08:55",
+     "opened": "2026-12-04 02:00",
+     "closed": "2026-12-04 03:20",
+     "day": "2026-12-04",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.64,
+     "exit": "stop",
+     "r": -1.17,
+     "pnl": -457.94,
+     "balance": 38699.19,
+     "why": [
+      "Inside the London window (02:00 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.9 pips, target 2x that.",
+      "No objections.",
+      "Risking $392 (1.0%) = 6.64 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-03 07:35",
+     "closed": "2026-12-03 07:45",
      "day": "2026-12-03",
      "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.91,
+     "exit": "stop",
+     "r": -1.17,
+     "pnl": -470.14,
+     "balance": 39157.13,
+     "why": [
+      "Inside the New York window (07:35 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.8 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $401 (1.0%) = 6.91 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-03 07:15",
+     "closed": "2026-12-03 07:40",
+     "day": "2026-12-03",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 5.14,
+     "exit": "stop",
+     "r": -1.18,
+     "pnl": -472.98,
+     "balance": 39627.27,
+     "why": [
+      "Inside the New York window (07:15 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.8 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $401 (1.0%) = 5.14 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-03 03:05",
+     "closed": "2026-12-03 05:05",
+     "day": "2026-12-03",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 4.72,
+     "exit": "stop",
+     "r": -1.16,
+     "pnl": -481.6,
+     "balance": 40100.25,
+     "why": [
+      "Inside the London window (03:05 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 8.8 pips, target 2x that.",
+      "No objections.",
+      "Risking $415 (1.0%) = 4.72 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-03 03:55",
+     "closed": "2026-12-03 04:55",
+     "day": "2026-12-03",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.32,
+     "exit": "stop",
+     "r": -1.15,
+     "pnl": -473.72,
+     "balance": 40581.84,
+     "why": [
+      "Inside the London window (03:55 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 6.5 pips, target 2x that.",
+      "No objections.",
+      "Risking $411 (1.0%) = 6.32 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-03 03:05",
+     "closed": "2026-12-03 03:45",
+     "day": "2026-12-03",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.84,
+     "exit": "stop",
+     "r": -1.19,
+     "pnl": -493.89,
+     "balance": 41055.56,
+     "why": [
+      "Inside the London window (03:05 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.3 pips, target 2x that.",
+      "No objections.",
+      "Risking $415 (1.0%) = 7.84 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 09:45",
+     "closed": "2026-12-02 20:10",
+     "day": "2026-12-02",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 3.13,
+     "exit": "target",
+     "r": 1.89,
+     "pnl": 757.15,
+     "balance": 41549.45,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3027-1.3034).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 12.8 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $400 (1.0%) = 3.13 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 09:45",
+     "closed": "2026-12-02 11:15",
+     "day": "2026-12-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "hammer",
+     "lots": 5.64,
+     "exit": "target",
+     "r": 1.86,
+     "pnl": 744.55,
+     "balance": 40792.3,
+     "why": [
+      "Inside the New York window (09:45 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 7.1 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $400 (1.0%) = 5.64 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 08:25",
+     "closed": "2026-12-02 09:35",
+     "day": "2026-12-02",
+     "pair": "USD_JPY",
      "side": "buy",
      "signal": "engulfing",
-     "lots": 8.22,
-     "exit": "target",
-     "r": 1.88,
-     "pnl": 1250.24,
-     "balance": 67155.78,
+     "lots": 7.54,
+     "exit": "stop",
+     "r": -1.14,
+     "pnl": -454.04,
+     "balance": 40047.75,
      "why": [
       "Inside the New York window (08:25 ET).",
       "4h: price above its rising 50-average.",
       "No zone, but this version doesn't need one.",
       "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 8.1 pips, target 2x that.",
+      "Stop 8.5 pips, target 2x that.",
       "One concern, not enough to veto: two losses already today.",
-      "Risking $666 (1.0%) = 8.22 lots."
+      "Risking $398 (1.0%) = 7.54 lots."
      ]
     },
     {
-     "opened": "2026-12-03 07:55",
-     "closed": "2026-12-03 08:35",
-     "day": "2026-12-03",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 7.44,
-     "exit": "stop",
-     "r": -1.09,
-     "pnl": -718.38,
-     "balance": 65905.54,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (156.26-156.36).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 13.9 pips, target 2x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $662 (1.0%) = 7.44 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-03 08:10",
-     "closed": "2026-12-03 08:20",
-     "day": "2026-12-03",
+     "opened": "2026-12-02 07:20",
+     "closed": "2026-12-02 09:00",
+     "day": "2026-12-02",
      "pair": "GBP_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 7.39,
-     "exit": "stop",
-     "r": -1.15,
-     "pnl": -777.53,
-     "balance": 66623.92,
+     "lots": 4.91,
+     "exit": "target",
+     "r": 1.83,
+     "pnl": 735.79,
+     "balance": 40501.79,
      "why": [
-      "Inside the New York window (08:10 ET).",
+      "Inside the New York window (07:20 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.1 pips, target 2x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $674 (1.0%) = 7.39 lots."
+      "Stop 8.2 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $402 (1.0%) = 4.91 lots."
      ]
     },
     {
-     "opened": "2026-12-03 07:10",
-     "closed": "2026-12-03 08:05",
-     "day": "2026-12-03",
-     "pair": "AUD_USD",
+     "opened": "2026-12-02 08:05",
+     "closed": "2026-12-02 08:15",
+     "day": "2026-12-02",
+     "pair": "EUR_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 9.52,
+     "lots": 5.51,
+     "exit": "stop",
+     "r": -1.14,
+     "pnl": -457.33,
+     "balance": 39766.0,
+     "why": [
+      "Inside the New York window (08:05 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.3 pips, target 2x that.",
+      "One concern, not enough to veto: two losses already today.",
+      "Risking $402 (1.0%) = 5.51 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 04:55",
+     "closed": "2026-12-02 06:25",
+     "day": "2026-12-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.05,
+     "exit": "stop",
+     "r": -1.15,
+     "pnl": -459.78,
+     "balance": 40223.33,
+     "why": [
+      "Inside the London window (04:55 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 6.6 pips, target 2x that.",
+      "No objections.",
+      "Risking $399 (1.0%) = 6.05 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 04:05",
+     "closed": "2026-12-02 05:05",
+     "day": "2026-12-02",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 5.69,
+     "exit": "target",
+     "r": 1.89,
+     "pnl": 755.1,
+     "balance": 40683.11,
+     "why": [
+      "Inside the London window (04:05 ET).",
+      "4h: price above its rising 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 11.3 pips, target 2x that.",
+      "No objections.",
+      "Risking $399 (1.0%) = 5.69 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 03:05",
+     "closed": "2026-12-02 03:55",
+     "day": "2026-12-02",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 9.09,
+     "exit": "target",
+     "r": 1.82,
+     "pnl": 711.16,
+     "balance": 39928.01,
+     "why": [
+      "Inside the London window (03:05 ET).",
+      "4h: price above its rising 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 6.9 pips, target 2x that.",
+      "No objections.",
+      "Risking $390 (1.0%) = 9.09 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 03:15",
+     "closed": "2026-12-02 03:25",
+     "day": "2026-12-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 7.78,
+     "exit": "stop",
+     "r": -1.2,
+     "pnl": -474.74,
+     "balance": 39216.84,
+     "why": [
+      "Inside the London window (03:15 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.1 pips, target 2x that.",
+      "No objections.",
+      "Risking $397 (1.0%) = 7.78 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-02 02:30",
+     "closed": "2026-12-02 03:10",
+     "day": "2026-12-02",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.61,
+     "exit": "target",
+     "r": 1.83,
+     "pnl": 713.5,
+     "balance": 39691.59,
+     "why": [
+      "Inside the London window (02:30 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.9 pips, target 2x that.",
+      "No objections.",
+      "Risking $390 (1.0%) = 6.61 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-01 02:50",
+     "closed": "2026-12-01 10:40",
+     "day": "2026-12-01",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "hammer",
+     "lots": 2.71,
+     "exit": "target",
+     "r": 1.94,
+     "pnl": 702.88,
+     "balance": 38978.09,
+     "why": [
+      "Inside the London window (02:50 ET).",
+      "4h: price above its rising 50-average.",
+      "Price is in a fresh demand zone (159.65-159.72).",
+      "Bullish hammer: long lower wick, buyers rejected lower prices.",
+      "Stop 21.4 pips, target 2x that.",
+      "No objections.",
+      "Risking $363 (1.0%) = 2.71 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-01 09:10",
+     "closed": "2026-12-01 10:05",
+     "day": "2026-12-01",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 5.78,
+     "exit": "target",
+     "r": 1.85,
+     "pnl": 693.81,
+     "balance": 38275.21,
+     "why": [
+      "Inside the New York window (09:10 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 6.5 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $376 (1.0%) = 5.78 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-01 08:30",
+     "closed": "2026-12-01 08:50",
+     "day": "2026-12-01",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.96,
      "exit": "target",
      "r": 1.81,
-     "pnl": 1213.73,
-     "balance": 67401.45,
+     "pnl": 668.61,
+     "balance": 37581.39,
+     "why": [
+      "Inside the New York window (08:30 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.3 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $369 (1.0%) = 6.96 lots."
+     ]
+    },
+    {
+     "opened": "2026-12-01 07:10",
+     "closed": "2026-12-01 08:05",
+     "day": "2026-12-01",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.71,
+     "exit": "target",
+     "r": 1.81,
+     "pnl": 657.96,
+     "balance": 36912.79,
      "why": [
       "Inside the New York window (07:10 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.0 pips, target 2x that.",
+      "Stop 5.4 pips, target 2x that.",
       "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $669 (1.0%) = 9.52 lots."
+      "Risking $363 (1.0%) = 6.71 lots."
      ]
     },
     {
-     "opened": "2026-12-03 02:35",
-     "closed": "2026-12-03 07:30",
-     "day": "2026-12-03",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 4.07,
-     "exit": "stop",
-     "r": -1.05,
-     "pnl": -687.09,
-     "balance": 66187.72,
-     "why": [
-      "Inside the London window (02:35 ET).",
-      "4h: price below its falling 50-average.",
-      "Price is in a fresh supply zone (155.98-156.13).",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 25.2 pips, target 2x that.",
-      "No objections.",
-      "Risking $657 (1.0%) = 4.07 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-03 02:25",
-     "closed": "2026-12-03 05:30",
-     "day": "2026-12-03",
-     "pair": "AUD_USD",
+     "opened": "2026-12-01 02:40",
+     "closed": "2026-12-01 02:50",
+     "day": "2026-12-01",
+     "pair": "GBP_USD",
      "side": "sell",
      "signal": "hammer",
-     "lots": 9.63,
+     "lots": 4.37,
+     "exit": "stop",
+     "r": -1.17,
+     "pnl": -427.97,
+     "balance": 36254.83,
+     "why": [
+      "Inside the London window (02:40 ET).",
+      "4h: price below its falling 50-average.",
+      "Price is in a fresh supply zone (1.3057-1.3064).",
+      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
+      "Stop 8.4 pips, target 2x that.",
+      "No objections.",
+      "Risking $367 (1.0%) = 4.37 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-30 08:45",
+     "closed": "2026-11-30 10:55",
+     "day": "2026-11-30",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "engulfing",
+     "lots": 7.33,
+     "exit": "target",
+     "r": 1.84,
+     "pnl": 651.58,
+     "balance": 36682.79,
+     "why": [
+      "Inside the New York window (08:45 ET).",
+      "4h: price above its rising 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bullish engulfing: closed above the previous candle's high.",
+      "Stop 7.7 pips, target 2x that.",
+      "No objections.",
+      "Risking $354 (1.0%) = 7.33 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-30 08:35",
+     "closed": "2026-11-30 10:05",
+     "day": "2026-11-30",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 4.26,
+     "exit": "target",
+     "r": 1.88,
+     "pnl": 664.72,
+     "balance": 36031.21,
+     "why": [
+      "Inside the New York window (08:35 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 8.3 pips, target 2x that.",
+      "No objections.",
+      "Risking $354 (1.0%) = 4.26 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-30 02:35",
+     "closed": "2026-11-30 08:20",
+     "day": "2026-11-30",
+     "pair": "USD_JPY",
+     "side": "buy",
+     "signal": "hammer",
+     "lots": 8.35,
+     "exit": "stop",
+     "r": -1.18,
+     "pnl": -407.97,
+     "balance": 35366.49,
+     "why": [
+      "Inside the London window (02:35 ET).",
+      "4h: price above its rising 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bullish hammer: long lower wick, buyers rejected lower prices.",
+      "Stop 6.6 pips, target 2x that.",
+      "No objections.",
+      "Risking $345 (1.0%) = 8.35 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-30 07:30",
+     "closed": "2026-11-30 08:15",
+     "day": "2026-11-30",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 6.06,
+     "exit": "target",
+     "r": 1.83,
+     "pnl": 642.07,
+     "balance": 35774.46,
+     "why": [
+      "Inside the New York window (07:30 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 5.8 pips, target 2x that.",
+      "No objections.",
+      "Risking $351 (1.0%) = 6.06 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-30 04:20",
+     "closed": "2026-11-30 04:55",
+     "day": "2026-11-30",
+     "pair": "GBP_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 4.6,
      "exit": "target",
      "r": 1.81,
-     "pnl": 1188.57,
-     "balance": 66874.82,
+     "pnl": 625.72,
+     "balance": 35132.39,
+     "why": [
+      "Inside the London window (04:20 ET).",
+      "4h: price below its falling 50-average.",
+      "No zone, but this version doesn't need one.",
+      "Bearish engulfing: closed below the previous candle's low.",
+      "Stop 7.5 pips, target 2x that.",
+      "No objections.",
+      "Risking $345 (1.0%) = 4.60 lots."
+     ]
+    },
+    {
+     "opened": "2026-11-27 02:25",
+     "closed": "2026-11-27 03:25",
+     "day": "2026-11-27",
+     "pair": "EUR_USD",
+     "side": "sell",
+     "signal": "engulfing",
+     "lots": 5.74,
+     "exit": "target",
+     "r": 1.83,
+     "pnl": 620.29,
+     "balance": 34506.67,
      "why": [
       "Inside the London window (02:25 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
-      "Bearish hammer (shooting star): long upper wick, sellers rejected higher prices.",
-      "Stop 6.8 pips, target 2x that.",
-      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
-      "Risking $657 (1.0%) = 9.63 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-02 09:55",
-     "closed": "2026-12-02 10:05",
-     "day": "2026-12-02",
-     "pair": "GBP_USD",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 5.62,
-     "exit": "stop",
-     "r": -1.12,
-     "pnl": -742.93,
-     "balance": 65686.25,
-     "why": [
-      "Inside the New York window (09:55 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 11.8 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $664 (1.0%) = 5.62 lots."
+      "Stop 5.9 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $339 (1.0%) = 5.74 lots."
      ]
     },
     {
-     "opened": "2026-12-02 09:25",
-     "closed": "2026-12-02 09:55",
-     "day": "2026-12-02",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 6.61,
-     "exit": "stop",
-     "r": -1.1,
-     "pnl": -745.99,
-     "balance": 66429.18,
-     "why": [
-      "Inside the New York window (09:25 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 10.3 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $680 (1.0%) = 6.61 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-02 08:15",
-     "closed": "2026-12-02 09:25",
-     "day": "2026-12-02",
+     "opened": "2026-11-26 08:05",
+     "closed": "2026-11-26 08:40",
+     "day": "2026-11-26",
      "pair": "GBP_USD",
      "side": "sell",
      "signal": "engulfing",
-     "lots": 9.35,
+     "lots": 4.75,
      "exit": "stop",
      "r": -1.19,
-     "pnl": -818.24,
-     "balance": 67175.16,
+     "pnl": -413.55,
+     "balance": 33886.38,
      "why": [
-      "Inside the New York window (08:15 ET).",
+      "Inside the New York window (08:05 ET).",
       "4h: price below its falling 50-average.",
       "No zone, but this version doesn't need one.",
       "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 7.4 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $687 (1.0%) = 9.35 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-02 08:30",
-     "closed": "2026-12-02 09:20",
-     "day": "2026-12-02",
-     "pair": "EUR_USD",
-     "side": "buy",
-     "signal": "engulfing",
-     "lots": 5.8,
-     "exit": "stop",
-     "r": -1.08,
-     "pnl": -745.35,
-     "balance": 67993.41,
-     "why": [
-      "Inside the New York window (08:30 ET).",
-      "4h: price above its rising 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bullish engulfing: closed above the previous candle's high.",
-      "Stop 11.9 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $687 (1.0%) = 5.80 lots."
-     ]
-    },
-    {
-     "opened": "2026-12-02 07:55",
-     "closed": "2026-12-02 08:10",
-     "day": "2026-12-02",
-     "pair": "USD_JPY",
-     "side": "sell",
-     "signal": "engulfing",
-     "lots": 12.12,
-     "exit": "stop",
-     "r": -1.13,
-     "pnl": -796.67,
-     "balance": 68738.76,
-     "why": [
-      "Inside the New York window (07:55 ET).",
-      "4h: price below its falling 50-average.",
-      "No zone, but this version doesn't need one.",
-      "Bearish engulfing: closed below the previous candle's low.",
-      "Stop 9.0 pips, target 2x that.",
-      "One concern, not enough to veto: two losses already today.",
-      "Risking $704 (1.0%) = 12.12 lots."
+      "Stop 7.3 pips, target 2x that.",
+      "One concern, not enough to veto: the 1h chart disagrees with the 4h.",
+      "Risking $347 (1.0%) = 4.75 lots."
      ]
     }
    ]
