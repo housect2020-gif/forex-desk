@@ -22,7 +22,13 @@ START_BALANCE = 100_000
 FUNNEL = ["bars", "session", "trend", "zone", "candle", "rr", "skeptic"]
 
 
-def run_version(key, v, data):
+def run_version(key, v, data, on_open=None, live=False):
+    """Replay the agents over the data.
+
+    on_open(pair, trade) is called whenever the team opens a trade. With live=True,
+    a signal on the very last closed candle is allowed and enters at its close price
+    (that's "now"), which is how the live runner spots fresh signals.
+    """
     balance = START_BALANCE
     trades, open_trades = [], {}
     funnel = {k: 0 for k in FUNNEL}
@@ -89,11 +95,17 @@ def run_version(key, v, data):
                 del open_trades[pair]
             continue
 
-        if tr or len(open_trades) >= 2 or i + 1 >= len(m5):
+        if tr or len(open_trades) >= 2:
             continue
-        nxt = m5[i + 1]
-        if nxt.t - bar.end > timedelta(minutes=10):
-            continue        # market gap (weekend) - don't enter into it
+        if i + 1 < len(m5):
+            nxt = m5[i + 1]
+            if nxt.t - bar.end > timedelta(minutes=10):
+                continue    # market gap (weekend) - don't enter into it
+            entry, entry_time = nxt.o, nxt.t
+        elif live:
+            entry, entry_time = bar.c, bar.end
+        else:
+            continue
 
         # 2) The analysis chain - each agent can stop the trade
         funnel["bars"] += 1
@@ -114,7 +126,6 @@ def run_version(key, v, data):
         if not c["ok"]:
             continue
         funnel["candle"] += 1
-        entry = nxt.o
         r = rr_checker(pair, bar, direction, z.get("zone"), zm, v, entry)
         if not r["ok"]:
             continue
@@ -128,11 +139,15 @@ def run_version(key, v, data):
         if z.get("zone") in zm.zones:
             zm.zones.remove(z["zone"])          # a zone is only traded once
         open_trades[pair] = {
-            "side": "buy" if direction == "up" else "sell", "entry_time": nxt.t, "entry": entry,
+            "side": "buy" if direction == "up" else "sell", "entry_time": entry_time, "entry": entry,
             "stop": r["stop"], "target": r["target"], "risk": abs(entry - r["stop"]),
+            "stop_pips": r["stop_pips"],
             "units": size["units"], "risk_usd": size["risk_usd"], "be": False, "signal": c["signal"],
             "why": [s["why"], t["why"], z["why"], c["why"], r["why"], k["why"], size["why"]],
+            "votes": [{"agent": x["agent"], "ok": x["ok"], "why": x["why"]} for x in (s, t, z, c, r, k, size)],
         }
+        if on_open:
+            on_open(pair, open_trades[pair])
 
     return grade(key, v, trades, funnel, len(open_trades))
 
