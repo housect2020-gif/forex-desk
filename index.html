@@ -17,7 +17,15 @@
   body { margin:0; font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
   header { display:flex; align-items:center; gap:12px; padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
   header h1 { font-size:18px; margin:0; font-weight:600; }
+  header { flex-wrap:wrap; }
   header .who { margin-left:auto; color:var(--muted); font-size:13px; }
+  .clocks { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-left:12px; font-size:13px; }
+  .clock { display:flex; flex-direction:column; line-height:1.2; }
+  .clock .city { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+  .clock b { font-variant-numeric:tabular-nums; font-size:15px; }
+  .session { padding:4px 10px; border-radius:999px; background:var(--soft); color:var(--muted); }
+  .session.open { color:var(--good); font-weight:600; }
+  .session .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-right:6px; vertical-align:1px; }
   nav { display:flex; gap:4px; padding:0 20px; background:var(--card); border-bottom:1px solid var(--line); overflow-x:auto; }
   nav button { background:none; border:0; border-bottom:2px solid transparent; padding:11px 12px; color:var(--muted); font:inherit; cursor:pointer; white-space:nowrap; }
   nav button.on { color:var(--text); border-bottom-color:var(--accent); font-weight:600; }
@@ -60,6 +68,11 @@
 <body>
 <header>
   <h1>Forex agent desk</h1>
+  <div class="clocks" id="clocks" aria-live="off">
+    <span class="clock"><span class="city">New York</span><b id="clkNY">--:--:--</b></span>
+    <span class="clock"><span class="city">London</span><b id="clkLN">--:--:--</b></span>
+    <span class="session" id="clkSession"></span>
+  </div>
   <span class="who" id="who"></span>
   <button class="btn hidden" id="signout">Sign out</button>
 </header>
@@ -494,6 +507,44 @@ async function viewAdmin(el) {
     if (error) alert(error.message); else { if (b.dataset.save === state.user.id) state.member.paper_balance = val; b.textContent = "Saved"; }
   });
 }
+
+// ------------------------------------------------------------ Clocks and trading windows
+// Windows in New York time, matching the agents: London 2-5am (Aggressive only), New York 7-10am (all).
+const WINDOWS = [{ name: "London window", start: 120, end: 300, who: "Aggressive" },
+                 { name: "New York window", start: 420, end: 600, who: "all versions" }];
+const etParts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const span = (m) => { m = Math.max(0, Math.round(m)); const d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60), mm = m % 60;
+  return d ? `${d}d ${h}h` : h ? `${h}h ${String(mm).padStart(2, "0")}m` : `${mm}m`; };
+function tickClocks() {
+  const now = new Date();
+  const t = (tz) => now.toLocaleTimeString("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  $("#clkNY").textContent = t("America/New_York");
+  $("#clkLN").textContent = t("Europe/London");
+  const p = Object.fromEntries(etParts.formatToParts(now).map((x) => [x.type, x.value]));
+  const day = DAYS.indexOf(p.weekday), mins = Number(p.hour) * 60 + Number(p.minute) + now.getSeconds() / 60;
+  const el = $("#clkSession");
+  const weekday = day >= 1 && day <= 5;
+  const open = weekday && WINDOWS.find((w) => mins >= w.start && mins < w.end);
+  if (open) {
+    el.className = "session open";
+    el.innerHTML = `<span class="dot"></span>${open.name} open (${open.who}), closes in ${span(open.end - mins)}`;
+    return;
+  }
+  let best = null;                       // next window start, looking ahead up to a week
+  for (let add = 0; add < 8 && !best; add++) {
+    const d = (day + add) % 7;
+    if (d < 1 || d > 5) continue;
+    for (const w of WINDOWS) {
+      const until = add * 1440 + w.start - mins;
+      if (until > 0 && (!best || until < best.until)) best = { ...w, until };
+    }
+  }
+  el.className = "session";
+  el.innerHTML = best ? `${best.name} opens in ${span(best.until)}` : "";
+}
+tickClocks();
+setInterval(tickClocks, 1000);
 
 boot();
 </script>
