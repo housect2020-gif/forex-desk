@@ -45,6 +45,16 @@
   input[type=range] { width:100%; }
   details summary { cursor:pointer; color:var(--accent); font-size:13px; }
   .hidden { display:none !important; }
+  .print-only { display:none; }
+  @media print {
+    header, nav, .banner, .no-print { display:none !important; }
+    .print-only { display:block; }
+    body { background:#fff; color:#000; font-size:11px; }
+    main { max-width:none; padding:0; }
+    .card { border:1px solid #ccc; break-inside:avoid; }
+    details { display:none; }
+    table { font-size:10px; } th, td { padding:3px 4px; }
+  }
 </style>
 </head>
 <body>
@@ -58,6 +68,7 @@
   <button data-tab="backtest">Backtest</button>
   <button data-tab="split">My split</button>
   <button data-tab="votes">Trade votes</button>
+  <button data-tab="history">History</button>
   <button data-tab="admin" class="hidden" id="adminTab">Admin</button>
 </nav>
 <main id="main"><div class="center muted">Loading…</div></main>
@@ -129,7 +140,7 @@ function render() {
   const banner = !state.bt ? `<div class="banner warn">No backtest results yet. Run the "Backtest" workflow in GitHub Actions.</div>`
     : state.bt.mode === "demo" ? `<div class="banner warn">These results use <b>made-up demo prices</b>, so they mean nothing about real markets. Run the Backtest workflow with your OANDA token to get real results.</div>`
     : `<div class="banner small">Real OANDA prices, last ${state.bt.days} days. Updated ${esc(state.bt.generated_at)}.</div>`;
-  const view = { agents: viewAgents, backtest: viewBacktest, split: viewSplit, votes: viewVotes, admin: viewAdmin }[state.tab];
+  const view = { agents: viewAgents, backtest: viewBacktest, split: viewSplit, votes: viewVotes, history: viewHistory, admin: viewAdmin }[state.tab];
   $("#main").innerHTML = banner + `<div id="view"></div>`;
   view($("#view"));
 }
@@ -351,6 +362,106 @@ async function viewVotes(el) {
   });
   clearTimeout(state.voteTimer);
   if (!state.preview) state.voteTimer = setTimeout(() => { if (state.tab === "votes") viewVotes(el); }, open.length ? 15000 : 60000);
+}
+
+// ------------------------------------------------------------ History
+async function viewHistory(el) {
+  let trades = [], myPos = {}, myVotes = {}, accounts = [];
+  if (state.preview) {
+    const s = sampleLive();
+    trades = s.proposals.filter((p) => p.status === "closed");
+    myPos = s.positions; myVotes = s.votes; accounts = s.accounts;
+  } else {
+    const [pr, po, vo, ac] = await Promise.all([
+      sb.from("forex_proposals").select("*").eq("status", "closed").order("entry_time", { ascending: false }).limit(2000),
+      sb.from("forex_positions").select("proposal_id,risk_usd,taken,pnl"),
+      sb.from("forex_votes").select("proposal_id,choice"),
+      sb.from("forex_accounts").select("*"),
+    ]);
+    trades = pr.data || [];
+    (po.data || []).forEach((r) => myPos[r.proposal_id] = r);
+    (vo.data || []).forEach((r) => myVotes[r.proposal_id] = r.choice);
+    accounts = ac.data || [];
+  }
+  const f = state.histFilter || (state.histFilter = { version: "all", days: "all" });
+  const cutoff = f.days === "all" ? 0 : Date.now() - Number(f.days) * 864e5;
+  const rows = trades.filter((p) => (f.version === "all" || p.version === f.version) && new Date(p.entry_time) >= cutoff);
+  const vName = (k) => state.bt?.versions.find((v) => v.key === k)?.name || k;
+  const ny = (iso) => iso ? new Date(iso).toLocaleString("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).replace(",", "") : "";
+  const signed = (n, d = 2) => (n > 0 ? "+" : "") + Number(n).toFixed(d);
+  const usd = (n) => (n < 0 ? "-$" : "+$") + Math.abs(Math.round(n)).toLocaleString();
+
+  // "Are we on track?" - live vs backtest, per version
+  const track = VERSION_KEYS.map((k) => {
+    const t = trades.filter((p) => p.version === k && new Date(p.entry_time) >= cutoff);
+    const bt = state.bt?.versions.find((v) => v.key === k);
+    const n = t.length, wins = t.filter((p) => p.result_r > 0).length;
+    const avg = n ? t.reduce((s, p) => s + Number(p.result_r), 0) / n : 0;
+    const you = t.reduce((s, p) => s + (myPos[p.id]?.taken ? Number(myPos[p.id].pnl || 0) : 0), 0);
+    const agents = t.reduce((s, p) => s + Number(myPos[p.id]?.pnl || 0), 0);
+    let verdict, cls;
+    if (n < 10) { verdict = `Too early: ${n} trade(s). Judge after 30+.`; cls = "muted"; }
+    else if (avg > 0.05) { verdict = n >= 30 ? "On track: making money after costs." : "Promising so far, keep going."; cls = "good"; }
+    else if (avg > -0.05) { verdict = "Breaking even so far, no clear edge yet."; cls = "warn"; }
+    else { verdict = n >= 30 ? "Off track: losing money. Rethink this version." : "Losing so far, keep watching."; cls = "bad"; }
+    return { k, n, wins, avg, you, agents, bt, verdict, cls };
+  });
+  const trackHtml = `<div class="card" style="margin-bottom:16px"><h2>Are we on track?</h2>
+    <div style="overflow-x:auto"><table><tr><th>Version</th><th>Live trades</th><th>Live win rate</th><th>Backtest win rate</th><th>Live avg per trade</th><th>Backtest avg</th><th>Your P&amp;L</th><th>Agents alone</th><th>Verdict</th></tr>
+    ${track.map((t) => `<tr><td>${esc(vName(t.k))}</td><td>${t.n}</td><td>${t.n ? Math.round(t.wins / t.n * 100) + "%" : "-"}</td>
+      <td>${t.bt ? t.bt.win_rate + "% (need " + t.bt.breakeven_win_rate + "%)" : "-"}</td>
+      <td class="${t.avg >= 0 ? "good" : "bad"}">${t.n ? signed(t.avg) + "R" : "-"}</td><td>${t.bt ? signed(t.bt.expectancy_r) + "R" : "-"}</td>
+      <td class="${t.you >= 0 ? "good" : "bad"}">${usd(t.you)}</td><td class="${t.agents >= 0 ? "good" : "bad"}">${usd(t.agents)}</td>
+      <td class="${t.cls}">${t.verdict}</td></tr>`).join("")}</table></div>
+    <p class="small muted">"Avg per trade" in R: +0.20R means each trade earned 0.2 times what it risked, on average, after spread. If live results stay far below the backtest, the backtest was too optimistic.</p></div>`;
+
+  // cumulative R chart (agents alone)
+  const asc = [...rows].sort((a, b) => new Date(a.entry_time) - new Date(b.entry_time));
+  let cum = 0; const pts = asc.map((p) => (cum += Number(p.result_r)));
+  const chart = pts.length > 1 ? (() => { const W = 640, H = 140, lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), sp = hi - lo || 1;
+    const y = (v) => (H - (v - lo) / sp * (H - 10) - 5).toFixed(1);
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:160px" role="img" aria-label="Total R over time">
+      <line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="4 4"/>
+      <polyline fill="none" stroke="${cum >= 0 ? "var(--good)" : "var(--bad)"}" stroke-width="2" points="${pts.map((v, i) => `${(i / (pts.length - 1) * W).toFixed(1)},${y(v)}`).join(" ")}"/></svg>
+      <div class="small muted">Running total: <b class="${cum >= 0 ? "good" : "bad"}">${signed(cum)}R</b> over ${pts.length} trades (every trade counted, as if you took them all).</div>`; })()
+    : `<p class="small muted">The chart appears after 2 finished trades.</p>`;
+
+  const table = rows.map((p) => { const pos = myPos[p.id];
+    return `<tr><td>${ny(p.entry_time)}</td><td>${esc(vName(p.version))}</td><td>${p.pair.replace("_", "/")}</td><td>${p.side}</td><td>${esc(p.signal || "")}</td>
+      <td>${p.entry}</td><td>${p.stop}</td><td>${p.target}</td><td>${esc(p.exit_reason || "")}</td><td>${ny(p.exit_time)}</td>
+      <td class="${p.result_r >= 0 ? "good" : "bad"}">${signed(p.result_r)}R</td><td>${myVotes[p.id] || "default"}</td>
+      <td>${pos ? (pos.taken ? "yes" : "no") : "-"}</td>
+      <td>${pos?.pnl == null ? "-" : pos.taken ? usd(pos.pnl) : `$0 <span class="small muted">(agents ${usd(pos.pnl)})</span>`}</td></tr>`; }).join("");
+
+  el.innerHTML = `<div class="print-only"><h2>Forex agent desk: trade history</h2><p class="small">${esc(state.member.email)} · printed ${new Date().toLocaleString("en-US", { timeZone: "America/New_York" })} ET · filter: ${f.version === "all" ? "all versions" : esc(vName(f.version))}, ${f.days === "all" ? "all time" : "last " + f.days + " days"}</p></div>
+    <div class="card no-print" style="margin-bottom:16px"><div class="row" style="justify-content:space-between">
+      <div class="row"><label class="small">Version <select id="hv"><option value="all">All</option>${VERSION_KEYS.map((k) => `<option value="${k}">${esc(vName(k))}</option>`).join("")}</select></label>
+        <label class="small">Period <select id="hd"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All time</option></select></label></div>
+      <div class="row"><button class="btn" id="csv">Download CSV</button><button class="btn" id="pdf">Save as PDF</button></div></div>
+      ${state.preview ? `<p class="small warn" style="margin:8px 0 0">Sample data - real trades appear once Supabase is connected.</p>` : ""}</div>
+    ${trackHtml}
+    <div class="card" style="margin-bottom:16px"><h2>Running total</h2>${chart}</div>
+    <div class="card"><h2>All finished trades (${rows.length})</h2>
+      ${rows.length ? `<div style="overflow-x:auto"><table><tr><th>Opened (ET)</th><th>Version</th><th>Pair</th><th>Side</th><th>Signal</th><th>Entry</th><th>Stop</th><th>Target</th><th>Exit</th><th>Closed (ET)</th><th>Result</th><th>Your vote</th><th>Counted</th><th>Your P&amp;L</th></tr>${table}</table></div>`
+        : `<p class="muted">No finished trades yet. They show up here as soon as the live agents close their first trade.</p>`}</div>`;
+  $("#hv").value = f.version; $("#hd").value = f.days;
+  $("#hv").onchange = (e) => { f.version = e.target.value; viewHistory(el); };
+  $("#hd").onchange = (e) => { f.days = e.target.value; viewHistory(el); };
+  $("#pdf").onclick = () => window.print();
+  $("#csv").onclick = () => {
+    const head = ["opened_et", "version", "pair", "side", "signal", "entry", "stop", "target", "stop_pips", "exit_reason", "exit_price", "closed_et",
+                  "result_r", "your_vote", "counted_for_you", "your_risk_usd", "your_pnl_usd", "agents_alone_pnl_usd", "agents_reasons"];
+    const q = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const lines = [head.join(",")].concat(rows.map((p) => { const pos = myPos[p.id] || {};
+      return [ny(p.entry_time), vName(p.version), p.pair, p.side, p.signal, p.entry, p.stop, p.target, p.stop_pips, p.exit_reason, p.exit_price, ny(p.exit_time),
+              p.result_r, myVotes[p.id] || "default", pos.taken == null ? "" : pos.taken ? "yes" : "no", pos.risk_usd ?? "",
+              pos.taken == null ? "" : pos.taken ? pos.pnl ?? "" : 0, pos.pnl ?? "", (p.votes || []).map((v) => v.why).join(" | ")].map(q).join(","); }));
+    const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `forex-desk-history-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click(); URL.revokeObjectURL(a.href);
+  };
 }
 
 // ------------------------------------------------------------ Admin
