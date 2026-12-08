@@ -1,0 +1,36 @@
+name: Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Days of history to test"
+        default: "180"
+  schedule:
+    - cron: "17 23 * * 0"   # every Sunday evening (UTC), before the week starts
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the agents on past prices
+        env:
+          OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
+        run: python agents/backtest.py --days "${{ github.event.inputs.days || '180' }}"
+
+      - name: Save the results
+        run: |
+          git config user.name "forex-desk-bot"
+          git config user.email "forex-desk-bot@users.noreply.github.com"
+          git add data/backtest.json
+          git diff --cached --quiet || git commit -m "Update backtest results"
+          git push
