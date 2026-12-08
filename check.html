@@ -140,6 +140,47 @@ async function checkSupabase() {
   const stuck = (props || []).filter((p) => p.status === "open" && Date.now() - new Date(p.expires_at) > 30 * 60000);
   if (stuck.length) report("warn", "Vote windows", `${stuck.length} card(s) still open 30+ min after their timer.`, "The live run should close them; check Actions → Live agents for errors.");
   else report("pass", "Vote windows", `${(props || []).length} card(s) live, none stuck.`);
+  if (me.role === "admin") await checkScheduler(sb);
+}
+
+async function checkScheduler(sb) {
+  section("4. Timer (Supabase starts the live agents)");
+  const { data: s, error } = await sb.rpc("forex_scheduler_status");
+  if (error) { report("fail", "Timer set up", "Not installed yet.", "Follow the guide: save the GitHub token in Vault, then run supabase/scheduler.sql in paper-desk."); return; }
+  if (!s.has_token) report("fail", "GitHub token in Vault", "Not found.", "In Supabase SQL Editor run: select vault.create_secret('YOUR_TOKEN', 'forex_github_token');");
+  else report("pass", "GitHub token in Vault", "Saved (hidden).");
+  if (s.jobs >= 3) report("pass", "Timer", `${s.jobs} schedules active: every 5 min during sessions, hourly otherwise.`);
+  else report("fail", "Timer", `${s.jobs} of 3 schedules active.`, "Run supabase/scheduler.sql again in paper-desk.");
+  if (!s.last) report("warn", "Last start request", "None sent yet.", "Click the button below.");
+  else {
+    const who = s.last.source === "button" ? "by the button" : "by the timer";
+    const detail = `Sent ${ago(s.last.at)} ${who}.`;
+    if (s.status === 204) report("pass", "Last start request", detail + " GitHub accepted it.");
+    else if (s.status == null && !s.error) report("wait", "Last start request", detail + " Waiting for GitHub's answer…", "");
+    else {
+      const why = s.status === 401 ? "GitHub rejected the token (wrong, expired, or revoked)."
+        : s.status === 403 || s.status === 404 ? "The token can't run workflows in forex-desk."
+        : s.status === 422 ? "GitHub couldn't find the branch 'main' or the live.yml workflow."
+        : `GitHub answered ${s.status ?? ""} ${s.error ?? ""}`;
+      report("fail", "Last start request", `${detail} ${why}`,
+        "Make a new fine-grained token with access to forex-desk and Actions: Read and write, then in SQL Editor run: select vault.update_secret((select id from vault.secrets where name = 'forex_github_token'), 'NEW_TOKEN');");
+    }
+  }
+  out.insertAdjacentHTML("beforeend", `<div class="row"><div class="icon">▶</div><div>
+    <button id="runNow">Run live agents now</button> <span class="small muted" id="runMsg">Starts one check right away (takes 1-2 minutes on GitHub).</span></div></div>`);
+  document.getElementById("runNow").onclick = async (e) => {
+    e.target.disabled = true;
+    const msg = document.getElementById("runMsg");
+    const { error: re } = await sb.rpc("forex_run_live_now");
+    if (re) { msg.textContent = "Couldn't send: " + re.message; e.target.disabled = false; return; }
+    msg.textContent = "Sent. Checking GitHub's answer…";
+    setTimeout(async () => {
+      const { data: st } = await sb.rpc("forex_scheduler_status");
+      msg.textContent = st?.status === 204 ? "GitHub accepted it. The run takes 1-2 minutes; click Run again above afterwards."
+        : `GitHub answered ${st?.status ?? "nothing yet"}. Click Run again above for details.`;
+      e.target.disabled = false;
+    }, 5000);
+  };
 }
 
 async function runAll() {
